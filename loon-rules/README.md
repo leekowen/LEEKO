@@ -13,5 +13,5 @@
 
 - 规则不预设策略名称，导入后可按自己的配置指定策略。
 - `stitch.list` 仅包含 `stitch.withgoogle.com`；`Chery.list` 匹配 `chery.com` 及其子域名。
-- `Meta.list` 合并 Facebook / Instagram / WhatsApp / Threads 的域名与 IP 规则（共 586 条，去重），不预设策略；建议配置统一指定 `policy=Meta服务`。当前在 `meta-routing` 分支。
+- `Meta.list` 合并 Facebook / Instagram / WhatsApp / Threads 的域名与 IP 规则（共 581 条，去重），不预设策略；建议配置统一指定 `policy=Meta服务`。当前在 `meta-routing` 分支。
 - 规则文件为公开内容，请勿在其中提交令牌、订阅链接、个人账号或其他敏感信息。
