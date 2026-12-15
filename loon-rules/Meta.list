@@ -2,7 +2,7 @@
 # AUTHOR: leekowen
 # REPO: https://github.com/leekowen/leeko-/tree/meta-routing/loon-rules
 # UPDATED: 2026-12-15
-# TOTAL: 581
+# TOTAL: 588
 # 说明：合并 Meta 旗下四款产品的域名与 IP 规则并去重；规则不预设策略名称，
 #       导入 Loon 后由配置中的 policy= 统一指定（建议指向 Meta 聚合策略组）。
 # 注意：IP 规则均带 no-resolve，避免 DNS 污染场景下误判。
@@ -601,3 +601,13 @@ IP-CIDR,173.192.231.32/27,no-resolve
 IP-CIDR,184.173.128.0/17,no-resolve
 IP-CIDR,208.43.122.128/27,no-resolve
 IP-CIDR,50.22.198.204/30,no-resolve
+
+# ===== Muse / Meta AI (7) =====
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,museai.com
+DOMAIN-SUFFIX,ecto1.ai
+DOMAIN,meta-ohttp-config-prod.fastly-edge.com
+DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
+
