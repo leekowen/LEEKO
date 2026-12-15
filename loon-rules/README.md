@@ -12,5 +12,5 @@
 
 - 规则不预设策略名称，导入后可按自己的配置指定策略。
 - `stitch.list` 仅包含 `stitch.withgoogle.com`；`Chery.list` 匹配 `chery.com` 及其子域名。
-- `muse.list` 匹配 Meta Muse 的 `muse.ai` 及其子域名，以及云电脑入口 `hatch.metaaivm.com`。
+- `muse.list` 共 11 条规则：9 条 DOMAIN-SUFFIX 匹配 `meta.com`、`cdninstagram.com`、`fbcdn.net`、`facebook.com`、`muse.ai`、`meta.ai`、`metaaivm.com`、`museai.com`、`ecto1.ai`，另有 2 条 DOMAIN 精确匹配 `meta-ohttp-config-prod.fastly-edge.com` 与 `meta-ohttp-relay-prod.fastly-edge.com`；`hatch.metaaivm.com` 未在列表中显式出现。
 - 规则文件为公开内容，请勿在其中提交令牌、订阅链接、个人账号或其他敏感信息。
