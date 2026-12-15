@@ -1,0 +1,17 @@
+# NAME: Muse
+# AUTHOR: leekowen
+# REPO: https://github.com/leekowen/leeko-/tree/main/loon-rules
+# UPDATED: 2026-11-30
+# Meta Muse 官方服务及云电脑入口。
+
+DOMAIN-SUFFIX,meta.com
+DOMAIN-SUFFIX,cdninstagram.com
+DOMAIN-SUFFIX,fbcdn.net
+DOMAIN-SUFFIX,facebook.com
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,museai.com
+DOMAIN-SUFFIX,ecto1.ai
+DOMAIN,meta-ohttp-config-prod.fastly-edge.com
+DOMAIN,meta-ohttp-relay-prod.fastly-edge.com
