@@ -1,12 +1,12 @@
 # Loon 规则集
 
-规则首页：https://leekowen.github.io/leeko-/loon-rules/
+规则首页：https://leekowen.github.io/LEEKO/loon-rules/
 
 | 规则 | 导入 Loon | 复制链接 |
 | --- | --- | --- |
-| Stitch | [一键导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-rules%2Fstitch.list) | 在[规则首页](https://leekowen.github.io/leeko-/loon-rules/)点击“复制规则链接” |
-| Chery | [一键导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-rules%2FChery.list) | 在[规则首页](https://leekowen.github.io/leeko-/loon-rules/)点击“复制规则链接” |
-| Muse | [一键导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-rules%2Fmuse.list) | 在[规则首页](https://leekowen.github.io/leeko-/loon-rules/)点击“复制规则链接” |
+| Stitch | [一键导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-rules%2Fstitch.list) | 在[规则首页](https://leekowen.github.io/LEEKO/loon-rules/)点击“复制规则链接” |
+| Chery | [一键导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-rules%2FChery.list) | 在[规则首页](https://leekowen.github.io/LEEKO/loon-rules/)点击“复制规则链接” |
+| Muse | [一键导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-rules%2Fmuse.list) | 在[规则首页](https://leekowen.github.io/LEEKO/loon-rules/)点击“复制规则链接” |
 
 ## 使用说明
 

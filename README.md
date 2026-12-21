@@ -4,12 +4,12 @@
 
 ## Loon 图标网站
 
-<https://leekowen.github.io/leeko-/icons/app/>
+<https://leekowen.github.io/LEEKO/icons/app/>
 
 
 ## Loon 规则网站
 
-<https://leekowen.github.io/leeko-/loon-rules/>
+<https://leekowen.github.io/LEEKO/loon-rules/>
 
 
 ## 说明
