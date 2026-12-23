@@ -135,27 +135,20 @@ def check_3_icon_cards():
     card_map = {}
     for card in cards:
         m_src = re.search(r"<img[^>]*\bsrc=\"([^\"]+)\"", card)
-        m_code = re.search(r"<code>(https://[^<]+)</code>", card)
         m_data = re.search(r"\bdata-url=\"([^\"]+)\"", card)
         if m_src:
-            card_map[Path(m_src.group(1)).name] = {
-                "code": m_code.group(1).strip() if m_code else None,
-                "data": m_data.group(1).strip() if m_data else None,
-            }
+            card_map[Path(m_src.group(1)).name] = (
+                m_data.group(1).strip() if m_data else None
+            )
     ok = True
     for name, expected_url in json_map.items():
         if name not in card_map:
             fail(cid, "%s: index.html 中缺少对应卡片" % name)
             ok = False
             continue
-        urls = card_map[name]
-        if urls["code"] != expected_url:
-            fail(cid, "%s: 卡片 <code> URL 与 JSON 不一致 (%r != %r)"
-                 % (name, urls["code"], expected_url))
-            ok = False
-        if urls["data"] is not None and urls["data"] != expected_url:
+        if card_map[name] != expected_url:
             fail(cid, "%s: 卡片 data-url 与 JSON 不一致 (%r != %r)"
-                 % (name, urls["data"], expected_url))
+                 % (name, card_map[name], expected_url))
             ok = False
     if ok:
         print("[PASS] 3. %d 个 PNG 均有卡片且卡片 URL 与 JSON 一致" % len(json_map))
