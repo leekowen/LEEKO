@@ -1,19 +1,89 @@
-# leeko-：Loon / Surge 图标库与规则集
+# LEEKO · Loon / Surge 图标库与规则集
 
-用于 Loon 与 Surge 的个人图标库和 Loon 规则集。图标、规则文件均可通过公开直链远程引用。
+个人维护的 Loon / Surge 图标库和 Loon 分流规则集。所有图标与规则均可通过公开直链远程引用，更新后自动生效，无需手动下载。
 
-## Loon 图标网站
+## 🌐 在线页面
 
-<https://leekowen.github.io/LEEKO/icons/app/>
+| 页面 | 地址 | 用途 |
+| --- | --- | --- |
+| App 图标库 | <https://leekowen.github.io/LEEKO/icons/app/> | 浏览、搜索图标，一键复制直链 |
+| Loon 规则集 | <https://leekowen.github.io/LEEKO/loon-rules/> | 一键导入 Loon，或复制规则链接 |
 
+> 页面更新后如仍显示旧版，多为浏览器 / GitHub Pages 缓存，强制刷新（Cmd/Ctrl + Shift + R）或稍等几分钟即可。
 
-## Loon 规则网站
+## 🎨 图标一览
 
-<https://leekowen.github.io/LEEKO/loon-rules/>
+| 图标 | 名称 | 文件 |
+| :---: | --- | --- |
+| <img src="icons/app/mobile-legends-bang-bang.png" width="44"> | 决胜巅峰 | `mobile-legends-bang-bang.png` |
+| <img src="icons/app/honor-of-kings.png" width="44"> | Honor of Kings | `honor-of-kings.png` |
+| <img src="icons/app/stitch.png" width="44"> | Stitch | `stitch.png` |
+| <img src="icons/app/muse.png" width="44"> | Muse | `muse.png` |
+| <img src="icons/app/tailscale.png" width="44"> | Tailscale | `tailscale.png` |
 
+图标直链格式（把文件名换成需要的即可）：
 
-## 说明
+```text
+https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/<文件名>.png
+```
 
-- 图标建议使用正方形 PNG：现有图标含 192 × 192 与 256 × 256 两种尺寸，新增图标建议统一为 256 × 256 px。
-- jsDelivr 存在缓存；更新图标后如未及时生效，可更换文件名或使用版本化路径。
-- 请勿在公开规则中提交订阅链接、令牌、账号或其他敏感信息。
+也可以把整个图标集订阅进支持图标集的客户端：[`Other/leeko-icons.json`](Other/leeko-icons.json)
+
+## 📋 规则集
+
+| 规则 | 说明 | 文件 |
+| --- | --- | --- |
+| Stitch | Google Stitch 网站分流 | [`stitch.list`](loon-rules/stitch.list) |
+| Chery | 奇瑞官网及其子域名分流 | [`Chery.list`](loon-rules/Chery.list) |
+| Muse | Meta Muse 及其云电脑入口分流 | [`muse.list`](loon-rules/muse.list) |
+
+规则不预设策略名称，导入后按自己的配置指定策略。详情见 [`loon-rules/README.md`](loon-rules/README.md)，或直接到[规则集页面](https://leekowen.github.io/LEEKO/loon-rules/)一键导入。
+
+## 🛠 使用方法
+
+**Loon 策略组图标**——在策略组配置末尾加 `img-url`：
+
+```ini
+[Proxy Group]
+Tailscale = select, DIRECT, img-url=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/tailscale.png
+```
+
+**Surge 策略组图标**——使用 `icon-url` 参数：
+
+```ini
+[Proxy Group]
+Tailscale = select, DIRECT, icon-url=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/tailscale.png
+```
+
+**Loon 远程规则**——在 `[Remote Rule]` 中引用，或到规则集页面一键导入：
+
+```ini
+[Remote Rule]
+https://raw.githubusercontent.com/leekowen/leeko-/main/loon-rules/muse.list, policy=Muse, tag=Muse, enabled=true
+```
+
+## 📁 目录结构
+
+```text
+icons/app/          图标 PNG 与图标库页面（index.html）
+loon-rules/         Loon 规则文件（.list）与规则集页面
+Other/              图标集订阅 JSON（leeko-icons.json）
+scripts/            仓库一致性校验脚本（verify_repo.py，只读）
+```
+
+## ➕ 新增图标
+
+1. 准备正方形 PNG，建议统一 **256 × 256**（现有图标含 192 × 192 与 256 × 256 两种尺寸）。
+2. 文件放入 `icons/app/`，文件名用小写英文加连字符，如 `tailscale.png`。
+3. 在 `Other/leeko-icons.json` 增加一条条目，在 `icons/app/index.html` 增加一张卡片。
+4. 运行校验，全部通过再提交：
+
+```bash
+python3 scripts/verify_repo.py
+```
+
+## ⚠️ 说明
+
+- jsDelivr 等 CDN 存在缓存；更新图标后如未及时生效，可更换文件名或使用版本化路径。
+- 本仓库为公开仓库，请勿提交订阅链接、令牌、账号或其他敏感信息。
+- 图标版权归各自品牌方所有，仅供个人配置引用。
