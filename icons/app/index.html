@@ -3,75 +3,156 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Leeko App 图标库，可复制 Loon 和 Surge 可用的图标直链。">
+    <meta name="description" content="Leeko App 图标库，点击即可复制 Loon 和 Surge 可用的图标直链。">
     <title>Leeko App 图标库</title>
     <style>
-      :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172033; background: #f5f7fb; }
-      body { margin: 0; min-width: 320px; }
-      main { width: min(960px, calc(100% - 40px)); margin: 56px auto; }
-      h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 38px); }
-      .intro { margin: 0 0 28px; color: #667085; line-height: 1.6; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
-      .card { padding: 20px; border-radius: 16px; background: #fff; box-shadow: 0 8px 28px rgba(16, 24, 40, .08); }
-      .icon { display: block; width: 88px; height: 88px; margin-bottom: 16px; border-radius: 18px; object-fit: cover; background: #eef2f8; }
-      h2 { margin: 0 0 12px; font-size: 19px; }
-      code { display: block; min-height: 36px; overflow-wrap: anywhere; padding: 10px; border-radius: 8px; background: #eef2f8; color: #344054; font-size: 12px; line-height: 1.45; }
-      button { width: 100%; margin-top: 12px; border: 0; border-radius: 9px; padding: 10px 14px; color: #155eef; background: #eaf0ff; font: inherit; font-weight: 600; cursor: pointer; }
-      button:hover { background: #dbe7ff; }
-      .status { min-height: 1.3em; margin: 18px 0 0; color: #039855; font-size: 14px; }
-      footer { margin-top: 30px; color: #667085; font-size: 14px; }
-      a { color: #155eef; }
-      @media (prefers-color-scheme: dark) { :root { color: #f9fafb; background: #101828; } .intro, footer { color: #cbd5e1; } .card { background: #1d2939; } code { color: #f2f4f7; background: #344054; } .icon { background: #344054; } button { color: #dbe7ff; background: #233a68; } button:hover { background: #2c4b85; } }
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f6fb; --card: #ffffff; --text: #141a2a; --muted: #68738c;
+        --accent: #4f6df5; --accent-soft: #e9edff; --ring: rgba(79, 109, 245, .35);
+        --shadow: 0 1px 2px rgba(20, 26, 42, .05), 0 10px 30px rgba(20, 26, 42, .07);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1120; --card: #171d31; --text: #eef1fa; --muted: #97a1ba;
+          --accent: #7d95ff; --accent-soft: #232c4d; --ring: rgba(125, 149, 255, .4);
+          --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 12px 32px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); }
+      body::before {
+        content: ""; position: fixed; inset: 0 0 auto; height: 340px; pointer-events: none;
+        background: radial-gradient(560px 260px at 18% -60px, rgba(79, 109, 245, .28), transparent 70%),
+                    radial-gradient(520px 240px at 85% -80px, rgba(168, 85, 247, .22), transparent 70%);
+      }
+      main { position: relative; width: min(1024px, calc(100% - 40px)); margin: 0 auto; padding: 64px 0 48px; }
+      header { text-align: center; margin-bottom: 34px; }
+      h1 { margin: 0 0 10px; font-size: clamp(30px, 5vw, 42px); letter-spacing: -.02em; }
+      .intro { margin: 0 auto; max-width: 520px; color: var(--muted); line-height: 1.65; }
+      .search {
+        display: flex; align-items: center; gap: 10px; max-width: 440px; margin: 26px auto 0;
+        padding: 12px 16px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow);
+      }
+      .search svg { flex: none; color: var(--muted); }
+      .search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 15px; }
+      .search:focus-within { box-shadow: var(--shadow), 0 0 0 3px var(--ring); }
+      .count { margin: 18px 0 0; color: var(--muted); font-size: 13px; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; margin-top: 22px; }
+      .card {
+        display: flex; flex-direction: column; align-items: center; text-align: center;
+        padding: 28px 18px 20px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow);
+        transition: transform .18s ease;
+      }
+      .card:hover { transform: translateY(-4px); }
+      .card[hidden] { display: none; }
+      .icon { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; box-shadow: 0 8px 20px rgba(20, 26, 42, .16); }
+      h2 { margin: 16px 0 14px; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+      button {
+        margin-top: auto; border: 0; border-radius: 999px; padding: 9px 18px;
+        background: var(--accent-soft); color: var(--accent);
+        font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+        transition: background .15s ease, color .15s ease;
+      }
+      button:hover { background: var(--accent); color: #fff; }
+      button.copied { background: #12b76a; color: #fff; }
+      .empty { display: none; text-align: center; color: var(--muted); padding: 48px 0 8px; }
+      .empty.show { display: block; }
+      footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.7; }
+      footer a { color: var(--accent); text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
+      .toast {
+        position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px);
+        padding: 11px 20px; border-radius: 999px; background: #141a2a; color: #fff;
+        font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
     </style>
   </head>
   <body>
     <main>
-      <h1>App 图标库</h1>
-      <p class="intro">点击“复制图标地址”即可取得可直接用于 Loon <code>img-url</code> 或 Surge <code>icon-url</code> 的 GitHub Raw 直链。</p>
+      <header>
+        <h1>App 图标库</h1>
+        <p class="intro">点击「复制地址」，即可把图标直链粘贴到 Loon 的 img-url 或 Surge 的 icon-url。</p>
+        <label class="search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="search" type="search" placeholder="搜索图标…" autocomplete="off">
+        </label>
+        <p class="count" id="count"></p>
+      </header>
       <section class="grid" aria-label="App 图标">
         <article class="card">
-          <img class="icon" src="mobile-legends-bang-bang.png" alt="决胜巅峰图标">
+          <img class="icon" src="mobile-legends-bang-bang.png" alt="决胜巅峰图标" loading="lazy">
           <h2>决胜巅峰</h2>
-          <code>https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/mobile-legends-bang-bang.png</code>
-          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/mobile-legends-bang-bang.png">复制图标地址</button>
+          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/mobile-legends-bang-bang.png">复制地址</button>
         </article>
         <article class="card">
-          <img class="icon" src="honor-of-kings.png" alt="Honor of Kings 图标">
+          <img class="icon" src="honor-of-kings.png" alt="Honor of Kings 图标" loading="lazy">
           <h2>Honor of Kings</h2>
-          <code>https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/honor-of-kings.png</code>
-          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/honor-of-kings.png">复制图标地址</button>
+          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/honor-of-kings.png">复制地址</button>
         </article>
         <article class="card">
-          <img class="icon" src="stitch.png" alt="Stitch 图标">
+          <img class="icon" src="stitch.png" alt="Stitch 图标" loading="lazy">
           <h2>Stitch</h2>
-          <code>https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/stitch.png</code>
-          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/stitch.png">复制图标地址</button>
+          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/stitch.png">复制地址</button>
         </article>
         <article class="card">
-          <img class="icon" src="muse.png" alt="Muse 图标">
+          <img class="icon" src="muse.png" alt="Muse 图标" loading="lazy">
           <h2>Muse</h2>
-          <code>https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/muse.png</code>
-          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/muse.png">复制图标地址</button>
+          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/muse.png">复制地址</button>
         </article>
         <article class="card">
-          <img class="icon" src="tailscale.png" alt="Tailscale 图标">
+          <img class="icon" src="tailscale.png" alt="Tailscale 图标" loading="lazy">
           <h2>Tailscale</h2>
-          <code>https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/tailscale.png</code>
-          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/tailscale.png">复制图标地址</button>
+          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/tailscale.png">复制地址</button>
         </article>
       </section>
-      <p class="status" id="status" aria-live="polite"></p>
-      <footer>提示：GitHub 仓库文件页不能直接作为图标链接，请使用此页复制的 Raw 地址。<a href="https://github.com/leekowen/leeko-/tree/main/icons/app">查看仓库目录</a></footer>
+      <p class="empty" id="empty">没有找到匹配的图标。</p>
+      <footer>提示：GitHub 仓库文件页不能直接作为图标链接，请使用此页复制的 Raw 地址。<br><a href="https://github.com/leekowen/leeko-/tree/main/icons/app">查看仓库目录</a></footer>
     </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script>
-      const status = document.querySelector('#status');
+      const cards = [...document.querySelectorAll('.card')];
+      const count = document.querySelector('#count');
+      const empty = document.querySelector('#empty');
+      const toast = document.querySelector('#toast');
+      let toastTimer;
+      function updateCount(visible) {
+        count.textContent = visible === cards.length ? `共 ${cards.length} 个图标` : `找到 ${visible} / ${cards.length} 个图标`;
+        empty.classList.toggle('show', visible === 0);
+      }
+      updateCount(cards.length);
+      document.querySelector('#search').addEventListener('input', (event) => {
+        const keyword = event.target.value.trim().toLowerCase();
+        let visible = 0;
+        for (const card of cards) {
+          const name = card.querySelector('h2').textContent.toLowerCase();
+          const file = card.querySelector('img').getAttribute('src').toLowerCase();
+          const match = !keyword || name.includes(keyword) || file.includes(keyword);
+          card.hidden = !match;
+          if (match) visible += 1;
+        }
+        updateCount(visible);
+      });
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
       document.querySelectorAll('[data-url]').forEach((button) => {
         button.addEventListener('click', async () => {
           try {
             await navigator.clipboard.writeText(button.dataset.url);
-            status.textContent = '图标地址已复制。';
+            const original = button.textContent;
+            button.textContent = '已复制 ✓';
+            button.classList.add('copied');
+            setTimeout(() => { button.textContent = original; button.classList.remove('copied'); }, 1600);
+            showToast('图标地址已复制');
           } catch {
-            status.textContent = '复制失败，请手动复制卡片中的地址。';
+            showToast('复制失败，请检查浏览器剪贴板权限');
           }
         });
       });
