@@ -3,40 +3,86 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Leeko 的 Loon 规则集">
+    <meta name="description" content="Leeko 的 Loon 规则集，可一键导入 Loon 或复制规则链接。">
     <title>Leeko Loon 规则集</title>
     <style>
-      :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f5f7fb; color: #172033; }
-      main { width: min(680px, calc(100% - 40px)); padding: 32px 0; }
-      h1 { margin-bottom: 8px; font-size: 30px; }
-      .intro { color: #667085; margin: 0 0 24px; }
-      .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
-      .rule { padding: 22px; border-radius: 16px; background: #fff; box-shadow: 0 8px 28px rgba(16, 24, 40, .08); }
-      .rule-head { display: flex; align-items: center; gap: 14px; }
-      .rule-icon { display: grid; width: 52px; height: 52px; flex: 0 0 auto; place-items: center; overflow: hidden; border-radius: 14px; background: #eef2f8; }
-      .rule-icon:focus-visible { outline: 3px solid #84adff; outline-offset: 3px; }
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f6fb; --card: #ffffff; --text: #141a2a; --muted: #68738c;
+        --accent: #4f6df5; --accent-soft: #e9edff;
+        --shadow: 0 1px 2px rgba(20, 26, 42, .05), 0 10px 30px rgba(20, 26, 42, .07);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1120; --card: #171d31; --text: #eef1fa; --muted: #97a1ba;
+          --accent: #7d95ff; --accent-soft: #232c4d;
+          --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 12px 32px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); }
+      body::before {
+        content: ""; position: fixed; inset: 0 0 auto; height: 340px; pointer-events: none;
+        background: radial-gradient(560px 260px at 18% -60px, rgba(79, 109, 245, .28), transparent 70%),
+                    radial-gradient(520px 240px at 85% -80px, rgba(168, 85, 247, .22), transparent 70%);
+      }
+      main { position: relative; width: min(1024px, calc(100% - 40px)); margin: 0 auto; padding: 64px 0 48px; }
+      header { text-align: center; margin-bottom: 34px; }
+      h1 { margin: 0 0 10px; font-size: clamp(30px, 5vw, 42px); letter-spacing: -.02em; }
+      .intro { margin: 0 auto; max-width: 540px; color: var(--muted); line-height: 1.65; }
+      .count { margin: 18px 0 0; color: var(--muted); font-size: 13px; }
+      .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+      .rule {
+        display: flex; flex-direction: column; padding: 26px 24px 22px;
+        border-radius: 22px; background: var(--card); box-shadow: var(--shadow);
+        transition: transform .18s ease;
+      }
+      .rule:hover { transform: translateY(-4px); }
+      .rule-head { display: flex; align-items: center; gap: 16px; }
+      .rule-icon {
+        display: grid; width: 60px; height: 60px; flex: none; place-items: center;
+        overflow: hidden; border-radius: 16px; background: var(--accent-soft);
+        box-shadow: 0 8px 20px rgba(20, 26, 42, .14); text-decoration: none;
+      }
       .rule-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
-      .rule-icon--text { color: #fff; background: linear-gradient(135deg, #c1121f, #ef476f); font-size: 19px; font-weight: 800; letter-spacing: -.04em; }
-      h2 { margin: 0 0 6px; font-size: 21px; }
-      p { line-height: 1.55; }
-      .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
-      a, button { border: 0; border-radius: 9px; padding: 10px 14px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
-      .import { color: #fff; background: #155eef; }
-      .copy { color: #155eef; background: #eaf0ff; }
-      .status { min-height: 1.3em; color: #039855; font-size: 14px; }
-      footer { margin-top: 24px; color: #667085; font-size: 14px; }
-      @media (max-width: 480px) { main { width: min(100% - 28px, 680px); padding: 24px 0; } h1 { font-size: 27px; } .rule { padding: 18px; } .actions { display: grid; grid-template-columns: 1fr; } a, button { text-align: center; } }
-      @media (prefers-color-scheme: dark) { body { background: #101828; color: #f9fafb; } .rule { background: #1d2939; } .rule-icon { background: #344054; } .intro, footer { color: #cbd5e1; } .copy { background: #233a68; color: #dbe7ff; } }
+      .rule-icon--text { color: #fff; background: linear-gradient(135deg, #c1121f, #ef476f); font-size: 24px; font-weight: 800; }
+      h2 { margin: 0; font-size: 20px; }
+      .rule p { margin: 16px 0 0; color: var(--muted); line-height: 1.65; }
+      .actions { display: flex; gap: 10px; margin-top: auto; padding-top: 20px; }
+      .actions a, .actions button {
+        flex: 1; border: 0; border-radius: 999px; padding: 11px 16px; text-align: center;
+        font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none;
+        transition: background .15s ease, color .15s ease;
+      }
+      .import { color: #fff; background: var(--accent); }
+      .import:hover { filter: brightness(1.08); }
+      .copy { color: var(--accent); background: var(--accent-soft); }
+      .copy:hover { background: var(--accent); color: #fff; }
+      .copy.copied { background: #12b76a; color: #fff; }
+      footer { margin-top: 40px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.7; }
+      footer a { color: var(--accent); text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
+      .toast {
+        position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 16px);
+        padding: 11px 20px; border-radius: 999px; background: #141a2a; color: #fff;
+        font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
     </style>
   </head>
   <body>
     <main>
-      <h1>Leeko的Loon规则集</h1>
-      <p class="intro">共 <span id="rule-count">0</span> 条规则；点击图标或按钮可直接导入 Loon，也可复制规则链接。</p>
-      <div class="rules" id="rules" aria-live="polite"></div>
-      <footer>公开规则集 · <a href="https://github.com/leekowen/leeko-/tree/main/loon-rules">GitHub 仓库</a></footer>
+      <header>
+        <h1>Loon 规则集</h1>
+        <p class="intro">点击图标或「导入 Loon」可直接导入，也可复制规则链接手动添加。规则不预设策略，导入后按自己的配置指定。</p>
+        <p class="count" id="count"></p>
+      </header>
+      <section class="rules" id="rules" aria-label="Loon 规则集"></section>
+      <footer>公开规则集 · <a href="../icons/app/">App 图标库</a> · <a href="https://github.com/leekowen/leeko-/tree/main/loon-rules">GitHub 仓库</a></footer>
     </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script>
       const rules = [
         {
@@ -60,29 +106,16 @@
       ];
       const baseUrl = 'https://raw.githubusercontent.com/leekowen/leeko-/main/loon-rules/';
       const container = document.querySelector('#rules');
-      document.querySelector('#rule-count').textContent = rules.length;
+      const toast = document.querySelector('#toast');
+      let toastTimer;
+      document.querySelector('#count').textContent = `共 ${rules.length} 个规则集`;
 
-      const copyRuleUrl = async (rawUrl, status) => {
-        try {
-          if (!navigator.clipboard) throw new Error('Clipboard API unavailable');
-          await navigator.clipboard.writeText(rawUrl);
-          status.textContent = '规则链接已复制。';
-        } catch {
-          const textarea = document.createElement('textarea');
-          textarea.value = rawUrl;
-          textarea.style.position = 'fixed';
-          textarea.style.opacity = '0';
-          document.body.append(textarea);
-          textarea.select();
-          try {
-            document.execCommand('copy');
-            status.textContent = '规则链接已复制。';
-          } catch {
-            status.textContent = '复制失败，请长按上方链接后复制。';
-          }
-          textarea.remove();
-        }
-      };
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
 
       rules.forEach((rule) => {
         const rawUrl = `${baseUrl}${rule.file}`;
@@ -91,7 +124,7 @@
           ? `<img src="${rule.icon}" alt="${rule.name} 图标">`
           : rule.iconText;
         const iconClass = rule.icon ? 'rule-icon' : 'rule-icon rule-icon--text';
-        const card = document.createElement('section');
+        const card = document.createElement('article');
         card.className = 'rule';
         card.innerHTML = `
           <div class="rule-head">
@@ -100,11 +133,25 @@
           </div>
           <p>${rule.description}</p>
           <div class="actions">
-            <a class="import" href="${importUrl}">导入Loon</a>
+            <a class="import" href="${importUrl}">导入 Loon</a>
             <button class="copy" type="button">复制链接</button>
-          </div>
-          <p class="status" aria-live="polite"></p>`;
-        card.querySelector('.copy').addEventListener('click', () => copyRuleUrl(rawUrl, card.querySelector('.status')));
+          </div>`;
+        const copyButton = card.querySelector('.copy');
+        copyButton.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(rawUrl);
+            const original = copyButton.textContent;
+            copyButton.textContent = '已复制 ✓';
+            copyButton.classList.add('copied');
+            setTimeout(() => {
+              copyButton.textContent = original;
+              copyButton.classList.remove('copied');
+            }, 1600);
+            showToast('规则链接已复制');
+          } catch {
+            showToast('复制失败，请检查浏览器剪贴板权限');
+          }
+        });
         container.append(card);
       });
     </script>
