@@ -38,8 +38,21 @@
       .search svg { flex: none; color: var(--muted); }
       .search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 15px; }
       .search:focus-within { box-shadow: var(--shadow), 0 0 0 3px var(--ring); }
+      .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+      .filter {
+        margin: 0; padding: 7px 14px; border-radius: 999px; border: 1px solid transparent;
+        background: var(--card); color: var(--muted); box-shadow: var(--shadow);
+        font-size: 13px; font-weight: 500;
+      }
+      .filter:hover { background: var(--accent-soft); color: var(--accent); }
+      .filter[aria-pressed="true"] { background: var(--accent); color: #fff; }
+      .filter .badge { margin-left: 4px; opacity: .75; font-size: 12px; }
       .count { margin: 18px 0 0; color: var(--muted); font-size: 13px; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; margin-top: 22px; }
+      .group { margin-top: 28px; }
+      .group[hidden] { display: none; }
+      .group h3 { margin: 0 0 2px; font-size: 15px; font-weight: 600; color: var(--muted); }
+      .group-count { margin-left: 6px; font-size: 12px; font-weight: 500; opacity: .8; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; margin-top: 14px; }
       .card {
         display: flex; flex-direction: column; align-items: center; text-align: center;
         padding: 28px 18px 20px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow);
@@ -80,34 +93,55 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
           <input id="search" type="search" placeholder="搜索图标…" autocomplete="off">
         </label>
+        <div class="filters" id="filters" role="group" aria-label="按分类筛选">
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">全部<span class="badge">5</span></button>
+          <button type="button" class="filter" data-filter="games" aria-pressed="false">游戏<span class="badge">2</span></button>
+          <button type="button" class="filter" data-filter="ai" aria-pressed="false">AI与创作<span class="badge">2</span></button>
+          <button type="button" class="filter" data-filter="tools" aria-pressed="false">网络与工具<span class="badge">1</span></button>
+          <button type="button" class="filter" data-filter="media" aria-pressed="false">媒体<span class="badge">0</span></button>
+          <button type="button" class="filter" data-filter="auto" aria-pressed="false">汽车<span class="badge">0</span></button>
+        </div>
         <p class="count" id="count"></p>
       </header>
-      <section class="grid" aria-label="App 图标">
-        <article class="card">
-          <img class="icon" src="mobile-legends-bang-bang.png" alt="决胜巅峰图标" loading="lazy">
-          <h2>决胜巅峰</h2>
-          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/mobile-legends-bang-bang.png">复制地址</button>
-        </article>
-        <article class="card">
-          <img class="icon" src="honor-of-kings.png" alt="Honor of Kings 图标" loading="lazy">
-          <h2>Honor of Kings</h2>
-          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/honor-of-kings.png">复制地址</button>
-        </article>
-        <article class="card">
-          <img class="icon" src="stitch.png" alt="Stitch 图标" loading="lazy">
-          <h2>Stitch</h2>
-          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/stitch.png">复制地址</button>
-        </article>
-        <article class="card">
-          <img class="icon" src="muse.png" alt="Muse 图标" loading="lazy">
-          <h2>Muse</h2>
-          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/muse.png">复制地址</button>
-        </article>
-        <article class="card">
-          <img class="icon" src="tailscale.png" alt="Tailscale 图标" loading="lazy">
-          <h2>Tailscale</h2>
-          <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/tailscale.png">复制地址</button>
-        </article>
+      <section class="group" data-category="games" aria-label="游戏">
+        <h3>游戏<span class="group-count">2</span></h3>
+        <div class="grid">
+          <article class="card" data-category="games">
+            <img class="icon" src="mobile-legends-bang-bang.png" alt="决胜巅峰图标" loading="lazy">
+            <h2>决胜巅峰</h2>
+            <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/mobile-legends-bang-bang.png">复制地址</button>
+          </article>
+          <article class="card" data-category="games">
+            <img class="icon" src="honor-of-kings.png" alt="Honor of Kings 图标" loading="lazy">
+            <h2>Honor of Kings</h2>
+            <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/honor-of-kings.png">复制地址</button>
+          </article>
+        </div>
+      </section>
+      <section class="group" data-category="ai" aria-label="AI与创作">
+        <h3>AI与创作<span class="group-count">2</span></h3>
+        <div class="grid">
+          <article class="card" data-category="ai">
+            <img class="icon" src="stitch.png" alt="Stitch 图标" loading="lazy">
+            <h2>Stitch</h2>
+            <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/stitch.png">复制地址</button>
+          </article>
+          <article class="card" data-category="ai">
+            <img class="icon" src="muse.png" alt="Muse 图标" loading="lazy">
+            <h2>Muse</h2>
+            <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/muse.png">复制地址</button>
+          </article>
+        </div>
+      </section>
+      <section class="group" data-category="tools" aria-label="网络与工具">
+        <h3>网络与工具<span class="group-count">1</span></h3>
+        <div class="grid">
+          <article class="card" data-category="tools">
+            <img class="icon" src="tailscale.png" alt="Tailscale 图标" loading="lazy">
+            <h2>Tailscale</h2>
+            <button type="button" data-url="https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/tailscale.png">复制地址</button>
+          </article>
+        </div>
       </section>
       <p class="empty" id="empty">没有找到匹配的图标。</p>
       <footer>提示：GitHub 仓库文件页不能直接作为图标链接，请使用此页复制的 Raw 地址。<br><a href="https://github.com/leekowen/leeko-/tree/main/icons/app">查看仓库目录</a></footer>
@@ -115,27 +149,55 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script>
       const cards = [...document.querySelectorAll('.card')];
+      const groups = [...document.querySelectorAll('.group')];
+      const filters = [...document.querySelectorAll('.filter')];
       const count = document.querySelector('#count');
       const empty = document.querySelector('#empty');
       const toast = document.querySelector('#toast');
       let toastTimer;
+      let activeCategory = 'all';
       function updateCount(visible) {
-        count.textContent = visible === cards.length ? `共 ${cards.length} 个图标` : `找到 ${visible} / ${cards.length} 个图标`;
+        const filtered = activeCategory !== 'all' || document.querySelector('#search').value.trim() !== '';
+        count.textContent = !filtered && visible === cards.length
+          ? `共 ${cards.length} 个图标`
+          : `找到 ${visible} / ${cards.length} 个图标`;
+        empty.textContent = activeCategory !== 'all' && !document.querySelector('#search').value.trim()
+          ? '该分类暂无图标。'
+          : '没有找到匹配的图标。';
         empty.classList.toggle('show', visible === 0);
       }
-      updateCount(cards.length);
-      document.querySelector('#search').addEventListener('input', (event) => {
-        const keyword = event.target.value.trim().toLowerCase();
+      function applyFilters() {
+        const keyword = document.querySelector('#search').value.trim().toLowerCase();
         let visible = 0;
-        for (const card of cards) {
-          const name = card.querySelector('h2').textContent.toLowerCase();
-          const file = card.querySelector('img').getAttribute('src').toLowerCase();
-          const match = !keyword || name.includes(keyword) || file.includes(keyword);
-          card.hidden = !match;
-          if (match) visible += 1;
+        for (const group of groups) {
+          let groupVisible = 0;
+          for (const card of group.querySelectorAll('.card')) {
+            const name = card.querySelector('h2').textContent.toLowerCase();
+            const file = card.querySelector('img').getAttribute('src').toLowerCase();
+            const match = (activeCategory === 'all' || card.dataset.category === activeCategory)
+              && (!keyword || name.includes(keyword) || file.includes(keyword));
+            card.hidden = !match;
+            if (match) {
+              visible += 1;
+              groupVisible += 1;
+            }
+          }
+          group.hidden = groupVisible === 0;
+          group.querySelector('.group-count').textContent = groupVisible;
         }
         updateCount(visible);
-      });
+      }
+      applyFilters();
+      document.querySelector('#search').addEventListener('input', applyFilters);
+      for (const filter of filters) {
+        filter.addEventListener('click', () => {
+          activeCategory = filter.dataset.filter;
+          for (const btn of filters) {
+            btn.setAttribute('aria-pressed', String(btn === filter));
+          }
+          applyFilters();
+        });
+      }
       function showToast(text) {
         toast.textContent = text;
         toast.classList.add('show');

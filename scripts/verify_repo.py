@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only consistency checks for the leeko- repository.
 
-Runs 7 error checks that must all pass, and reports 2 known documentation
+Runs 8 error checks that must all pass, and reports 2 known documentation
 warnings (F-2, F-3) that do NOT affect the exit status.
 
 Exit code is 0 iff every error check passes. The script never writes files,
@@ -131,7 +131,7 @@ def check_3_icon_cards():
         fail(cid, "无法解析 %s: %s" % (ICON_JSON, exc))
         return
     html = read_text(ICON_INDEX)
-    cards = re.findall(r"<article class=\"card\">(.*?)</article>", html, re.S)
+    cards = re.findall(r"<article class=\"card\"[^>]*>(.*?)</article>", html, re.S)
     card_map = {}
     for card in cards:
         m_src = re.search(r"<img[^>]*\bsrc=\"([^\"]+)\"", card)
@@ -250,6 +250,83 @@ def check_7_no_secrets():
         fail(cid, "发现疑似敏感信息：%s" % "; ".join(findings))
 
 
+CATEGORIES = {
+    "games": "游戏",
+    "ai": "AI与创作",
+    "tools": "网络与工具",
+    "media": "媒体",
+    "auto": "汽车",
+}
+LABEL_TO_SLUG = {label: slug for slug, label in CATEGORIES.items()}
+
+
+def check_8_icon_categories():
+    """Icon categories agree across leeko-icons.json, index.html and README."""
+    cid = "8"
+    try:
+        icons = load_icon_data().get("icons", [])
+    except Exception as exc:  # noqa: BLE001
+        fail(cid, "无法解析 %s: %s" % (ICON_JSON, exc))
+        return
+    json_map = {}
+    for item in icons:
+        slug = item.get("category")
+        if slug not in CATEGORIES:
+            fail(cid, "%s: JSON category 无效或缺失: %r" % (item.get("name"), slug))
+            continue
+        json_map[item["name"]] = slug
+
+    html = read_text(ICON_INDEX)
+    html_map = {}
+    for attrs, body in re.findall(r"<article class=\"card\"([^>]*)>(.*?)</article>", html, re.S):
+        m_src = re.search(r"<img[^>]*\bsrc=\"([^\"]+)\"", body)
+        m_cat = re.search(r"\bdata-category=\"([^\"]+)\"", attrs)
+        if not m_src:
+            continue
+        name = Path(m_src.group(1)).name
+        slug = m_cat.group(1) if m_cat else None
+        if slug not in CATEGORIES:
+            fail(cid, "%s: 页面卡片 data-category 无效或缺失: %r" % (name, slug))
+            continue
+        html_map[name] = slug
+
+    filter_slugs = set(re.findall(r"\bdata-filter=\"([^\"]+)\"", html)) - {"all"}
+    if filter_slugs != set(CATEGORIES):
+        fail(cid, "页面分类筛选按钮与分类清单不一致：页面=%s，清单=%s"
+             % (sorted(filter_slugs), sorted(CATEGORIES)))
+
+    readme_map = {}
+    last_order = -1
+    sorted_ok = True
+    for line in read_text(ROOT_README).splitlines():
+        m = re.match(
+            r"\|\s*<img[^>]*\bsrc=\"([^\"]+)\"[^>]*>\s*\|\s*([^|]*?)\s*\|\s*"
+            r"([^|]*?)\s*\|\s*`([^`]+)`\s*\|",
+            line,
+        )
+        if not m:
+            continue
+        name = Path(m.group(4)).name
+        label = m.group(3)
+        slug = LABEL_TO_SLUG.get(label)
+        if slug is None:
+            fail(cid, "%s: README 分类无效: %r" % (name, label))
+            continue
+        readme_map[name] = slug
+        order = list(CATEGORIES).index(slug)
+        if order < last_order:
+            sorted_ok = False
+        last_order = order
+    if not sorted_ok:
+        fail(cid, "README 图标表未按分类顺序排序")
+
+    if json_map and json_map == html_map == readme_map:
+        print("[PASS] 8. 图标分类三方一致（JSON / 页面 / README，共 %d 项）" % len(json_map))
+    else:
+        fail(cid, "图标分类三方不一致：JSON=%s，页面=%s，README=%s"
+             % (sorted(json_map.items()), sorted(html_map.items()), sorted(readme_map.items())))
+
+
 # ---------------------------------------------------------------------------
 # Warnings (non-fatal)
 # ---------------------------------------------------------------------------
@@ -311,6 +388,7 @@ def main():
         check_5_icon_relative_paths,
         check_6_list_syntax,
         check_7_no_secrets,
+        check_8_icon_categories,
     ):
         check()
 
@@ -327,14 +405,14 @@ def main():
 
     print("-" * 60)
     if errors:
-        print("错误检查: %d/7 通过，%d 项失败:" % (7 - len(errors), len(errors)))
+        print("错误检查: %d/8 通过，%d 项失败:" % (8 - len(errors), len(errors)))
         for cid, msg in errors:
             print("  [FAIL %s] %s" % (cid, msg))
         print("=" * 60)
         print("结果: 失败")
         return 1
 
-    print("错误检查: 7/7 全部通过")
+    print("错误检查: 8/8 全部通过")
     print("=" * 60)
     print("结果: 通过（错误检查全过，%d 项告警不影响退出码）" % len(warnings))
     return 0

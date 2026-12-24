@@ -3,23 +3,28 @@
   "icons": [
     {
       "name": "honor-of-kings.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/honor-of-kings.png"
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/honor-of-kings.png",
+      "category": "games"
     },
     {
       "name": "mobile-legends-bang-bang.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/mobile-legends-bang-bang.png"
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/mobile-legends-bang-bang.png",
+      "category": "games"
     },
     {
       "name": "stitch.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/stitch.png"
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/stitch.png",
+      "category": "ai"
     },
     {
       "name": "muse.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/muse.png"
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/muse.png",
+      "category": "ai"
     },
     {
       "name": "tailscale.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/tailscale.png"
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/tailscale.png",
+      "category": "tools"
     }
   ],
   "description": "leeko Icons 是用于 Loon 与 Surge 的个人图标集。JSON 中的 url 均为 GitHub Raw 直链，可直接用于 img-url 或 icon-url。"
