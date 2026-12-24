@@ -21,8 +21,9 @@
 | <img src="icons/app/preview/stitch.png" width="44"> | Stitch | AI与创作 | `stitch.png` |
 | <img src="icons/app/preview/muse.png" width="44"> | Muse | AI与创作 | `muse.png` |
 | <img src="icons/app/preview/tailscale.png" width="44"> | Tailscale | 网络与工具 | `tailscale.png` |
+| <img src="icons/app/preview/soda-music.png" width="44"> | 汽水音乐 | 媒体 | `soda-music.png` |
 
-分类按 `games`（游戏）、`ai`（AI与创作）、`tools`（网络与工具）排序；`media`（媒体）、`auto`（汽车）为预留分类，暂无图标。
+分类按 `games`（游戏）、`ai`（AI与创作）、`tools`（网络与工具）、`media`（媒体）排序；`auto`（汽车）为预留分类，暂无图标。
 
 图标直链格式（把文件名换成需要的即可）：
 
@@ -88,7 +89,7 @@ scripts/            仓库一致性校验脚本（verify_repo.py，只读）
 
 1. 准备正方形 PNG，建议统一 **256 × 256**（现有图标含 192 × 192 与 256 × 256 两种尺寸）。
 2. 文件放入 `icons/app/`，文件名用小写英文加连字符，如 `tailscale.png`。
-3. 确定分类：`games`（游戏）、`ai`（AI与创作）、`tools`（网络与工具），预留 `media`（媒体）、`auto`（汽车）。一个图标只归一个分类。
+3. 确定分类：`games`（游戏）、`ai`（AI与创作）、`tools`（网络与工具）、`media`（媒体），预留 `auto`（汽车）。一个图标只归一个分类。
 4. 在 `Other/leeko-icons.json` 条目中加 `category` 字段（填 slug），在 `icons/app/index.html` 对应分类分组内加一张带 `data-category` 的卡片，在 README 图标表按分类排序加上中文分类，并在 `icons/app/preview/` 放一张同名圆角预览图供 README 表格展示。
 5. 运行校验，全部通过再提交：
 
