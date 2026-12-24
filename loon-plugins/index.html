@@ -3,100 +3,609 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Leeko 的 Loon 插件，可一键导入 Loon 或复制插件链接。">
-    <title>Leeko Loon 插件</title>
+    <meta name="description" content="LEEKO 的 Loon 插件仓库，可一键导入 Loon 或复制插件链接。">
+    <title>LEEKO · Loon 插件</title>
+    <link rel="icon" href="../icons/app/preview/muse.png">
+    <script>
+      // 首屏前定主题，避免闪烁：手动选择优先，其次跟随系统
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem('leeko-plugins-theme'); } catch (e) {}
+        var dark = saved ? saved === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <style>
       :root {
-        color-scheme: light dark;
-        --bg: #f7f5f0; --panel: #ffffff; --line: #e7e1d5;
-        --text: #23201a; --muted: #7a7364; --accent: #0f766e;
-        --accent-soft: rgba(15,118,110,.1);
+        --bg: #f7f8fa; --card: #ffffff; --card-hover: #fbfbfc;
+        --line: #e8eaee; --text: #111318; --muted: #6b7280; --faint: #b6bcc7;
+        --pill: #eef0f3; --pill-hover: #e3e6eb;
+        --glass: rgba(255,255,255,.78);
+        --shadow: 0 1px 2px rgba(17,19,24,.04), 0 8px 24px rgba(17,19,24,.05);
+        --shadow-float: 0 4px 16px rgba(17,19,24,.10), 0 12px 40px rgba(17,19,24,.10);
         --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       }
-      @media (prefers-color-scheme: dark) {
-        :root { --bg:#171512; --panel:#211e19; --line:#37322a; --text:#f0eadd; --muted:#a89f8d; --accent:#2dd4bf; --accent-soft:rgba(45,212,191,.12); }
+      :root[data-theme="dark"] {
+        --bg: #000000; --card: #141414; --card-hover: #1a1a1a;
+        --line: #262626; --text: #f5f5f7; --muted: #98989f; --faint: #48484e;
+        --pill: #232326; --pill-hover: #2e2e32;
+        --glass: rgba(28,28,30,.78);
+        --shadow: 0 1px 2px rgba(0,0,0,.4);
+        --shadow-float: 0 4px 16px rgba(0,0,0,.5), 0 12px 40px rgba(0,0,0,.5);
       }
       * { box-sizing: border-box; }
-      body { margin:0; min-width:320px; background:var(--bg); color:var(--text); }
-      main { width:min(860px, calc(100% - 40px)); margin:0 auto; padding:56px 0 48px; }
-      h1 { margin:0 0 12px; font-size:clamp(28px,5vw,38px); letter-spacing:-.02em; }
-      .intro { margin:0; max-width:620px; color:var(--muted); line-height:1.7; }
-      .meta { display:flex; flex-wrap:wrap; gap:8px 22px; margin:22px 0 18px; font-family:var(--mono); font-size:12.5px; color:var(--muted); }
-      .meta b { color:var(--text); font-weight:600; }
-      .search { width:100%; padding:12px 16px; margin:0 0 22px; border:1px solid var(--line); border-radius:12px; background:var(--panel); color:var(--text); font:inherit; }
-      .search:focus { outline:2px solid var(--accent); outline-offset:1px; }
-      .card { display:flex; align-items:center; gap:18px; padding:20px 22px; margin:0 0 14px; border:1px solid var(--line); border-radius:16px; background:var(--panel); }
-      .badge { display:grid; width:52px; height:52px; flex:none; place-items:center; border-radius:14px; color:#fff; background:linear-gradient(135deg,#0f766e,#14b8a6); font-size:20px; font-weight:800; text-decoration:none; }
-      .body { flex:1; min-width:0; }
-      .title { display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 12px; }
-      h2 { margin:0; font-size:17px; }
-      .file { font-family:var(--mono); font-size:12px; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:6px; }
-      .body p { margin:6px 0 0; color:var(--muted); font-size:14px; line-height:1.6; }
-      .actions { display:flex; gap:9px; flex:none; }
-      .actions a, .actions button { border-radius:9px; padding:10px 16px; font:inherit; font-size:13.5px; font-weight:600; cursor:pointer; text-decoration:none; }
-      .import { color:#fff; background:var(--accent); border:1px solid var(--accent); }
-      .copy { color:var(--text); background:transparent; border:1px solid var(--line); }
-      .copy.copied { color:#fff; background:var(--accent); border-color:var(--accent); }
-      .empty { color:var(--muted); text-align:center; padding:32px 0; display:none; }
-      footer { margin-top:28px; color:var(--muted); font-size:13px; }
-      footer a { color:var(--accent); text-decoration:none; }
-      .toast { position:fixed; left:50%; bottom:28px; transform:translate(-50%,16px); padding:10px 18px; border-radius:999px; background:var(--text); color:var(--bg); font-size:13.5px; opacity:0; pointer-events:none; transition:.2s; }
-      .toast.show { opacity:1; transform:translate(-50%,0); }
-      @media (max-width:640px){ .card{flex-wrap:wrap} .actions{width:100%} .actions a,.actions button{flex:1;text-align:center} }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; min-width: 320px; background: var(--bg); color: var(--text); }
+      a { color: inherit; }
+      button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+      /* ---------- 顶部栏 ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 30;
+        background: var(--glass); backdrop-filter: blur(18px) saturate(1.6);
+        -webkit-backdrop-filter: blur(18px) saturate(1.6);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-inner {
+        width: min(1240px, calc(100% - 40px)); margin: 0 auto; height: 64px;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+      .brand-mark {
+        display: grid; place-items: center; width: 42px; height: 42px; flex: none;
+        border-radius: 50%; background: var(--text); color: var(--bg);
+        font-size: 19px; font-weight: 800; letter-spacing: -.02em;
+      }
+      .brand-name { font-size: 17px; font-weight: 700; line-height: 1.2; }
+      .brand-sub { font-size: 12.5px; color: var(--muted); line-height: 1.3; }
+      .top-links { display: flex; align-items: center; gap: 26px; }
+      .top-links a {
+        display: inline-flex; align-items: center; gap: 7px;
+        color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 500;
+      }
+      .top-links a:hover { color: var(--text); }
+      .theme-toggle {
+        display: grid; place-items: center; width: 38px; height: 38px;
+        border-radius: 50%; color: var(--muted);
+      }
+      .theme-toggle:hover { background: var(--pill); color: var(--text); }
+      .theme-toggle .sun { display: none; }
+      :root[data-theme="dark"] .theme-toggle .sun { display: block; }
+      :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+
+      main { width: min(1240px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0 130px; }
+
+      /* ---------- 搜索 ---------- */
+      .search-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
+      .search {
+        display: flex; align-items: center; gap: 10px;
+        width: min(520px, 100%); height: 54px; padding: 0 12px 0 20px;
+        border: 1px solid var(--line); border-radius: 999px;
+        background: var(--card); box-shadow: var(--shadow);
+      }
+      .search:focus-within { border-color: var(--faint); }
+      .search svg { flex: none; color: var(--muted); }
+      .search input {
+        flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+        color: var(--text); font: inherit; font-size: 15.5px;
+      }
+      .search input::placeholder { color: var(--faint); }
+      .search kbd {
+        flex: none; padding: 3px 8px; border: 1px solid var(--line); border-bottom-width: 2px;
+        border-radius: 6px; font-family: var(--mono); font-size: 12px; color: var(--muted);
+      }
+      .search-clear {
+        display: none; flex: none; width: 28px; height: 28px; border-radius: 50%;
+        background: var(--pill); color: var(--muted); font-size: 15px; line-height: 1;
+      }
+      .search.has-text .search-clear { display: grid; place-items: center; }
+      .search.has-text kbd { display: none; }
+      .count-line { text-align: center; color: var(--muted); font-size: 13.5px; margin: 0 0 30px; }
+      .count-line b { color: var(--text); font-family: var(--mono); font-weight: 600; }
+
+      /* ---------- 分组与卡片 ---------- */
+      .group { margin-bottom: 38px; scroll-margin-top: 150px; }
+      .group-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+      .group-letter { font-size: 15px; font-weight: 700; color: var(--muted); }
+      .group-line { flex: 1; height: 1px; background: var(--line); }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .card {
+        display: flex; flex-direction: column; padding: 22px;
+        border: 1px solid var(--line); border-radius: 20px;
+        background: var(--card); box-shadow: var(--shadow);
+        cursor: pointer; transition: background .15s, transform .15s, box-shadow .15s;
+      }
+      .card:hover { background: var(--card-hover); transform: translateY(-2px); box-shadow: var(--shadow-float); }
+      .card-head { display: flex; align-items: center; gap: 14px; }
+      .card-icon {
+        width: 62px; height: 62px; flex: none; border-radius: 16px;
+        border: 1px solid var(--line); object-fit: cover; background: #fff;
+      }
+      .card-title { flex: 1; min-width: 0; }
+      .card-title h2 {
+        margin: 0; font-size: 18.5px; font-weight: 650; letter-spacing: -.01em;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .card-file {
+        margin-top: 3px; font-family: var(--mono); font-size: 12px; color: var(--muted);
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .import-btn {
+        flex: none; padding: 8px 18px; border-radius: 999px;
+        background: var(--pill); font-size: 14px; font-weight: 650; text-decoration: none;
+      }
+      .import-btn:hover { background: var(--pill-hover); }
+      .card-desc {
+        margin: 16px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.65;
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .card-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+      .tag {
+        padding: 3px 10px; border-radius: 999px; background: var(--pill);
+        color: var(--muted); font-size: 12px; font-weight: 550;
+      }
+      .card-foot {
+        display: flex; align-items: center; gap: 9px;
+        margin-top: auto; padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .card-tags { margin-bottom: 16px; }
+      .author-avatar {
+        display: grid; place-items: center; width: 24px; height: 24px; flex: none;
+        border-radius: 50%; background: var(--text); color: var(--bg);
+        font-size: 11.5px; font-weight: 800;
+      }
+      .author-name { font-size: 13.5px; font-weight: 600; }
+      .card-foot .spacer { flex: 1; }
+      .copy-btn { color: var(--muted); font-size: 13.5px; font-weight: 600; padding: 4px 2px; }
+      .copy-btn:hover { color: var(--text); }
+      .copy-btn.copied { color: #16a34a; }
+      .empty { display: none; text-align: center; color: var(--muted); padding: 70px 0; font-size: 15px; }
+
+      /* ---------- 右侧字母索引 ---------- */
+      .az-index {
+        position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 20;
+        display: flex; flex-direction: column; align-items: center; gap: 1px;
+      }
+      .az-index button {
+        width: 20px; height: 20px; border-radius: 50%; padding: 0;
+        font-size: 11px; font-weight: 650; color: var(--muted); line-height: 20px;
+      }
+      .az-index button:disabled { color: var(--faint); cursor: default; opacity: .55; }
+      .az-index button.current { background: var(--text); color: var(--bg); }
+
+      /* ---------- 底部 Dock ---------- */
+      .dock {
+        position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 30;
+        display: flex; gap: 4px; padding: 6px;
+        border: 1px solid var(--line); border-radius: 999px;
+        background: var(--glass); backdrop-filter: blur(18px) saturate(1.6);
+        -webkit-backdrop-filter: blur(18px) saturate(1.6);
+        box-shadow: var(--shadow-float);
+      }
+      .dock button {
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 9px 18px; border-radius: 999px;
+        font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap;
+      }
+      .dock button.active { background: var(--pill); color: var(--text); }
+      .dock .n { font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+      .dock button.active .n { color: var(--muted); }
+
+      footer { text-align: center; color: var(--muted); font-size: 13px; padding-bottom: 8px; }
+      footer a { color: var(--muted); text-decoration: none; }
+      footer a:hover { color: var(--text); }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 92px; transform: translate(-50%, 14px); z-index: 40;
+        padding: 10px 20px; border-radius: 999px; background: var(--text); color: var(--bg);
+        font-size: 13.5px; font-weight: 550; opacity: 0; pointer-events: none; transition: .2s;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      /* ---------- 详情页 ---------- */
+      .detail { display: none; }
+      body.show-detail .list-view { display: none; }
+      body.show-detail .detail { display: block; }
+      body.show-detail .az-index, body.show-detail .dock { display: none; }
+      .detail-card {
+        width: min(880px, 100%); margin: 0 auto; padding: 30px 34px 36px;
+        border: 1px solid var(--line); border-radius: 24px;
+        background: var(--card); box-shadow: var(--shadow);
+      }
+      .detail-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+      .back-link, .repo-link { color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 600; }
+      .back-link:hover, .repo-link:hover { color: var(--text); }
+      .detail-head { display: flex; gap: 20px; align-items: center; }
+      .detail-icon {
+        width: 92px; height: 92px; flex: none; border-radius: 22px;
+        border: 1px solid var(--line); object-fit: cover; background: #fff;
+      }
+      .detail-head h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); letter-spacing: -.02em; }
+      .detail-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .chip {
+        padding: 4px 12px; border-radius: 999px; background: var(--pill);
+        color: var(--muted); font-size: 12.5px; font-weight: 600;
+      }
+      .chip.mono { font-family: var(--mono); font-weight: 500; }
+      .detail-section { margin-top: 32px; }
+      .detail-section h3 { margin: 0 0 14px; font-size: 16px; }
+      .detail-section p { margin: 0 0 10px; color: var(--muted); line-height: 1.75; font-size: 14.5px; }
+      .client-row {
+        display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+        border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px;
+      }
+      .client-name { font-weight: 650; font-size: 14.5px; }
+      .client-file { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .client-row .spacer { flex: 1; }
+      .btn-primary {
+        padding: 10px 22px; border-radius: 999px; background: var(--text); color: var(--bg);
+        font-size: 14px; font-weight: 650; text-decoration: none; flex: none;
+      }
+      .btn-ghost {
+        padding: 10px 20px; border-radius: 999px; background: var(--pill);
+        font-size: 14px; font-weight: 650; flex: none;
+      }
+      .btn-ghost:hover { background: var(--pill-hover); }
+      .host-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .host-chip {
+        padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line);
+        font-family: var(--mono); font-size: 12.5px; color: var(--muted);
+      }
+      .rule-list { margin: 0; padding: 0; list-style: none; }
+      .rule-list li {
+        display: flex; gap: 12px; align-items: baseline; padding: 9px 2px;
+        border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 13px;
+      }
+      .rule-list li:last-child { border-bottom: 0; }
+      .rule-type { color: var(--muted); flex: none; }
+      .rule-action { margin-left: auto; color: #dc2626; font-weight: 700; flex: none; }
+      .file-links { display: flex; flex-wrap: wrap; gap: 10px; }
+      .file-links a {
+        padding: 9px 16px; border: 1px solid var(--line); border-radius: 12px;
+        font-family: var(--mono); font-size: 13px; text-decoration: none; color: var(--muted);
+      }
+      .file-links a:hover { color: var(--text); border-color: var(--faint); }
+
+      @media (max-width: 1080px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 700px) {
+        .grid { grid-template-columns: 1fr; }
+        .az-index { display: none; }
+        .top-links a .link-text { display: none; }
+        .top-links { gap: 18px; }
+        main { padding-top: 24px; }
+        .detail-card { padding: 24px 20px 30px; }
+        .detail-head { flex-direction: column; align-items: flex-start; }
+        .dock button { padding: 9px 13px; font-size: 13.5px; }
+        .dock .n { display: none; }
+      }
     </style>
   </head>
   <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./" aria-label="LEEKO Loon 插件首页">
+          <span class="brand-mark">L</span>
+          <span>
+            <span class="brand-name">LEEKO</span><br>
+            <span class="brand-sub">Loon 插件仓库</span>
+          </span>
+        </a>
+        <nav class="top-links">
+          <a href="../icons/app/"><span class="link-text">App 图标库</span></a>
+          <a href="../loon-rules/"><span class="link-text">Loon 规则集</span></a>
+          <a href="https://github.com/leekowen/LEEKO/tree/main/loon-plugins" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            <span class="link-text">GitHub</span>
+          </a>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换深色模式">
+            <svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+            <svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
     <main>
-      <header>
-        <h1>Loon 插件</h1>
-        <p class="intro">点击「导入 Loon」可直接导入，也可复制插件链接手动添加。插件远程引用，更新后在 Loon 里更新即可。</p>
-        <div class="meta"><span>插件 <b id="count">-</b></span><span>格式 <b>.plugin</b></span><span>更新 <b>远程引用 · 自动生效</b></span></div>
-        <input class="search" id="search" type="search" placeholder="搜索插件…" aria-label="搜索插件">
-      </header>
-      <section id="plugins" aria-label="Loon 插件"></section>
-      <p class="empty" id="empty">没有匹配的插件</p>
-      <footer><a href="../icons/app/">App 图标库</a> · <a href="../loon-rules/">Loon 规则集</a> · <a href="https://github.com/leekowen/leeko-/tree/main/loon-plugins">GitHub 仓库</a></footer>
+      <div class="list-view">
+        <div class="search-wrap">
+          <label class="search" id="searchBox">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search" type="search" placeholder="搜索插件名称" aria-label="搜索插件" autocomplete="off">
+            <kbd>/</kbd>
+            <button class="search-clear" id="searchClear" type="button" aria-label="清除搜索">×</button>
+          </label>
+        </div>
+        <p class="count-line">共 <b id="count">-</b> 个插件 · 远程引用，更新后在 Loon 里更新即可</p>
+        <section id="groups" aria-label="插件列表"></section>
+        <p class="empty" id="empty">没有匹配的插件</p>
+        <footer>
+          <a href="https://github.com/leekowen/LEEKO">github.com/leekowen/LEEKO</a>
+          · <a href="../icons/app/">App 图标库</a>
+          · <a href="../loon-rules/">Loon 规则集</a>
+        </footer>
+      </div>
+
+      <section class="detail" id="detail" aria-label="插件详情"></section>
     </main>
+
+    <nav class="az-index" id="azIndex" aria-label="字母索引"></nav>
+
+    <nav class="dock" id="dock" aria-label="按客户端筛选">
+      <button type="button" data-client="all" class="active">全部 <span class="n" data-count="all"></span></button>
+      <button type="button" data-client="loon">Loon <span class="n" data-count="loon"></span></button>
+      <button type="button" data-client="surge">Surge <span class="n" data-count="surge"></span></button>
+      <button type="button" data-client="quantumultx">Quantumult X <span class="n" data-count="quantumultx"></span></button>
+    </nav>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script>
       const plugins = [
         {
-          name: '汽水音乐去广告（Muse版）',
-          description: '拦截字节穿山甲广告 SDK 域名，针对汽水音乐开屏/弹窗广告。建议配合 HTTPDNS 拦截器与广告平台拦截器使用，安装后重装一次汽水音乐。',
+          id: 'soda-music',
+          name: '汽水音乐去广告',
+          version: 'v1 · 域名拦截版',
           file: 'SodaMusic_Muse.plugin',
-          badge: '汽'
+          icon: '../icons/app/preview/soda-music.png',
+          letter: 'Q',
+          clients: ['loon'],
+          tags: ['去广告', '汽水音乐', 'iOS'],
+          author: 'LEEKO',
+          description: '拦截字节穿山甲广告 SDK 域名，针对汽水音乐开屏 / 弹窗广告。建议配合 HTTPDNS 拦截器与广告平台拦截器使用，安装后重装一次汽水音乐。',
+          detail: [
+            '域名拦截版：拦截穿山甲广告 SDK 与字节广告中台域名。与可莉通用插件重复拦截无冲突。',
+            '安装后建议卸载重装一次汽水音乐，清除开屏广告缓存。若开屏广告走字节 TNC 加密通道，域名拦截可能无效，需等待上游去广告插件恢复对应规则。',
+            '当前为 v1，未经真机完整验证；插件通过远程链接导入，仓库更新后在 Loon 里更新插件即可生效，无需重新导入。'
+          ],
+          mitm: ['*.pangolin-sdk-toutiao.com', '*.pangle.io', 'ad.toutiao.com'],
+          rules: [
+            ['DOMAIN-SUFFIX', 'pangolin-sdk-toutiao.com', 'REJECT'],
+            ['DOMAIN-SUFFIX', 'pangle.io', 'REJECT'],
+            ['DOMAIN', 'ad.toutiao.com', 'REJECT'],
+            ['DOMAIN-SUFFIX', 'ad.toutiao.com', 'REJECT']
+          ]
         }
       ];
       const baseUrl = 'https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/';
-      const container = document.querySelector('#plugins');
-      const empty = document.querySelector('#empty');
-      const toast = document.querySelector('#toast');
+      const repoUrl = 'https://github.com/leekowen/LEEKO/blob/main/loon-plugins/';
+      const clientNames = { loon: 'Loon', surge: 'Surge', quantumultx: 'Quantumult X' };
+
+      const groupsEl = document.querySelector('#groups');
+      const emptyEl = document.querySelector('#empty');
+      const detailEl = document.querySelector('#detail');
+      const toastEl = document.querySelector('#toast');
+      const searchInput = document.querySelector('#search');
+      const searchBox = document.querySelector('#searchBox');
+      let activeClient = 'all';
       let toastTimer;
-      document.querySelector('#count').textContent = plugins.length;
-      function showToast(text){ toast.textContent=text; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove('show'),1800); }
-      plugins.forEach((plugin)=>{
-        const rawUrl = `${baseUrl}${plugin.file}`;
-        const importUrl = `https://www.nsloon.com/openloon/import?plugin=${encodeURIComponent(rawUrl)}`;
-        const card = document.createElement('article');
-        card.className='card';
-        card.dataset.search = `${plugin.name} ${plugin.description} ${plugin.file}`.toLowerCase();
-        card.innerHTML = `
-          <a class="badge" href="${importUrl}" aria-label="导入 ${plugin.name} 到 Loon" title="点击导入到 Loon">${plugin.badge}</a>
-          <div class="body"><div class="title"><h2>${plugin.name}</h2><span class="file">${plugin.file}</span></div><p>${plugin.description}</p></div>
-          <div class="actions"><a class="import" href="${importUrl}">导入 Loon</a><button class="copy" type="button">复制链接</button></div>`;
-        const copyButton = card.querySelector('.copy');
-        copyButton.addEventListener('click', async ()=>{
-          try{ await navigator.clipboard.writeText(rawUrl); const o=copyButton.textContent; copyButton.textContent='已复制 ✓'; copyButton.classList.add('copied'); setTimeout(()=>{copyButton.textContent=o;copyButton.classList.remove('copied');},1600); showToast('插件链接已复制'); }
-          catch{ showToast('复制失败，请检查浏览器剪贴板权限'); }
+
+      function rawUrl(plugin) { return baseUrl + plugin.file; }
+      function importUrl(plugin) {
+        return 'https://www.nsloon.com/openloon/import?plugin=' + encodeURIComponent(rawUrl(plugin));
+      }
+      function showToast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+      }
+      async function copyLink(plugin, button) {
+        try {
+          await navigator.clipboard.writeText(rawUrl(plugin));
+          if (button) {
+            const original = button.textContent;
+            button.textContent = '已复制 ✓';
+            button.classList.add('copied');
+            setTimeout(() => { button.textContent = original; button.classList.remove('copied'); }, 1600);
+          }
+          showToast('插件链接已复制');
+        } catch (e) {
+          showToast('复制失败，请检查浏览器剪贴板权限');
+        }
+      }
+      function matches(plugin) {
+        const q = searchInput.value.trim().toLowerCase();
+        const clientOk = activeClient === 'all' || plugin.clients.includes(activeClient);
+        const searchOk = !q || (plugin.name + ' ' + plugin.description + ' ' + plugin.file + ' ' + plugin.tags.join(' '))
+          .toLowerCase().includes(q);
+        return clientOk && searchOk;
+      }
+
+      function renderList() {
+        const visible = plugins.filter(matches);
+        document.querySelector('#count').textContent = visible.length;
+        emptyEl.style.display = visible.length ? 'none' : 'block';
+        emptyEl.textContent = activeClient !== 'all' && !searchInput.value.trim()
+          ? '暂无支持 ' + clientNames[activeClient] + ' 的插件'
+          : '没有匹配的插件';
+
+        const byLetter = {};
+        visible.forEach(p => { (byLetter[p.letter] = byLetter[p.letter] || []).push(p); });
+        groupsEl.innerHTML = '';
+        Object.keys(byLetter).sort().forEach(letter => {
+          const group = document.createElement('div');
+          group.className = 'group';
+          group.id = 'group-' + letter;
+          group.dataset.letter = letter;
+          group.innerHTML = '<div class="group-head"><span class="group-letter">' + letter +
+            '</span><span class="group-line"></span></div>';
+          const grid = document.createElement('div');
+          grid.className = 'grid';
+          byLetter[letter].forEach(plugin => grid.append(cardFor(plugin)));
+          group.append(grid);
+          groupsEl.append(group);
         });
-        container.append(card);
+        renderAzIndex();
+      }
+
+      function cardFor(plugin) {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.setAttribute('role', 'link');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', plugin.name + ' 详情');
+        const canImport = activeClient === 'all' || activeClient === 'loon';
+        card.innerHTML =
+          '<div class="card-head">' +
+            '<img class="card-icon" src="' + plugin.icon + '" alt="">' +
+            '<div class="card-title"><h2>' + plugin.name + '</h2>' +
+            '<div class="card-file">' + plugin.file + ' · ' + plugin.version + '</div></div>' +
+            (canImport
+              ? '<a class="import-btn" href="' + importUrl(plugin) + '">导入</a>'
+              : '<button class="import-btn" type="button">复制</button>') +
+          '</div>' +
+          '<p class="card-desc">' + plugin.description + '</p>' +
+          '<div class="card-tags">' + plugin.tags.map(t => '<span class="tag">' + t + '</span>').join('') + '</div>' +
+          '<div class="card-foot">' +
+            '<span class="author-avatar">' + plugin.author.charAt(0) + '</span>' +
+            '<span class="author-name">' + plugin.author + '</span>' +
+            '<span class="spacer"></span>' +
+            '<button class="copy-btn" type="button">复制链接</button>' +
+          '</div>';
+        const open = () => { location.hash = '#/plugin/' + plugin.id; };
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
+        card.querySelectorAll('a, button').forEach(el =>
+          el.addEventListener('click', e => e.stopPropagation()));
+        card.querySelector('.copy-btn').addEventListener('click', e => copyLink(plugin, e.currentTarget));
+        const importBtn = card.querySelector('.import-btn');
+        if (importBtn.tagName === 'BUTTON') {
+          importBtn.addEventListener('click', e => copyLink(plugin, e.currentTarget));
+        }
+        return card;
+      }
+
+      function renderAzIndex() {
+        const present = new Set(plugins.filter(matches).map(p => p.letter));
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('');
+        const nav = document.querySelector('#azIndex');
+        nav.innerHTML = '';
+        letters.forEach(letter => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = letter;
+          btn.disabled = !present.has(letter);
+          btn.dataset.letter = letter;
+          btn.setAttribute('aria-label', '跳到 ' + letter + ' 分组');
+          btn.addEventListener('click', () => {
+            const target = document.querySelector('#group-' + letter);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          nav.append(btn);
+        });
+        updateAzCurrent();
+      }
+      function updateAzCurrent() {
+        const groups = [...document.querySelectorAll('.group')];
+        if (!groups.length) return;
+        let current = groups[0].dataset.letter;
+        groups.forEach(g => { if (g.getBoundingClientRect().top <= 180) current = g.dataset.letter; });
+        document.querySelectorAll('#azIndex button').forEach(btn =>
+          btn.classList.toggle('current', btn.dataset.letter === current));
+      }
+      window.addEventListener('scroll', updateAzCurrent, { passive: true });
+
+      function renderDetail(plugin) {
+        document.title = plugin.name + ' · LEEKO Loon 插件';
+        detailEl.innerHTML =
+          '<div class="detail-card">' +
+            '<div class="detail-top">' +
+              '<a class="back-link" href="#/">← 返回</a>' +
+              '<a class="repo-link" href="' + repoUrl + plugin.file + '" target="_blank" rel="noopener">在 GitHub 查看</a>' +
+            '</div>' +
+            '<div class="detail-head">' +
+              '<img class="detail-icon" src="' + plugin.icon + '" alt="">' +
+              '<div><h1>' + plugin.name + '</h1><div class="detail-chips">' +
+                plugin.tags.map(t => '<span class="chip">' + t + '</span>').join('') +
+                '<span class="chip mono">' + plugin.version + '</span>' +
+                '<span class="chip">作者 ' + plugin.author + '</span>' +
+              '</div></div>' +
+            '</div>' +
+            '<div class="detail-section"><h3>导入与订阅</h3>' +
+              plugin.clients.map(client =>
+                '<div class="client-row"><div><div class="client-name">' + clientNames[client] + '</div>' +
+                '<div class="client-file">' + plugin.file + '</div></div><span class="spacer"></span>' +
+                (client === 'loon'
+                  ? '<button class="btn-ghost" type="button" data-copy>复制链接</button>' +
+                    '<a class="btn-primary" href="' + importUrl(plugin) + '">一键导入 Loon</a>'
+                  : '<button class="btn-primary" type="button" data-copy>复制链接</button>') +
+                '</div>').join('') +
+            '</div>' +
+            '<div class="detail-section"><h3>详细说明</h3>' +
+              plugin.detail.map(p => '<p>' + p + '</p>').join('') +
+            '</div>' +
+            '<div class="detail-section"><h3>拦截规则 ' + plugin.rules.length + ' 条</h3>' +
+              '<ul class="rule-list">' + plugin.rules.map(r =>
+                '<li><span class="rule-type">' + r[0] + '</span><span>' + r[1] + '</span>' +
+                '<span class="rule-action">' + r[2] + '</span></li>').join('') + '</ul>' +
+            '</div>' +
+            '<div class="detail-section"><h3>MitM 主机名 ' + plugin.mitm.length + ' 个</h3>' +
+              '<div class="host-chips">' + plugin.mitm.map(h => '<span class="host-chip">' + h + '</span>').join('') + '</div>' +
+            '</div>' +
+            '<div class="detail-section"><h3>仓库文件</h3><div class="file-links">' +
+              '<a href="' + repoUrl + plugin.file + '" target="_blank" rel="noopener">' + plugin.file + '</a>' +
+              '<a href="' + repoUrl + 'README.md" target="_blank" rel="noopener">README.md</a>' +
+            '</div></div>' +
+          '</div>';
+        detailEl.querySelectorAll('[data-copy]').forEach(btn =>
+          btn.addEventListener('click', () => copyLink(plugin, btn)));
+      }
+
+      function route() {
+        const match = location.hash.match(/^#\/plugin\/(.+)$/);
+        const plugin = match && plugins.find(p => p.id === match[1]);
+        if (plugin) {
+          renderDetail(plugin);
+          document.body.classList.add('show-detail');
+          window.scrollTo(0, 0);
+        } else {
+          document.body.classList.remove('show-detail');
+          document.title = 'LEEKO · Loon 插件';
+        }
+      }
+      window.addEventListener('hashchange', route);
+
+      searchInput.addEventListener('input', () => {
+        searchBox.classList.toggle('has-text', !!searchInput.value);
+        renderList();
       });
-      document.querySelector('#search').addEventListener('input',(e)=>{
-        const q=e.target.value.trim().toLowerCase(); let visible=0;
-        container.querySelectorAll('.card').forEach((card)=>{ const show=!q||card.dataset.search.includes(q); card.style.display=show?'':'none'; if(show)visible++; });
-        empty.style.display=visible?'none':'block';
+      document.querySelector('#searchClear').addEventListener('click', () => {
+        searchInput.value = '';
+        searchBox.classList.remove('has-text');
+        renderList();
+        searchInput.focus();
       });
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          if (document.body.classList.contains('show-detail')) location.hash = '#/';
+          searchInput.focus();
+        }
+      });
+
+      document.querySelectorAll('#dock button').forEach(btn => {
+        const client = btn.dataset.client;
+        btn.querySelector('[data-count]').textContent =
+          client === 'all' ? plugins.length : plugins.filter(p => p.clients.includes(client)).length;
+        btn.addEventListener('click', () => {
+          activeClient = client;
+          document.querySelectorAll('#dock button').forEach(b =>
+            b.classList.toggle('active', b === btn));
+          renderList();
+        });
+      });
+
+      document.querySelector('#themeToggle').addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('leeko-plugins-theme', next); } catch (e) {}
+      });
+
+      renderList();
+      route();
     </script>
   </body>
 </html>
