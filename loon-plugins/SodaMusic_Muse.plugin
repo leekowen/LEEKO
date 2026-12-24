@@ -1,6 +1,6 @@
 #!name=汽水音乐去广告（Muse版）
 #!desc=拦截字节穿山甲广告SDK域名，针对汽水音乐开屏/弹窗广告。需配合HTTPDNS拦截器与广告平台拦截器使用。v1 域名拦截版，未经真机验证。
-#!author=Muse
+#!author=LEEKO
 #!system=ios
 #!tag=去广告,汽水音乐
 
