@@ -21,6 +21,8 @@
 | <img src="icons/app/preview/stitch.png" width="44"> | Stitch | AI与创作 | `stitch.png` |
 | <img src="icons/app/preview/muse.png" width="44"> | Muse | AI与创作 | `muse.png` |
 | <img src="icons/app/preview/tailscale.png" width="44"> | Tailscale | 网络与工具 | `tailscale.png` |
+| <img src="icons/app/preview/chuixueyun.png" width="44"> | 吹雪云 | 网络与工具 | `chuixueyun.png` |
+| <img src="icons/app/preview/liangxinyun.png" width="44"> | 良心云 | 网络与工具 | `liangxinyun.png` |
 | <img src="icons/app/preview/soda-music.png" width="44"> | 汽水音乐 | 媒体 | `soda-music.png` |
 
 分类按 `games`（游戏）、`ai`（AI与创作）、`tools`（网络与工具）、`media`（媒体）排序；`auto`（汽车）为预留分类，暂无图标。
