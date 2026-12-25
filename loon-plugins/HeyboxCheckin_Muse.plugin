@@ -1,16 +1,19 @@
 #!name=小黑盒签到（LEEKO版）
-#!desc=打开小黑盒App自动获取Cookie，每日08:30定时签到并核对任务列表确认成功。引用来源：原版 6otho/Loon_tool（Plugin/xiaoheihe.plugin、Js/heybox.js，https://github.com/6otho/Loon_tool），Surge转换参考 zhiaon/Modules；LEEKO版基于上述开源脚本修复重写，凭据仅存本机。打开App本身会自动签到，本插件只补没打开的日子；签名参数过期时打开App刷新凭据。需开启MitM与脚本。
+#!desc=打开小黑盒App自动获取Cookie，每日定时签到并核对任务列表确认成功，签到时间可在插件设置里修改（默认09:30）。引用来源：原版 6otho/Loon_tool（Plugin/xiaoheihe.plugin、Js/heybox.js，https://github.com/6otho/Loon_tool），Surge转换参考 zhiaon/Modules；LEEKO版基于上述开源脚本修复重写，凭据仅存本机。打开App本身会自动签到，本插件只补没打开的日子；签名参数过期时打开App刷新凭据。需开启MitM与脚本。
 #!author=LEEKO
 #!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
 #!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/heybox.png
 #!system=ios
 #!tag=签到,小黑盒
 
+[Argument]
+cron = input,"30 9 * * *",type=string,tag=签到时间,desc=五段 cron 格式为分 时 日 月 周；30 9 * * * 表示每天 09:30
+
 [Script]
 # 抓包获取 Cookie：只匹配 account/home_v2 精确路径，不匹配 task/sign_list
 http-request ^https:\/\/api\.xiaoheihe\.cn\/account\/home_v2\/?(\?|$) script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/HeyboxCheckin_Muse.js,requires-body=false,tag=小黑盒获取Cookie
-# 定时签到（每天 08:30），签后核对 task/list_v2/ 才报成功
-cron "30 8 * * *" script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/HeyboxCheckin_Muse.js,tag=小黑盒每日签到
+# 定时签到（时间由插件参数「签到时间」决定，默认每天 09:30），签后核对 task/list_v2/ 才报成功
+cron {cron} script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/HeyboxCheckin_Muse.js,tag=小黑盒每日签到
 
 [MitM]
 hostname = api.xiaoheihe.cn

@@ -1,12 +1,12 @@
 #!name=小黑盒签到（LEEKO版）
-#!desc=打开小黑盒App自动获取Cookie，每日08:30定时签到并核对任务列表确认成功。引用来源：原版 6otho/Loon_tool（Plugin/xiaoheihe.plugin、Js/heybox.js，https://github.com/6otho/Loon_tool），Surge转换参考 zhiaon/Modules 与 son.zhiaon.top/m/xiaoheihe-checkin.sgmodule；LEEKO版基于上述开源脚本修复重写，凭据仅存本机。打开App本身会自动签到，本插件只补没打开的日子；签名参数过期时打开App刷新凭据。需开启MITM与脚本。
+#!desc=打开小黑盒App自动获取Cookie，每日定时签到并核对任务列表确认成功，签到时间可在模块参数 cron_time 里修改（默认09:30）。引用来源：原版 6otho/Loon_tool（Plugin/xiaoheihe.plugin、Js/heybox.js，https://github.com/6otho/Loon_tool），Surge转换参考 zhiaon/Modules 与 son.zhiaon.top/m/xiaoheihe-checkin.sgmodule；LEEKO版基于上述开源脚本修复重写，凭据仅存本机。打开App本身会自动签到，本插件只补没打开的日子；签名参数过期时打开App刷新凭据。需开启MITM与脚本。
 #!author=LEEKO
 #!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
 #!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/heybox.png
 #!system=ios
 #!tag=签到,小黑盒
-#!arguments=cron_time:"30 8 * * *",policy:DIRECT
-#!arguments-desc=cron_time：每日签到时间（五段 cron，默认每天 08:30）。policy：api.xiaoheihe.cn 的策略，默认 DIRECT 直连，请勿改走代理。
+#!arguments=cron_time:"30 9 * * *",policy:DIRECT
+#!arguments-desc=cron_time：每日签到时间，五段 cron 格式为「分 时 日 月 周」，30 9 * * * 表示每天 09:30，可按需修改。policy：api.xiaoheihe.cn 的策略，默认 DIRECT 直连，请勿改走代理。
 
 [Rule]
 DOMAIN-SUFFIX,api.xiaoheihe.cn,{{{policy}}}
