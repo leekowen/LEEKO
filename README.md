@@ -57,6 +57,10 @@ https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/<文件名>.png
 
 详情见 [`loon-plugins/README.md`](loon-plugins/README.md)，或直接到[插件页面](https://leekowen.github.io/LEEKO/loon-plugins/)一键导入。
 
+## ⚙️ 公共配置
+
+[`loon-config/LEEKO.lcf`](loon-config/LEEKO.lcf)：不含节点订阅与个人信息的公共 Loon 配置模板，规则引用 blackmatrix7 开源规则集，插件只引用本仓库自有插件。导入方法、分组说明与引用来源见 [`loon-config/README.md`](loon-config/README.md)。
+
 ## 🛠 使用方法
 
 **Loon 策略组图标**——在策略组配置末尾加 `img-url`：
