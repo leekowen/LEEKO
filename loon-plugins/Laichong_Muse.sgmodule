@@ -1,0 +1,23 @@
+#!name=莱充充电去广告（LEEKO版）
+#!desc=微信小程序莱充充电：硬移除一点灵犀广告聚合（yidianlingyi.cn，首页悬浮推广等第三方广告）与莱充自有广告接口（getWebAdvList/exposureAdvStatistics）；个人中心保险 banner、首页绿泡泡短剧封面可开关。注意：开屏插屏与首页/个人中心视频广告卡是微信原生流量主广告组件，数据走微信 mmtls 加密通道，网络层无法去除，本模块挡不掉那三处。基于 2026-12-25 真机抓包定位，方法参考杏九仓库与 fmz200 公开思路。需开启 MitM 与脚本；完全退出小程序重进验证，模块外壳可能因小程序缓存仍在。
+#!author=LEEKO
+#!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
+#!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/laichong.png
+#!system=ios
+#!tag=去广告,莱充充电,微信小程序
+#!arguments=hide_banner:true,hide_drama:true
+#!arguments-desc=hide_banner：隐藏个人中心保险 banner，默认 true，改 false 恢复；hide_drama：隐藏首页绿泡泡短剧封面，默认 true，改 false 恢复。
+
+[Rule]
+# 一点灵犀广告聚合：广告查询/曝光上报/广告图专用域名，整域拒绝（其它小程序若也用该平台，广告一并被挡）
+DOMAIN-SUFFIX,yidianlingyi.cn,REJECT
+
+[URL Rewrite]
+# 莱充自有广告接口（fmz200 旧规则的 mobile/shop 域名 + 现行 saas 域名），请求阶段截断
+^https:\/\/(mobile|shop|saas)\.laichon\.com\/api\/(v1\/goods\/goodsList|exposureAdvStatistics|getWebAdvList) - reject-dict
+
+[Script]
+莱充充电去广告 = type=http-request,pattern=^https?:\/\/(modile\.laichon\.com\/[^?]*banner[^?]*\.(png|jpe?g|webp)|wxaintpcos\.wxqcloud\.qq\.com\.cn\/[^?]*WxaDramaCoverImage\/),argument={{{hide_banner}}},{{{hide_drama}}},script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/Laichong_Muse.js
+
+[MITM]
+hostname = %APPEND% mobile.laichon.com, shop.laichon.com, saas.laichon.com, modile.laichon.com, wxaintpcos.wxqcloud.qq.com.cn

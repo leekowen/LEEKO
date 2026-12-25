@@ -516,6 +516,30 @@
           ]
         },
         {
+          id: 'laichong',
+          name: '莱充充电去广告',
+          version: 'v1 · LEEKO版',
+          files: { loon: 'Laichong_Muse.plugin', surge: 'Laichong_Muse.sgmodule' },
+          icon: '../icons/app/laichong.png',
+          letter: 'L',
+          updated: '2026-12-25',
+          heat: 0,
+          clients: ['loon', 'surge'],
+          tags: ['去广告', '莱充充电', '微信小程序', 'iOS'],
+          author: 'LEEKO',
+          description: '微信小程序莱充充电：硬移除一点灵犀广告聚合与莱充自有广告接口，保险 banner/绿泡泡短剧封面可开关。微信原生流量主广告（开屏插屏/视频卡）走 mmtls 加密通道，网络层无法去除。',
+          detail: [
+            '2026-12-25 真机抓包定位：第三方广告走 api.yidianlingyi.cn 广告查询/曝光与 image.yidianlingyi.cn 广告图，整域 REJECT；莱充自有 getWebAdvList/exposureAdvStatistics 请求阶段截断。',
+            '保险 banner 与绿泡泡短剧为第一方推广，开关默认隐藏（挡素材，模块外壳可能因小程序缓存仍在）。',
+            '开屏插屏、首页/个人中心视频广告卡是微信原生广告组件，无独立广告域名，本插件挡不掉。需开启 MitM、脚本与复写，完全退出小程序重进验证。'
+          ],
+          mitm: ['mobile.laichon.com', 'shop.laichon.com', 'saas.laichon.com', 'modile.laichon.com', 'wxaintpcos.wxqcloud.qq.com.cn'],
+          rules: [
+            ['DOMAIN-SUFFIX', 'yidianlingyi.cn', 'REJECT'],
+            ['REWRITE', 'laichon.com/api/getWebAdvList', 'reject-dict']
+          ]
+        },
+        {
           id: 'heybox-checkin',
           name: '小黑盒签到',
           version: 'v1 · LEEKO版',
@@ -818,7 +842,8 @@
         ['良心云', 'liangxinyun.png', 'tools'],
         ['汽水音乐', 'soda-music.png', 'media'],
         ['Netflix', 'netflix.png', 'media'],
-        ['京东养车', 'jd-yangche.png', 'auto']
+        ['京东养车', 'jd-yangche.png', 'auto'],
+        ['莱充充电', 'laichong.png', 'auto']
       ];
       let activeCat = 'all';
       function copyText(text, button, toastText) {

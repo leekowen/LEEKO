@@ -27,6 +27,7 @@
 | <img src="icons/app/soda-music.png" width="44"> | 汽水音乐 | 媒体 | `soda-music.png` |
 | <img src="icons/app/netflix.png" width="44"> | Netflix | 媒体 | `netflix.png` |
 | <img src="icons/app/jd-yangche.png" width="44"> | 京东养车 | 汽车 | `jd-yangche.png` |
+| <img src="icons/app/laichong.png" width="44"> | 莱充充电 | 汽车 | `laichong.png` |
 
 分类按 `games`（游戏）、`ai`（AI与创作）、`tools`（网络与工具）、`media`（媒体）排序；`auto`（汽车）。
 
