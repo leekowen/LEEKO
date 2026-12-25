@@ -1,5 +1,5 @@
 #!name=新出行去广告（LEEKO版）
-#!desc=硬移除开屏广告：开屏由自有接口 apicdn.xchuxing.com/v1/home/advertisement 下发（cover 全屏图+duration 展示秒数+生效时段，含次日预取）。App 先展示读秒页等接口返回，复写 reject-dict 即时截断（比 JS 脚本 mock 更快，省脚本执行），App 读作本次无开屏立即跳过。基于 2026-12-26 真机冷启动抓包定位，方法参考杏九仓库与 fmz200 公开思路。需开启 MitM 与复写；已缓存的开屏图改不了，装后仍显示需删 App 重装清缓存再验。
+#!desc=硬移除开屏广告：开屏由自有接口 apicdn.xchuxing.com/v1/home/advertisement 下发（cover 全屏图+duration 展示秒数+生效时段，含次日预取）。App 先展示读秒页等接口返回，reject-dict 版仍闪读秒页+logo，本版改为复写 reject 直接断开该接口连接，让 App 走错误路径尝试立即跳过（实验版：若 App 等超时反而更慢，回退 reject-dict 版）。只拦 advertisement 路径，不拦 apicdn 其它接口。基于 2026-12-26 真机冷启动抓包定位，方法参考杏九仓库与 fmz200 公开思路。需开启 MitM 与复写；已缓存的开屏图改不了，装后仍显示需删 App 重装清缓存再验。
 #!author=LEEKO
 #!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
 #!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/xinchuxing.png
@@ -11,7 +11,7 @@
 AND,((DOMAIN,apicdn.xchuxing.com),(PROTOCOL,QUIC)),REJECT
 
 [URL Rewrite]
-^https:\/\/apicdn\.xchuxing\.com\/v1\/home\/advertisement(\?|$) - reject-dict
+^https:\/\/apicdn\.xchuxing\.com\/v1\/home\/advertisement(\?|$) - reject
 
 [MITM]
 hostname = %APPEND% apicdn.xchuxing.com
