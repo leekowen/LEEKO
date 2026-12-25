@@ -8,6 +8,8 @@
 | --- | --- | --- | --- |
 | 汽水音乐去广告（Muse版） | 拦截字节穿山甲广告 SDK 域名，针对汽水音乐开屏/弹窗广告 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-plugins%2FSodaMusic_Muse.plugin) | [`SodaMusic_Muse.sgmodule`](SodaMusic_Muse.sgmodule)，在[插件首页](https://leekowen.github.io/LEEKO/loon-plugins/)切到 Surge 点“复制” |
 
+| 京东养车去广告（LEEKO版） | 移除首页悬浮广告（popupWindowInfo） | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-plugins%2FJDYangche_Muse.plugin) | [`JDYangche_Muse.sgmodule`](JDYangche_Muse.sgmodule)，在[插件首页](https://leekowen.github.io/LEEKO/loon-plugins/)切到 Surge 点“复制” |
+
 ## 使用说明
 
 - 插件通过远程链接导入，仓库更新后在 Loon / Surge 里更新插件/模块即可生效，无需重新导入。

@@ -52,6 +52,8 @@ https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/<文件名>.png
 | --- | --- | --- |
 | 汽水音乐去广告（Muse版） | 拦截字节穿山甲广告 SDK 域名，针对汽水音乐开屏/弹窗广告 | [`SodaMusic_Muse.plugin`](loon-plugins/SodaMusic_Muse.plugin) · [`SodaMusic_Muse.sgmodule`](loon-plugins/SodaMusic_Muse.sgmodule) |
 
+| 京东养车去广告（LEEKO版） | 移除首页悬浮广告（popupWindowInfo） | [`JDYangche_Muse.plugin`](loon-plugins/JDYangche_Muse.plugin) · [`JDYangche_Muse.sgmodule`](loon-plugins/JDYangche_Muse.sgmodule) |
+
 详情见 [`loon-plugins/README.md`](loon-plugins/README.md)，或直接到[插件页面](https://leekowen.github.io/LEEKO/loon-plugins/)一键导入。
 
 ## 🛠 使用方法
