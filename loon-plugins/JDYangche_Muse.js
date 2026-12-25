@@ -3,7 +3,8 @@
 // 开关控制：购物车/我的底部「精选」推荐 wareInfoList
 let args = {};
 try { args = typeof $argument === 'object' ? $argument : JSON.parse($argument || '{}'); } catch (e) {}
-const hideJingxuan = args.hide_jingxuan !== false && args.hide_jingxuan !== 'false';
+const rawArg = typeof $argument === 'string' ? $argument : JSON.stringify(args);
+const hideJingxuan = !/false/i.test(rawArg);
 let body = $response.body;
 try {
   const obj = JSON.parse(body);
