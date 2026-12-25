@@ -369,6 +369,26 @@
             ['DOMAIN', 'ad.toutiao.com', 'REJECT'],
             ['DOMAIN-SUFFIX', 'ad.toutiao.com', 'REJECT']
           ]
+        },
+        {
+          id: 'jd-yangche',
+          name: '京东养车去广告',
+          version: 'v1 · 复写版',
+          files: { loon: 'JDYangche_Muse.plugin', surge: 'JDYangche_Muse.sgmodule' },
+          letter: 'J',
+          clients: ['loon', 'surge'],
+          tags: ['去广告', '京东养车', 'iOS'],
+          author: 'LEEKO',
+          description: '移除京东养车首页悬浮广告。基于真机抓包分析，删除 api.m.jd.com 响应中的 popupWindowInfo 字段。',
+          detail: [
+            '复写版：京东广告与正常数据混在同一接口，域名拦截无效，故删除响应中的悬浮广告字段 popupWindowInfo。',
+            '需开启 MitM、脚本与复写。开屏与精选位广告在 v1 未覆盖，待真机验证后迭代。',
+            '当前为 v1，未经真机完整验证；插件通过远程链接导入，仓库更新后在 Loon 里更新插件即可生效。'
+          ],
+          mitm: ['api.m.jd.com'],
+          rules: [
+            ['REWRITE', 'api.m.jd.com/client.action', 'del(.data.popupWindowInfo)']
+          ]
         }
       ];
       const baseUrl = 'https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/';
