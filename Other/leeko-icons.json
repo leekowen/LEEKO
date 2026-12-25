@@ -45,6 +45,11 @@
       "name": "netflix.png",
       "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/netflix.png",
       "category": "media"
+    },
+    {
+      "name": "jd-yangche.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/jd-yangche.png",
+      "category": "auto"
     }
   ],
   "description": "leeko Icons 是用于 Loon 与 Surge 的个人图标集。JSON 中的 url 均为 GitHub Raw 直链，可直接用于 img-url 或 icon-url。"
