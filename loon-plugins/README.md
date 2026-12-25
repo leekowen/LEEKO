@@ -4,6 +4,8 @@
 
 插件首页：https://leekowen.github.io/LEEKO/loon-plugins/
 
+去广告方法总结见[《去广告插件教程》](去广告插件教程.md)：如何分辨广告、如何去除、失效排查清单（基于京东养车 v1–v6 实战，参考杏九仓库与 fmz200 方法）。
+
 | 插件 | 说明 | Loon | Surge |
 | --- | --- | --- | --- |
 | 汽水音乐去广告（Muse版） | 拦截字节穿山甲广告 SDK 域名，针对汽水音乐开屏/弹窗广告 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-plugins%2FSodaMusic_Muse.plugin) | [`SodaMusic_Muse.sgmodule`](SodaMusic_Muse.sgmodule)，在[插件首页](https://leekowen.github.io/LEEKO/loon-plugins/)切到 Surge 点“复制” |
