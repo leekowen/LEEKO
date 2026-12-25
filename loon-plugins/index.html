@@ -102,6 +102,19 @@
       }
       .search.has-text .search-clear { display: grid; place-items: center; }
       .search.has-text kbd { display: none; }
+      .sort-wrap { display: flex; justify-content: center; margin-bottom: 16px; }
+      .sort {
+        display: inline-flex; gap: 2px; padding: 3px;
+        border: 1px solid var(--line); border-radius: 999px; background: var(--card);
+      }
+      .sort button {
+        padding: 7px 18px; border-radius: 999px;
+        color: var(--muted); font-size: 14px; font-weight: 550;
+        transition: background .15s, color .15s;
+      }
+      .sort button:hover { color: var(--text); }
+      .sort button.active { background: var(--text); color: var(--bg); }
+      .card-date { font-family: var(--mono); font-size: 12px; color: var(--faint); }
       .count-line { text-align: center; color: var(--muted); font-size: 13.5px; margin: 0 0 30px; }
       .count-line b { color: var(--text); font-family: var(--mono); font-weight: 600; }
 
@@ -110,22 +123,22 @@
       .group-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
       .group-letter { font-size: 15px; font-weight: 700; color: var(--muted); }
       .group-line { flex: 1; height: 1px; background: var(--line); }
-      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
       .card {
-        display: flex; flex-direction: column; padding: 22px;
-        border: 1px solid var(--line); border-radius: 20px;
+        display: flex; flex-direction: column; padding: 16px;
+        border: 1px solid var(--line); border-radius: 16px;
         background: var(--card); box-shadow: var(--shadow);
         cursor: pointer; transition: background .15s, transform .15s, box-shadow .15s;
       }
       .card:hover { background: var(--card-hover); transform: translateY(-2px); box-shadow: var(--shadow-float); }
-      .card-head { display: flex; align-items: center; gap: 14px; }
+      .card-head { display: flex; align-items: center; gap: 11px; }
       .card-icon {
-        width: 62px; height: 62px; flex: none; border-radius: 16px;
+        width: 48px; height: 48px; flex: none; border-radius: 12px;
         border: 1px solid var(--line); object-fit: cover; background: #fff;
       }
       .card-title { flex: 1; min-width: 0; }
       .card-title h2 {
-        margin: 0; font-size: 18.5px; font-weight: 650; letter-spacing: -.01em;
+        margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -.01em;
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       .card-file {
@@ -133,25 +146,25 @@
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       .import-btn {
-        flex: none; padding: 8px 18px; border-radius: 999px;
+        flex: none; padding: 6px 14px; border-radius: 999px;
         background: var(--pill); font-size: 14px; font-weight: 650; text-decoration: none;
       }
       .import-btn:hover { background: var(--pill-hover); }
       .card-desc {
-        margin: 16px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.65;
-        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+        margin: 12px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.6;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
-      .card-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+      .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
       .tag {
         padding: 3px 10px; border-radius: 999px; background: var(--pill);
         color: var(--muted); font-size: 12px; font-weight: 550;
       }
       .card-foot {
         display: flex; align-items: center; gap: 9px;
-        margin-top: auto; padding-top: 16px;
+        margin-top: auto; padding-top: 12px;
         border-top: 1px solid var(--line);
       }
-      .card-tags { margin-bottom: 16px; }
+      .card-tags { margin-bottom: 12px; }
       .author-avatar {
         display: grid; place-items: center; width: 24px; height: 24px; flex: none;
         border-radius: 50%; background: var(--text); color: var(--bg);
@@ -271,9 +284,9 @@
       }
       .file-links a:hover { color: var(--text); border-color: var(--faint); }
 
-      @media (max-width: 1080px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
       @media (max-width: 700px) {
-        .grid { grid-template-columns: 1fr; }
         .az-index { display: none; }
         .top-links a .link-text { display: none; }
         .top-links { gap: 18px; }
@@ -320,6 +333,14 @@
             <button class="search-clear" id="searchClear" type="button" aria-label="清除搜索">×</button>
           </label>
         </div>
+        <div class="sort-wrap">
+          <div class="sort" id="sort" role="group" aria-label="排序方式">
+            <button type="button" data-sort="default" class="active">默认</button>
+            <button type="button" data-sort="updated">更新时间</button>
+            <button type="button" data-sort="letter">首字母</button>
+            <button type="button" data-sort="heat">热度</button>
+          </div>
+        </div>
         <p class="count-line">共 <b id="count">-</b> 个插件 · Loon / Surge 双版 · 远程引用自动更新</p>
         <section id="groups" aria-label="插件列表"></section>
         <p class="empty" id="empty">没有匹配的插件</p>
@@ -353,6 +374,8 @@
           files: { loon: 'SodaMusic_Muse.plugin', surge: 'SodaMusic_Muse.sgmodule' },
           icon: '../icons/app/soda-music.png',
           letter: 'Q',
+          updated: '2026-12-25',
+          heat: 1,
           clients: ['loon', 'surge'],
           tags: ['去广告', '汽水音乐', 'iOS'],
           author: 'LEEKO',
@@ -377,6 +400,8 @@
           files: { loon: 'JDYangche_Muse.plugin', surge: 'JDYangche_Muse.sgmodule' },
           icon: '../icons/app/jd-yangche.png',
           letter: 'J',
+          updated: '2026-12-25',
+          heat: 2,
           clients: ['loon', 'surge'],
           tags: ['去广告', '京东养车', 'iOS'],
           author: 'LEEKO',
@@ -403,6 +428,7 @@
       const searchInput = document.querySelector('#search');
       const searchBox = document.querySelector('#searchBox');
       let activeClient = 'all';
+      let activeSort = 'default';
       let toastTimer;
 
       function rawUrl(plugin, client) { return baseUrl + plugin.files[client || 'loon']; }
@@ -445,22 +471,33 @@
           ? '暂无支持 ' + clientNames[activeClient] + ' 的插件'
           : '没有匹配的插件';
 
-        const byLetter = {};
-        visible.forEach(p => { (byLetter[p.letter] = byLetter[p.letter] || []).push(p); });
         groupsEl.innerHTML = '';
-        Object.keys(byLetter).sort().forEach(letter => {
+        const addGroup = (title, list, letter) => {
           const group = document.createElement('div');
           group.className = 'group';
-          group.id = 'group-' + letter;
-          group.dataset.letter = letter;
-          group.innerHTML = '<div class="group-head"><span class="group-letter">' + letter +
-            '</span><span class="group-line"></span></div>';
+          if (letter) { group.id = 'group-' + letter; group.dataset.letter = letter; }
+          if (title) {
+            group.innerHTML = '<div class="group-head"><span class="group-letter">' + title +
+              '</span><span class="group-line"></span></div>';
+          }
           const grid = document.createElement('div');
           grid.className = 'grid';
-          byLetter[letter].forEach(plugin => grid.append(cardFor(plugin)));
+          list.forEach(plugin => grid.append(cardFor(plugin)));
           group.append(grid);
           groupsEl.append(group);
-        });
+        };
+        if (activeSort === 'letter') {
+          const byLetter = {};
+          visible.forEach(p => { (byLetter[p.letter] = byLetter[p.letter] || []).push(p); });
+          Object.keys(byLetter).sort().forEach(letter => addGroup(letter, byLetter[letter], letter));
+        } else if (activeSort === 'updated') {
+          addGroup('按更新时间', [...visible].sort((a, b) => b.updated.localeCompare(a.updated)));
+        } else if (activeSort === 'heat') {
+          addGroup('按热度', [...visible].sort((a, b) => b.heat - a.heat));
+        } else {
+          addGroup('', visible);
+        }
+        document.querySelector('#azIndex').style.display = activeSort === 'letter' ? '' : 'none';
         renderAzIndex();
       }
 
@@ -486,6 +523,7 @@
             '<span class="author-avatar">' + plugin.author.charAt(0) + '</span>' +
             '<span class="author-name">' + plugin.author + '</span>' +
             '<span class="spacer"></span>' +
+            '<span class="card-date">' + (activeSort === 'heat' ? '热度 ' + plugin.heat : plugin.updated) + '</span>' +
             '<button class="copy-btn" type="button">复制链接</button>' +
           '</div>';
         const open = () => { location.hash = '#/plugin/' + plugin.id; };
@@ -617,6 +655,15 @@
         btn.addEventListener('click', () => {
           activeClient = client;
           document.querySelectorAll('#dock button').forEach(b =>
+            b.classList.toggle('active', b === btn));
+          renderList();
+        });
+      });
+
+      document.querySelectorAll('#sort button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSort = btn.dataset.sort;
+          document.querySelectorAll('#sort button').forEach(b =>
             b.classList.toggle('active', b === btn));
           renderList();
         });
