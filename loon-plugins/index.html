@@ -54,9 +54,8 @@
       }
       .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
       .brand-mark {
-        display: grid; place-items: center; width: 42px; height: 42px; flex: none;
-        border-radius: 50%; background: var(--text); color: var(--bg);
-        font-size: 19px; font-weight: 800; letter-spacing: -.02em;
+        width: 42px; height: 42px; flex: none;
+        border-radius: 50%; object-fit: cover; background: var(--pill);
       }
       .brand-name { font-size: 17px; font-weight: 700; line-height: 1.2; }
       .brand-sub { font-size: 12.5px; color: var(--muted); line-height: 1.3; }
@@ -166,13 +165,17 @@
       }
       .card-tags { margin-bottom: 12px; }
       .author-avatar {
-        display: grid; place-items: center; width: 24px; height: 24px; flex: none;
-        border-radius: 50%; background: var(--text); color: var(--bg);
-        font-size: 11.5px; font-weight: 800;
+        width: 24px; height: 24px; flex: none;
+        border-radius: 50%; object-fit: cover; background: var(--pill);
       }
       .author-name { font-size: 13.5px; font-weight: 600; }
       .card-foot .spacer { flex: 1; }
-      .copy-btn { color: var(--muted); font-size: 13.5px; font-weight: 600; padding: 4px 2px; }
+      .copy-btn {
+        display: grid; place-items: center; width: 32px; height: 32px;
+        border-radius: 50%; color: var(--muted);
+      }
+      .copy-btn:hover { background: var(--pill); }
+      .copy-btn svg, .icon-btn svg { width: 17px; height: 17px; }
       .copy-btn:hover { color: var(--text); }
       .copy-btn.copied { color: #16a34a; }
       .empty { display: none; text-align: center; color: var(--muted); padding: 70px 0; font-size: 15px; }
@@ -264,6 +267,11 @@
         font-size: 14px; font-weight: 650; flex: none;
       }
       .btn-ghost:hover { background: var(--pill-hover); }
+      .icon-btn {
+        display: grid; place-items: center; width: 42px; height: 42px;
+        padding: 0; border-radius: 50%;
+      }
+      .btn-ghost.copied, .copy-btn.copied { color: #16a34a; }
       .host-chips { display: flex; flex-wrap: wrap; gap: 8px; }
       .host-chip {
         padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line);
@@ -291,7 +299,7 @@
         .top-links a .link-text { display: none; }
         .top-links { gap: 14px; }
         .topbar-inner { width: calc(100% - 32px); height: 56px; }
-        .brand-mark { width: 36px; height: 36px; font-size: 16px; }
+        .brand-mark { width: 36px; height: 36px; }
         .brand-name { font-size: 15.5px; }
         .brand-sub { font-size: 11.5px; }
         main { width: calc(100% - 32px); padding: 20px 0 120px; }
@@ -327,7 +335,7 @@
     <header class="topbar">
       <div class="topbar-inner">
         <a class="brand" href="./" aria-label="LEEKO Loon 插件首页">
-          <span class="brand-mark">L</span>
+          <img class="brand-mark" src="https://github.com/leekowen.png?s=84" alt="LEEKO 头像">
           <span>
             <span class="brand-name">LEEKO</span><br>
             <span class="brand-sub">Loon / Surge 插件仓库</span>
@@ -457,9 +465,14 @@
       let toastTimer;
 
       function rawUrl(plugin, client) { return baseUrl + plugin.files[client || 'loon']; }
-      function importUrl(plugin) {
-        return 'https://www.nsloon.com/openloon/import?plugin=' + encodeURIComponent(rawUrl(plugin));
+      function importUrl(plugin, client) {
+        return client === 'surge'
+          ? 'surge:///install-module?url=' + encodeURIComponent(rawUrl(plugin, 'surge'))
+          : 'https://www.nsloon.com/openloon/import?plugin=' + encodeURIComponent(rawUrl(plugin));
       }
+      const copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      const importIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>';
+      const checkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>';
       function showToast(text) {
         toastEl.textContent = text;
         toastEl.classList.add('show');
@@ -470,10 +483,10 @@
         try {
           await navigator.clipboard.writeText(rawUrl(plugin, client));
           if (button) {
-            const original = button.textContent;
-            button.textContent = '已复制 ✓';
+            const original = button.innerHTML;
+            button.innerHTML = checkIcon;
             button.classList.add('copied');
-            setTimeout(() => { button.textContent = original; button.classList.remove('copied'); }, 1600);
+            setTimeout(() => { button.innerHTML = original; button.classList.remove('copied'); }, 1600);
           }
           showToast('插件链接已复制');
         } catch (e) {
@@ -545,11 +558,11 @@
           '<p class="card-desc">' + plugin.description + '</p>' +
           '<div class="card-tags">' + plugin.tags.map(t => '<span class="tag">' + t + '</span>').join('') + '</div>' +
           '<div class="card-foot">' +
-            '<span class="author-avatar">' + plugin.author.charAt(0) + '</span>' +
+            '<img class="author-avatar" src="https://github.com/leekowen.png?s=48" alt="">' +
             '<span class="author-name">' + plugin.author + '</span>' +
             '<span class="spacer"></span>' +
             '<span class="card-date">' + (activeSort === 'heat' ? '热度 ' + plugin.heat : plugin.updated) + '</span>' +
-            '<button class="copy-btn" type="button">复制链接</button>' +
+            '<button class="copy-btn" type="button" aria-label="复制链接" title="复制链接">' + copyIcon + '</button>' +
           '</div>';
         const open = () => { location.hash = '#/plugin/' + plugin.id; };
         card.addEventListener('click', open);
@@ -614,10 +627,10 @@
               plugin.clients.map(client =>
                 '<div class="client-row"><div><div class="client-name">' + clientNames[client] + '</div>' +
                 '<div class="client-file">' + plugin.files[client] + '</div></div><span class="spacer"></span>' +
-                (client === 'loon'
-                  ? '<button class="btn-ghost" type="button" data-copy="' + client + '">复制链接</button>' +
-                    '<a class="btn-primary" href="' + importUrl(plugin) + '">一键导入 Loon</a>'
-                  : '<button class="btn-primary" type="button" data-copy="' + client + '">复制链接</button>') +
+                '<button class="btn-ghost icon-btn" type="button" data-copy="' + client +
+                  '" aria-label="复制 ' + clientNames[client] + ' 链接" title="复制链接">' + copyIcon + '</button>' +
+                '<a class="btn-primary icon-btn" href="' + importUrl(plugin, client) +
+                  '" aria-label="一键导入 ' + clientNames[client] + '" title="一键导入 ' + clientNames[client] + '">' + importIcon + '</a>' +
                 '</div>').join('') +
             '</div>' +
             '<div class="detail-section"><h3>详细说明</h3>' +
