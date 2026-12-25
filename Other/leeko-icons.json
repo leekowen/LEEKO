@@ -12,6 +12,11 @@
       "category": "games"
     },
     {
+      "name": "heybox.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/heybox.png",
+      "category": "games"
+    },
+    {
       "name": "stitch.png",
       "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/stitch.png",
       "category": "ai"
