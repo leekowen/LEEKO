@@ -16,15 +16,15 @@
 
 | 图标 | 名称 | 分类 | 文件 |
 | :---: | --- | --- | --- |
-| <img src="icons/app/preview/mobile-legends-bang-bang.png" width="44"> | 决胜巅峰 | 游戏 | `mobile-legends-bang-bang.png` |
-| <img src="icons/app/preview/honor-of-kings.png" width="44"> | Honor of Kings | 游戏 | `honor-of-kings.png` |
-| <img src="icons/app/preview/stitch.png" width="44"> | Stitch | AI与创作 | `stitch.png` |
-| <img src="icons/app/preview/muse.png" width="44"> | Muse | AI与创作 | `muse.png` |
-| <img src="icons/app/preview/tailscale.png" width="44"> | Tailscale | 网络与工具 | `tailscale.png` |
-| <img src="icons/app/preview/chuixueyun.png" width="44"> | 吹雪云 | 网络与工具 | `chuixueyun.png` |
-| <img src="icons/app/preview/liangxinyun.png" width="44"> | 良心云 | 网络与工具 | `liangxinyun.png` |
-| <img src="icons/app/preview/soda-music.png" width="44"> | 汽水音乐 | 媒体 | `soda-music.png` |
-| <img src="icons/app/preview/netflix.png" width="44"> | Netflix | 媒体 | `netflix.png` |
+| <img src="icons/app/mobile-legends-bang-bang.png" width="44"> | 决胜巅峰 | 游戏 | `mobile-legends-bang-bang.png` |
+| <img src="icons/app/honor-of-kings.png" width="44"> | Honor of Kings | 游戏 | `honor-of-kings.png` |
+| <img src="icons/app/stitch.png" width="44"> | Stitch | AI与创作 | `stitch.png` |
+| <img src="icons/app/muse.png" width="44"> | Muse | AI与创作 | `muse.png` |
+| <img src="icons/app/tailscale.png" width="44"> | Tailscale | 网络与工具 | `tailscale.png` |
+| <img src="icons/app/chuixueyun.png" width="44"> | 吹雪云 | 网络与工具 | `chuixueyun.png` |
+| <img src="icons/app/liangxinyun.png" width="44"> | 良心云 | 网络与工具 | `liangxinyun.png` |
+| <img src="icons/app/soda-music.png" width="44"> | 汽水音乐 | 媒体 | `soda-music.png` |
+| <img src="icons/app/netflix.png" width="44"> | Netflix | 媒体 | `netflix.png` |
 
 分类按 `games`（游戏）、`ai`（AI与创作）、`tools`（网络与工具）、`media`（媒体）排序；`auto`（汽车）为预留分类，暂无图标。
 
@@ -80,8 +80,7 @@ https://raw.githubusercontent.com/leekowen/leeko-/main/loon-rules/muse.list, pol
 ## 📁 目录结构
 
 ```text
-icons/app/          图标 PNG 与图标库页面（index.html）
-icons/app/preview/  README 表格用的圆角预览图（由原图生成，原图不变）
+icons/app/          圆角图标 PNG 与图标库页面（index.html）
 loon-rules/         Loon 规则文件（.list）与规则集页面
 loon-plugins/       Loon 插件（.plugin）/ Surge 模块（.sgmodule）与插件页面
 Other/              图标集订阅 JSON（leeko-icons.json）
@@ -90,10 +89,10 @@ scripts/            仓库一致性校验脚本（verify_repo.py，只读）
 
 ## ➕ 新增图标
 
-1. 准备正方形 PNG，建议统一 **256 × 256**（现有图标含 192 × 192 与 256 × 256 两种尺寸）。
+1. 准备圆角正方形 PNG（四角透明），建议统一 **256 × 256**。图标只用圆角版，不再区分原图与预览两份。
 2. 文件放入 `icons/app/`，文件名用小写英文加连字符，如 `tailscale.png`。
 3. 确定分类：`games`（游戏）、`ai`（AI与创作）、`tools`（网络与工具）、`media`（媒体），预留 `auto`（汽车）。一个图标只归一个分类。
-4. 在 `Other/leeko-icons.json` 条目中加 `category` 字段（填 slug），在 `icons/app/index.html` 对应分类分组内加一张带 `data-category` 的卡片，在 README 图标表按分类排序加上中文分类，并在 `icons/app/preview/` 放一张同名圆角预览图供 README 表格展示。
+4. 在 `Other/leeko-icons.json` 条目中加 `category` 字段（填 slug），在 `icons/app/index.html` 对应分类分组内加一张带 `data-category` 的卡片，在 README 图标表按分类排序加上中文分类。
 5. 运行校验，全部通过再提交：
 
 ```bash
