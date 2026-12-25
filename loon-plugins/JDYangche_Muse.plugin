@@ -10,6 +10,9 @@
 [Argument]
 hide_jingxuan = switch,true,tag=隐藏底部「精选」推荐,desc=开启后移除购物车与我的页面底部的「精选 / 为你推荐」商品列表，关闭即可恢复显示
 
+[Rewrite]
+^https:\/\/api\.m\.jd\.com\/client\.action response-body-json-del data.popupWindowInfo
+
 [Script]
 http-response ^https:\/\/api\.m\.jd\.com\/client\.action script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/JDYangche_Muse.js,requires-body=true,tag=京东养车去广告,argument=[{hide_jingxuan}]
 
