@@ -514,6 +514,30 @@
           rules: [
             ['REWRITE', 'api.m.jd.com/client.action', 'response-body-json-del data.popupWindowInfo']
           ]
+        },
+        {
+          id: 'heybox-checkin',
+          name: '小黑盒签到',
+          version: 'v1 · LEEKO版',
+          files: { loon: 'HeyboxCheckin_Muse.plugin', surge: 'HeyboxCheckin_Muse.sgmodule' },
+          icon: '../icons/app/heybox.png',
+          letter: 'X',
+          updated: '2026-12-25',
+          heat: 0,
+          clients: ['loon', 'surge'],
+          tags: ['签到', '小黑盒', 'iOS'],
+          author: 'LEEKO',
+          description: '打开小黑盒自动获取 Cookie，每日 08:30 定时签到，签后核对任务列表确认成功才通知。凭据仅存本机。',
+          detail: [
+            '引用来源：原版 6otho/Loon_tool（Plugin/xiaoheihe.plugin、Js/heybox.js，https://github.com/6otho/Loon_tool），Surge 转换参考 zhiaon/Modules 与 son.zhiaon.top/m/xiaoheihe-checkin.sgmodule；LEEKO 版基于上述开源脚本修复重写，感谢原作者分享。',
+            '修复：抓包只匹配 account/home_v2 精确路径，不再误匹配 task/sign_list 假报成功；签到后核对 task/list_v2/ 签到任务完成才报成功；复用抓包时的真实 User-Agent；抓包通知只在首次或 Cookie 变化时弹；Surge 版策略默认 DIRECT。',
+            '打开小黑盒 App 本身会自动签到，本插件只补没打开 App 的日子。复用的签名参数可能过期，失效时打开 App 刷新凭据。需开启 MitM 与脚本，MITM 只限 api.xiaoheihe.cn。未经真机验证签到成功（上线当天已签到），以次日 08:30 通知为准。'
+          ],
+          mitm: ['api.xiaoheihe.cn'],
+          rules: [
+            ['SCRIPT', 'api.xiaoheihe.cn/account/home_v2', '抓包获取 Cookie（仅存本机）'],
+            ['CRON', '30 8 * * *', '每日签到并核对任务列表']
+          ]
         }
       ];
       const baseUrl = 'https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/';
@@ -786,6 +810,7 @@
       const icons = [
         ['决胜巅峰', 'mobile-legends-bang-bang.png', 'games'],
         ['Honor of Kings', 'honor-of-kings.png', 'games'],
+        ['小黑盒', 'heybox.png', 'games'],
         ['Stitch', 'stitch.png', 'ai'],
         ['Muse', 'muse.png', 'ai'],
         ['Tailscale', 'tailscale.png', 'tools'],
