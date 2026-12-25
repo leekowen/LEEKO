@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | 汽水音乐去广告（Muse版） | 拦截字节穿山甲广告 SDK 域名，针对汽水音乐开屏/弹窗广告 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-plugins%2FSodaMusic_Muse.plugin) | [`SodaMusic_Muse.sgmodule`](SodaMusic_Muse.sgmodule)，在[插件首页](https://leekowen.github.io/LEEKO/loon-plugins/)切到 Surge 点“复制” |
 
-| 京东养车去广告（LEEKO版） | 移除首页悬浮广告（popupWindowInfo） | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-plugins%2FJDYangche_Muse.plugin) | [`JDYangche_Muse.sgmodule`](JDYangche_Muse.sgmodule)，在[插件首页](https://leekowen.github.io/LEEKO/loon-plugins/)切到 Surge 点“复制” |
+| 京东养车去广告（LEEKO版） | v5 硬移除开屏与首页悬浮（dongJianFloor）广告，弹窗一并删除，底部精选可开关 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-plugins%2FJDYangche_Muse.plugin) | [`JDYangche_Muse.sgmodule`](JDYangche_Muse.sgmodule)，在[插件首页](https://leekowen.github.io/LEEKO/loon-plugins/)切到 Surge 点“复制” |
 | 小黑盒签到（LEEKO版） | 每日自动签到并核对任务列表确认成功，签到时间可配置（默认 09:30），凭据仅存本机 | [一键导入](https://www.nsloon.com/openloon/import?plugin=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-plugins%2FHeyboxCheckin_Muse.plugin) | [`HeyboxCheckin_Muse.sgmodule`](HeyboxCheckin_Muse.sgmodule)，在[插件首页](https://leekowen.github.io/LEEKO/loon-plugins/)切到 Surge 点“复制” |
 
 ## 使用说明
