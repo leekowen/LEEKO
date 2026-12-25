@@ -1,6 +1,8 @@
 #!name=京东养车去广告（LEEKO版）
 #!desc=移除京东养车首页悬浮广告（popupWindowInfo）。基于 2026-12-25 真机抓包分析，v1 未经真机验证。需开启 MitM。
 #!author=LEEKO
+#!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
+#!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/jd-yangche.png
 #!system=ios
 #!tag=去广告,京东养车
 
