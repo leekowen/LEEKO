@@ -34,7 +34,6 @@ OpenAI ChatGPT、Claude、Meta AI（muse.list）、Copilot、Gemini、JetBrains 
 ## 引用来源与感谢
 
 - **blackmatrix7 / ios_rule_script**（https://github.com/blackmatrix7/ios_rule_script ，GPL-2.0）：本配置的全部远程分流规则集（OpenAI、Claude、Copilot、Gemini、Jetbrains、YouTube、Netflix、Telegram 等）均引用其 Loon 规则，版权归原作者，感谢长期维护。
-- **可莉 Kelee**：原个人配置的分组思路与插件生态参考。其插件中心已转为加密插件 / 暂停公开更新，**本配置不包含、不搬运、不索引可莉的任何插件内容**，请尊重作者的使用规则。
 - **杏九仓库**（https://xingjiu29.github.io/XinG9/ ）：本仓库插件的开关（Argument）设计模式参考，感谢分享。
 - **fmz200 / wool_scripts**：签到类插件的常见来源（如需签到插件可自行单挑添加），感谢维护。
 
