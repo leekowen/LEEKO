@@ -495,7 +495,7 @@
         {
           id: 'jd-yangche',
           name: '京东养车去广告',
-          version: 'v4 · 带开关',
+          version: 'v5 · 带开关',
           files: { loon: 'JDYangche_Muse.plugin', surge: 'JDYangche_Muse.sgmodule' },
           icon: '../icons/app/jd-yangche.png',
           letter: 'J',
@@ -504,15 +504,15 @@
           clients: ['loon', 'surge'],
           tags: ['去广告', '京东养车', 'iOS'],
           author: 'LEEKO',
-          description: '移除京东养车首页悬浮广告。基于真机抓包分析，删除 api.m.jd.com 响应中的 popupWindowInfo 字段。',
+          description: 'v5 硬移除开屏广告与首页悬浮广告（dongJianFloor 东箭楼层），弹窗 popupWindowInfo 一并删除，底部精选可开关。基于 2026-12-25 真机抓包定位。',
           detail: [
-            '复写版：京东广告与正常数据混在同一接口，域名拦截无效，故删除响应中的悬浮广告字段 popupWindowInfo。',
-            '需开启 MitM、脚本与复写。开屏与精选位广告在 v1 未覆盖，待真机验证后迭代。',
-            '当前为 v1，未经真机完整验证；插件通过远程链接导入，仓库更新后在 Loon 里更新插件即可生效。'
+            '开屏广告由 api.m.jd.com 非 client.action 路径下发（data.imgPath+showSecond），v5 匹配整个域名按结构清空；首页悬浮是 floorList 的 dongJianFloor，v4 删 popupWindowInfo 删错了对象。',
+            '需开启 MitM、脚本与复写。开屏图可能已被 App 缓存，更新后仍显示需删 App 重装或等缓存过期。',
+            '当前为 v5，待真机验证；插件通过远程链接导入，仓库更新后在 Loon 里更新插件即可生效。'
           ],
           mitm: ['api.m.jd.com'],
           rules: [
-            ['REWRITE', 'api.m.jd.com/client.action', 'response-body-json-del data.popupWindowInfo']
+            ['REWRITE', 'api.m.jd.com/', 'response-body-json-del data.popupWindowInfo（脚本另删开屏与 dongJianFloor）']
           ]
         },
         {

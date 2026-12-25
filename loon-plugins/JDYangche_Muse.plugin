@@ -1,5 +1,5 @@
 #!name=京东养车去广告（LEEKO版）
-#!desc=移除开屏广告与首页悬浮广告；购物车与我的页面底部「精选」推荐可开关。基于真机抓包分析，需开启 MitM 与脚本。
+#!desc=v5：硬移除开屏广告（data.imgPath+showSecond，非 client.action 路径下发）与首页悬浮广告（floorList 的 dongJianFloor 东箭楼层），弹窗 popupWindowInfo 一并删除；购物车与我的页面底部「精选」推荐可开关。基于 2026-12-25 真机抓包定位，需开启 MitM、脚本与复写。开屏图可能已被 App 缓存，更新后若仍显示需删 App 重装或等缓存过期。
 #!author=LEEKO
 #!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
 #!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/jd-yangche.png
@@ -11,10 +11,10 @@
 hide_jingxuan = switch,true,tag=隐藏底部「精选」推荐,desc=开启后移除购物车与我的页面底部的「精选 / 为你推荐」商品列表，关闭即可恢复显示
 
 [Rewrite]
-^https:\/\/api\.m\.jd\.com\/client\.action response-body-json-del data.popupWindowInfo
+^https:\/\/api\.m\.jd\.com\/ response-body-json-del data.popupWindowInfo
 
 [Script]
-http-response ^https:\/\/api\.m\.jd\.com\/client\.action script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/JDYangche_Muse.js,requires-body=true,tag=京东养车去广告,argument=[{hide_jingxuan}]
+http-response ^https:\/\/api\.m\.jd\.com\/ script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/JDYangche_Muse.js,requires-body=true,tag=京东养车去广告,argument=[{hide_jingxuan}]
 
 [MitM]
 hostname = api.m.jd.com
