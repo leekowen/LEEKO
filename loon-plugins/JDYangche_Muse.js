@@ -1,49 +1,70 @@
-// 京东养车去广告（LEEKO版）v5
-// 基于 2026-12-25 真机抓包定位：
-// 硬移除：
-//   1. 开屏广告：api.m.jd.com 非 client.action 路径下发，
-//      结构 data.imgPath + data.showSecond + data.jumpInfo（MAX会员开屏，showSecond=4）。
-//      v4 脚本只匹配 client.action，所以一直没删到。v5 匹配整个 api.m.jd.com 并按结构识别。
-//   2. 首页悬浮广告：首页 floorList 里的 dongJianFloor（京东东箭广告楼层，sortId=99，
-//      单图 + 跳商品详情，右下角带关闭 × 的小图），v4 只删 popupWindowInfo，删错了对象。
-//   3. 弹窗/横条广告：popupWindowInfo（任意层级递归删除，复写兜底同理）。
-// 开关控制：购物车/我的底部「精选」推荐 wareInfoList（hide_jingxuan，默认隐藏）。
-let args = {};
-try { args = typeof $argument === 'object' ? $argument : JSON.parse($argument || '{}'); } catch (e) {}
-const rawArg = typeof $argument === 'string' ? $argument : JSON.stringify(args);
-const hideJingxuan = !/false/i.test(rawArg);
-let body = $response.body;
-try {
-  const obj = JSON.parse(body);
-  const clean = (node) => {
+// 京东养车去广告（LEEKO版）v6 —— 纯 JS 处理，不靠复写兜底
+// 基于 2026-12-25 真机抓包定位（capture 969）：
+//   首页悬浮 = data.floorList 的 dongJianFloor；弹窗 = popupWindowInfo。
+//   开屏 MAX会员在抓包的 api.m.jd.com 响应里未出现 imgPath，疑为 App 本地缓存下发，
+//   v6 按京东系常见开屏结构（images/showTimesDaily、imgPath+showSecond）一并清空。
+// 方法参考（只借思路，未复制代码）：
+//   fmz200/wool_scripts 京东脚本：按 functionId 精确处理、floors 按 mId 过滤、
+//     开屏 images=[]、首页 floorList 按 type 过滤、floatLayer/commonPopup 删除。
+//   杏九仓库去广告方法：先保证流量进 MITM（QUIC 回落、Accept-Encoding 改 gzip），
+//     明确广告硬移除、可能有用模块才给开关，参数多形态兼容、异常原样放行。
+// 开关：购物车/我的底部「精选」wareInfoList（hide_jingxuan，默认隐藏）。
+(function () {
+  var body = typeof $response !== 'undefined' ? $response.body : '';
+  if (!body) { $done({}); return; }
+  // 参数兼容：数组 / 对象 / 字符串
+  var hideJingxuan = true;
+  try {
+    var a = typeof $argument !== 'undefined' ? $argument : null;
+    if (Array.isArray(a)) hideJingxuan = a[0] !== false && String(a[0]).toLowerCase() !== 'false';
+    else if (a && typeof a === 'object') hideJingxuan = a.hide_jingxuan !== false && String(a.hide_jingxuan).toLowerCase() !== 'false';
+    else if (typeof a === 'string' && a) hideJingxuan = !/false/i.test(a);
+  } catch (e) {}
+  // JSONP 包裹兼容
+  var prefix = '', suffix = '', text = body;
+  var m = text.match(/^\s*([\w$.]+)\(([\s\S]*)\)\s*;?\s*$/);
+  if (m && m[2].trim().charAt(0) === '{') { prefix = m[1] + '('; suffix = ')'; text = m[2]; }
+  var obj;
+  try { obj = JSON.parse(text); } catch (e) { $done({}); return; }
+  var AD_FLOORS = {
+    dongJianFloor: 1, float: 1, bottomXview: 1, photoCeiling: 1,
+    tabBarAtmosphere: 1, searchIcon: 1, topRotate: 1, ruleFloat: 1,
+    bannerFloor: 1, bpDynamicFloor: 1, plusFloor: 1, bigSaleFloor: 1,
+    newBigSaleFloor: 1, noticeFloor: 1, recommendfloor: 1
+  };
+  var DEL_KEYS = ['popupWindowInfo', 'commonPopup', 'commonPopup_dynamic', 'floatLayer', 'iconInfo', 'roofTop'];
+  function isAdFloor(f) {
+    if (!f || typeof f !== 'object') return false;
+    if (f.isAd === true || f.isAd === 1 || f.isAd === '1') return true;
+    return !!(AD_FLOORS[f.floorId] || AD_FLOORS[f.mId] || AD_FLOORS[f.type]);
+  }
+  function clean(node) {
     if (!node || typeof node !== 'object') return;
     if (Array.isArray(node)) { node.forEach(clean); return; }
-    if (node.popupWindowInfo) delete node.popupWindowInfo;
-    if (Array.isArray(node.floorList)) {
-      node.floorList = node.floorList.filter(
-        (f) => !(f && f.floorId === 'dongJianFloor')
-      );
+    DEL_KEYS.forEach(function (k) { if (k in node) delete node[k]; });
+    if (Array.isArray(node.commonWindows)) node.commonWindows = [];
+    if (Array.isArray(node.commonTips)) node.commonTips = [];
+    ['floorList', 'floors', 'webViewFloorList'].forEach(function (k) {
+      if (Array.isArray(node[k])) node[k] = node[k].filter(function (f) { return !isAdFloor(f); });
+    });
+    // 开屏结构（任意层级）
+    if (typeof node.imgPath === 'string' && node.imgPath && node.showSecond != null) {
+      node.imgPath = ''; node.showSecond = 0; if ('showType' in node) node.showType = 0;
+      if (node.jumpInfo && typeof node.jumpInfo === 'object') {
+        Object.keys(node.jumpInfo).forEach(function (k) {
+          if (/^jumpUrl/i.test(k)) node.jumpInfo[k] = '';
+        });
+      }
     }
-    Object.keys(node).forEach((k) => clean(node[k]));
-  };
-  clean(obj);
-  // 开屏广告：data.imgPath + showSecond + jumpInfo 三件套，清空图片与展示时长
-  if (
-    obj && obj.data && typeof obj.data === 'object' && !Array.isArray(obj.data) &&
-    typeof obj.data.imgPath === 'string' && obj.data.imgPath &&
-    obj.data.showSecond != null && obj.data.jumpInfo
-  ) {
-    obj.data.imgPath = '';
-    obj.data.showSecond = 0;
-    obj.data.showType = 0;
-    obj.data.jumpInfo.jumpUrlIos = '';
-    obj.data.jumpInfo.jumpUrlAndroid = '';
-    obj.data.jumpInfo.jumpUrlH5 = '';
-    obj.data.jumpInfo.jumpUrlApplet = '';
+    if (Array.isArray(node.images) && node.showTimesDaily != null) {
+      node.images = []; node.showTimesDaily = 0;
+    }
+    if (Array.isArray(node.data) && node.data[0] && node.data[0].advertId) node.data = [];
+    if (hideJingxuan && Array.isArray(node.wareInfoList)) node.wareInfoList = [];
+    Object.keys(node).forEach(function (k) { clean(node[k]); });
   }
-  // 旧版开屏 advert 数组结构兜底
-  if (obj && Array.isArray(obj.data) && obj.data[0] && obj.data[0].advertId) obj.data = [];
-  if (hideJingxuan && obj && Array.isArray(obj.wareInfoList)) obj.wareInfoList = [];
-  body = JSON.stringify(obj);
-} catch (e) {}
-$done({ body });
+  try {
+    clean(obj);
+    $done({ body: prefix + JSON.stringify(obj) + suffix });
+  } catch (e) { $done({}); }
+})();
