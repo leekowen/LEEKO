@@ -1,5 +1,5 @@
 #!name=京东养车去广告（LEEKO版）
-#!desc=v5：硬移除开屏广告（data.imgPath+showSecond，非 client.action 路径下发）与首页悬浮广告（floorList 的 dongJianFloor 东箭楼层），弹窗 popupWindowInfo 一并删除；购物车与我的页面底部「精选」推荐可开关。基于 2026-12-25 真机抓包定位，需开启 MitM、脚本与复写。开屏图可能已被 App 缓存，更新后若仍显示需删 App 重装或等缓存过期。
+#!desc=v6 纯JS版：硬移除开屏广告与首页悬浮广告（floorList 的 dongJianFloor 东箭楼层），弹窗 popupWindowInfo 一并删除；购物车与我的页面底部「精选」推荐可开关。方法参考 fmz200 京东脚本与杏九仓库去广告思路（QUIC回落、Accept-Encoding改gzip防body乱码），基于真机抓包定位，需开启 MitM 与脚本。开屏/首页数据可能已被 App 缓存，更新后若仍显示需删 App 重装清缓存再验。
 #!author=LEEKO
 #!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
 #!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/jd-yangche.png
@@ -10,8 +10,13 @@
 [Argument]
 hide_jingxuan = switch,true,tag=隐藏底部「精选」推荐,desc=开启后移除购物车与我的页面底部的「精选 / 为你推荐」商品列表，关闭即可恢复显示
 
+[Rule]
+# 逼 api.m.jd.com 回落 TCP/TLS，确保流量进 MITM（杏九方法）
+AND,((DOMAIN,api.m.jd.com),(PROTOCOL,QUIC)),REJECT
+
 [Rewrite]
-^https:\/\/api\.m\.jd\.com\/ response-body-json-del data.popupWindowInfo
+# 防 zstd 等编码导致脚本拿到乱码 body 静默放行
+^https:\/\/api\.m\.jd\.com\/ header-replace Accept-Encoding gzip
 
 [Script]
 http-response ^https:\/\/api\.m\.jd\.com\/ script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/JDYangche_Muse.js,requires-body=true,tag=京东养车去广告,argument=[{hide_jingxuan}]

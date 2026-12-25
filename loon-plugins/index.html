@@ -504,7 +504,7 @@
           clients: ['loon', 'surge'],
           tags: ['去广告', '京东养车', 'iOS'],
           author: 'LEEKO',
-          description: 'v5 硬移除开屏广告与首页悬浮广告（dongJianFloor 东箭楼层），弹窗 popupWindowInfo 一并删除，底部精选可开关。基于 2026-12-25 真机抓包定位。',
+          description: 'v6 纯JS硬移除开屏广告与首页悬浮广告（dongJianFloor 东箭楼层），弹窗 popupWindowInfo 一并删除，底部精选可开关。基于 2026-12-25 真机抓包定位。',
           detail: [
             '开屏广告由 api.m.jd.com 非 client.action 路径下发（data.imgPath+showSecond），v5 匹配整个域名按结构清空；首页悬浮是 floorList 的 dongJianFloor，v4 删 popupWindowInfo 删错了对象。',
             '需开启 MitM、脚本与复写。开屏图可能已被 App 缓存，更新后仍显示需删 App 重装或等缓存过期。',
