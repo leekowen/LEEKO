@@ -65,6 +65,37 @@
         color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 500;
       }
       .top-links a:hover { color: var(--text); }
+      .top-links a.tab { padding: 7px 14px; border-radius: 999px; }
+      .top-links a.tab.active { background: var(--text); color: var(--bg); font-weight: 650; }
+      .view { display: none; }
+      .view.active { display: block; }
+      body:not(.view-plugins) .dock, body:not(.view-plugins) .az-index { display: none; }
+      .icon-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+      .icon-card {
+        display: flex; flex-direction: column; align-items: center; gap: 8px;
+        padding: 20px 10px 14px; text-align: center;
+        border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+        box-shadow: var(--shadow);
+      }
+      .icon-card img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; background: #fff; }
+      .icon-card .icon-name { font-size: 14px; font-weight: 600; }
+      .icon-card .icon-cat { font-size: 12px; color: var(--muted); }
+      .rule-card {
+        display: flex; align-items: center; gap: 14px; padding: 16px;
+        border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+        box-shadow: var(--shadow); margin-bottom: 14px;
+      }
+      .rule-card img, .rule-card .rule-letter {
+        width: 48px; height: 48px; flex: none; border-radius: 12px; object-fit: cover; background: #fff;
+      }
+      .rule-card .rule-letter {
+        display: grid; place-items: center; background: var(--pill);
+        font-size: 20px; font-weight: 800; color: var(--muted);
+      }
+      .rule-card .rule-body { flex: 1; min-width: 0; }
+      .rule-card h2 { margin: 0; font-size: 16px; font-weight: 650; }
+      .rule-card .rule-file { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 2px; }
+      .rule-card p { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
       .theme-toggle {
         display: grid; place-items: center; width: 38px; height: 38px;
         border-radius: 50%; color: var(--muted);
@@ -299,6 +330,11 @@
       @media (max-width: 700px) {
         .az-index { display: none; }
         .top-links a .link-text { display: none; }
+        .top-links a.tab { padding: 6px 10px; font-size: 13px; }
+        .brand-sub { display: none; }
+        .icon-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .icon-card { padding: 14px 6px 10px; }
+        .icon-card img { width: 52px; height: 52px; border-radius: 13px; }
         .top-links { gap: 14px; }
         .topbar-inner { width: calc(100% - 32px); height: 56px; }
         .brand-mark { width: 36px; height: 36px; }
@@ -344,8 +380,9 @@
           </span>
         </a>
         <nav class="top-links">
-          <a href="../icons/app/"><span class="link-text">App 图标库</span></a>
-          <a href="../loon-rules/"><span class="link-text">Loon 规则集</span></a>
+          <a class="tab active" data-tab="plugins" href="#/">插件仓库</a>
+          <a class="tab" data-tab="icons" href="#/icons">App 图标库</a>
+          <a class="tab" data-tab="rules" href="#/rules">Loon 规则集</a>
           <a href="https://github.com/leekowen/LEEKO/tree/main/loon-plugins" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
             <span class="link-text">GitHub</span>
@@ -359,7 +396,7 @@
     </header>
 
     <main>
-      <div class="list-view">
+      <div class="list-view view active" id="view-plugins">
         <div class="search-wrap">
           <label class="search" id="searchBox">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -381,13 +418,40 @@
         <p class="empty" id="empty">没有匹配的插件</p>
         <footer>
           <a href="https://github.com/leekowen/LEEKO">github.com/leekowen/LEEKO</a>
-          · <a href="../icons/app/">App 图标库</a>
-          · <a href="../loon-rules/">Loon 规则集</a>
+          · <a href="#/icons">App 图标库</a>
+          · <a href="#/rules">Loon 规则集</a>
           <div class="credit">本站设计参考 <a href="https://xingjiu29.github.io/XinG9/" target="_blank" rel="noopener">杏九仓库</a>，感谢分享</div>
         </footer>
       </div>
 
       <section class="detail" id="detail" aria-label="插件详情"></section>
+
+      <div class="view" id="view-icons">
+        <div class="search-wrap">
+          <label class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="iconSearch" type="search" placeholder="搜索图标名称" aria-label="搜索图标" autocomplete="off">
+          </label>
+        </div>
+        <div class="sort-wrap">
+          <div class="sort" id="iconCats" role="group" aria-label="图标分类">
+            <button type="button" data-cat="all" class="active">全部</button>
+            <button type="button" data-cat="games">游戏</button>
+            <button type="button" data-cat="ai">AI与创作</button>
+            <button type="button" data-cat="tools">网络与工具</button>
+            <button type="button" data-cat="media">媒体</button>
+            <button type="button" data-cat="auto">汽车</button>
+          </div>
+        </div>
+        <p class="count-line">共 <b id="iconCount">-</b> 个图标 · 圆角版 · 点复制图标取直链</p>
+        <section class="icon-grid" id="iconGrid" aria-label="图标列表"></section>
+        <p class="empty" id="iconEmpty">没有匹配的图标</p>
+      </div>
+
+      <div class="view" id="view-rules">
+        <p class="count-line">共 <b id="ruleCount">-</b> 个规则集 · 规则不预设策略，导入后按自己的配置指定</p>
+        <section id="ruleList" aria-label="规则集列表"></section>
+      </div>
     </main>
 
     <nav class="az-index" id="azIndex" aria-label="字母索引"></nav>
@@ -653,13 +717,22 @@
       function route() {
         const match = location.hash.match(/^#\/plugin\/(.+)$/);
         const plugin = match && plugins.find(p => p.id === match[1]);
+        const view = plugin ? 'plugins'
+          : location.hash === '#/icons' ? 'icons'
+          : location.hash === '#/rules' ? 'rules' : 'plugins';
+        document.querySelectorAll('.view').forEach(el =>
+          el.classList.toggle('active', el.id === 'view-' + view));
+        document.querySelectorAll('.top-links a.tab').forEach(a =>
+          a.classList.toggle('active', a.dataset.tab === view));
+        document.body.className = 'view-' + view;
         if (plugin) {
           renderDetail(plugin);
           document.body.classList.add('show-detail');
           window.scrollTo(0, 0);
         } else {
-          document.body.classList.remove('show-detail');
-          document.title = 'LEEKO · Loon / Surge 插件';
+          document.title = view === 'icons' ? 'LEEKO · App 图标库'
+            : view === 'rules' ? 'LEEKO · Loon 规则集'
+            : 'LEEKO · Loon / Surge 插件';
         }
       }
       window.addEventListener('hashchange', route);
@@ -709,7 +782,97 @@
         try { localStorage.setItem('leeko-plugins-theme', next); } catch (e) {}
       });
 
+      const iconCats = { games: '游戏', ai: 'AI与创作', tools: '网络与工具', media: '媒体', auto: '汽车' };
+      const icons = [
+        ['决胜巅峰', 'mobile-legends-bang-bang.png', 'games'],
+        ['Honor of Kings', 'honor-of-kings.png', 'games'],
+        ['Stitch', 'stitch.png', 'ai'],
+        ['Muse', 'muse.png', 'ai'],
+        ['Tailscale', 'tailscale.png', 'tools'],
+        ['吹雪云', 'chuixueyun.png', 'tools'],
+        ['良心云', 'liangxinyun.png', 'tools'],
+        ['汽水音乐', 'soda-music.png', 'media'],
+        ['Netflix', 'netflix.png', 'media'],
+        ['京东养车', 'jd-yangche.png', 'auto']
+      ];
+      let activeCat = 'all';
+      function copyText(text, button, toastText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (button) {
+            const original = button.innerHTML;
+            button.innerHTML = checkIcon;
+            button.classList.add('copied');
+            setTimeout(() => { button.innerHTML = original; button.classList.remove('copied'); }, 1600);
+          }
+          showToast(toastText);
+        }).catch(() => showToast('复制失败，请检查浏览器剪贴板权限'));
+      }
+      function renderIcons() {
+        const q = document.querySelector('#iconSearch').value.trim().toLowerCase();
+        const visible = icons.filter(([name, file, cat]) =>
+          (activeCat === 'all' || cat === activeCat) &&
+          (!q || (name + ' ' + file).toLowerCase().includes(q)));
+        document.querySelector('#iconCount').textContent = visible.length;
+        document.querySelector('#iconEmpty').style.display = visible.length ? 'none' : 'block';
+        const grid = document.querySelector('#iconGrid');
+        grid.innerHTML = '';
+        visible.forEach(([name, file, cat]) => {
+          const card = document.createElement('article');
+          card.className = 'icon-card';
+          card.innerHTML =
+            '<img src="../icons/app/' + file + '" alt="" loading="lazy">' +
+            '<span class="icon-name">' + name + '</span>' +
+            '<span class="icon-cat">' + iconCats[cat] + '</span>' +
+            '<button class="copy-btn" type="button" aria-label="复制 ' + name + ' 图标直链" title="复制直链">' + copyIcon + '</button>';
+          card.querySelector('.copy-btn').addEventListener('click', e =>
+            copyText('https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/' + file,
+              e.currentTarget, '图标直链已复制'));
+          grid.append(card);
+        });
+      }
+      document.querySelector('#iconSearch').addEventListener('input', renderIcons);
+      document.querySelectorAll('#iconCats button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll('#iconCats button').forEach(b =>
+            b.classList.toggle('active', b === btn));
+          renderIcons();
+        });
+      });
+
+      const ruleSets = [
+        { name: 'Stitch', file: 'stitch.list', icon: '../icons/app/stitch.png',
+          description: '用于访问 Google Stitch 网站的分流规则。' },
+        { name: 'Chery', file: 'Chery.list', letter: 'C',
+          description: '用于访问奇瑞官网及其子域名的分流规则。' },
+        { name: 'Muse', file: 'muse.list', icon: '../icons/app/muse.png',
+          description: '用于访问 Meta Muse 及其云电脑入口的分流规则。' }
+      ];
+      function renderRules() {
+        document.querySelector('#ruleCount').textContent = ruleSets.length;
+        const list = document.querySelector('#ruleList');
+        list.innerHTML = '';
+        ruleSets.forEach(rule => {
+          const raw = 'https://raw.githubusercontent.com/leekowen/leeko-/main/loon-rules/' + rule.file;
+          const card = document.createElement('article');
+          card.className = 'rule-card';
+          card.innerHTML =
+            (rule.icon ? '<img src="' + rule.icon + '" alt="">'
+                       : '<span class="rule-letter">' + rule.letter + '</span>') +
+            '<div class="rule-body"><h2>' + rule.name + '</h2>' +
+            '<div class="rule-file">' + rule.file + '</div><p>' + rule.description + '</p></div>' +
+            '<button class="btn-ghost icon-btn" type="button" aria-label="复制 ' + rule.name + ' 规则链接" title="复制链接">' + copyIcon + '</button>' +
+            '<a class="btn-primary icon-btn" href="https://www.nsloon.com/openloon/import?rules=' +
+              encodeURIComponent(raw) + '" aria-label="一键导入 ' + rule.name + ' 到 Loon" title="一键导入 Loon">' + importIcon + '</a>';
+          card.querySelector('button').addEventListener('click', e =>
+            copyText(raw, e.currentTarget, '规则链接已复制'));
+          list.append(card);
+        });
+      }
+
       renderList();
+      renderIcons();
+      renderRules();
       route();
     </script>
   </body>
