@@ -1,0 +1,93 @@
+#!name=LEEKO 公共配置
+#!desc=开源规则集（blackmatrix7）+ LEEKO 自有插件的公共模板，不含任何节点订阅与个人信息。导入后请先填入自己的机场订阅。
+#!author=LEEKO
+#!homepage=https://github.com/leekowen/LEEKO/tree/main/loon-config
+
+[General]
+skip-proxy = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,localhost,*.local
+bypass-tun = 10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.0.0.0/24,192.0.2.0/24,192.88.99.0/24,192.168.0.0/16,198.51.100.0/24,203.0.113.0/24,224.0.0.0/4,255.255.255.255/32
+dns-server = system
+allow-wifi-access = false
+wifi-access-http-port = 7222
+wifi-access-socks5-port = 7221
+proxy-test-url = http://www.gstatic.com/generate_204
+internet-test-url = http://wifi.vivo.com.cn/generate_204
+test-timeout = 5
+resource-parser = https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Surge-parser.loon.min.js
+
+[Proxy]
+# 本模板不含任何节点。请在 Loon「节点」里添加你自己的机场订阅，
+# 再把下方地区 AUTO 组的占位 DIRECT 换成你的订阅节点/筛选组。
+
+[Remote Proxy]
+# 在此添加你的机场订阅链接（示例，勿直接使用）：
+# 我的机场 = https://example.com/subscribe?token=YOUR_TOKEN, enabled=true
+
+[Proxy Group]
+# 地区自动组：导入后把 DIRECT 占位替换为你的订阅节点（或用节点筛选按地区生成）
+新加坡 AUTO = select,DIRECT
+香港 AUTO = select,DIRECT
+台湾 AUTO = select,DIRECT
+日本 AUTO = select,DIRECT
+韩国 AUTO = select,DIRECT
+美国 AUTO = select,DIRECT
+# 海外通用：手动选择，默认新加坡 AUTO；无专门分组的海外规则集都绑这里
+海外APP = select,新加坡 AUTO,香港 AUTO,台湾 AUTO,日本 AUTO,韩国 AUTO,美国 AUTO
+# 全球兜底：仅供 FINAL 使用
+全球 AUTO = select,新加坡 AUTO,香港 AUTO,台湾 AUTO,日本 AUTO,韩国 AUTO,美国 AUTO,DIRECT
+OpenAi = select,新加坡 AUTO,香港 AUTO,台湾 AUTO,日本 AUTO,韩国 AUTO,美国 AUTO
+Claude = select,新加坡 AUTO,香港 AUTO,台湾 AUTO,日本 AUTO,韩国 AUTO,美国 AUTO
+Muse = select,新加坡 AUTO,香港 AUTO,台湾 AUTO,日本 AUTO,韩国 AUTO,美国 AUTO
+YouTube = select,新加坡 AUTO,香港 AUTO,台湾 AUTO,日本 AUTO,韩国 AUTO,美国 AUTO
+Netflix = select,新加坡 AUTO,香港 AUTO,台湾 AUTO,日本 AUTO,韩国 AUTO,美国 AUTO
+Telegram = select,新加坡 AUTO,香港 AUTO,台湾 AUTO,日本 AUTO,韩国 AUTO,美国 AUTO
+Instagram = select,新加坡 AUTO,香港 AUTO,台湾 AUTO,日本 AUTO,韩国 AUTO,美国 AUTO
+Spotify = select,新加坡 AUTO,香港 AUTO,台湾 AUTO,日本 AUTO,韩国 AUTO,美国 AUTO
+Tiktok = select,新加坡 AUTO,香港 AUTO,台湾 AUTO,日本 AUTO,韩国 AUTO,美国 AUTO
+
+[Remote Rule]
+# 规则集来源：blackmatrix7/ios_rule_script（开源，GPL-2.0），版权归原作者
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/OpenAI/OpenAI.list policy=OpenAi, tag=OpenAI.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Claude/Claude.list policy=Claude, tag=Claude.list, enabled=true
+https://raw.githubusercontent.com/leekowen/leeko-/main/loon-rules/muse.list policy=Muse, tag=muse.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Copilot/Copilot.list policy=海外APP, tag=Copilot.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Gemini/Gemini.list policy=海外APP, tag=Gemini.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Jetbrains/Jetbrains.list policy=海外APP, tag=Jetbrains.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/YouTube/YouTube.list policy=YouTube, tag=YouTube.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Netflix/Netflix.list policy=Netflix, tag=Netflix.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Telegram/Telegram.list policy=Telegram, tag=Telegram.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Instagram/Instagram.list policy=Instagram, tag=Instagram.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Spotify/Spotify.list policy=Spotify, tag=Spotify.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/TikTok/TikTok.list policy=Tiktok, tag=TikTok.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/AppleNews/AppleNews.list policy=海外APP, tag=AppleNews.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Reddit/Reddit.list policy=海外APP, tag=Reddit.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/GitHub/GitHub.list policy=海外APP, tag=GitHub.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Twitch/Twitch.list policy=海外APP, tag=Twitch.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Twitter/Twitter.list policy=海外APP, tag=Twitter.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Whatsapp/Whatsapp.list policy=海外APP, tag=Whatsapp.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Figma/Figma.list policy=海外APP, tag=Figma.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Speedtest/Speedtest.list policy=海外APP, tag=Speedtest.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/XiaoMi/XiaoMi.list policy=DIRECT, tag=XiaoMi.list, enabled=true
+https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Lan/Lan.list policy=DIRECT, tag=Lan.list, enabled=true
+
+[Rule]
+# 无现成规则集的 AI 服务，本地规则绑海外APP
+DOMAIN-SUFFIX,perplexity.ai,海外APP
+DOMAIN-SUFFIX,mistral.ai,海外APP
+DOMAIN-SUFFIX,grok.com,海外APP
+DOMAIN-SUFFIX,x.ai,海外APP
+# 国内直连兜底
+DOMAIN-SUFFIX,cn,DIRECT
+GEOIP,CN,DIRECT
+FINAL,全球 AUTO
+
+[Plugin]
+# 仅引用 LEEKO 自有插件；其余去广告/签到插件请按需自行添加（见 README 说明）
+https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/JDYangche_Muse.plugin, enabled=true
+https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/SodaMusic_Muse.plugin, enabled=true
+
+[MitM]
+# 导入后在 Loon 设置里生成并信任本机 CA 证书，插件的 MitM 域名会自动合并
+hostname = -*.apple.com, -*.icloud.com
+ca-p12 =
+ca-passphrase =
