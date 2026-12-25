@@ -13,6 +13,8 @@
 DOMAIN-SUFFIX,yidianlingyi.cn,REJECT
 
 [URL Rewrite]
+# 一点灵犀整域复写截断（防本地直连规则压过插件规则）
+^https:\/\/(api|image)\.yidianlingyi\.cn\/ - reject-dict
 # 莱充自有广告接口（fmz200 旧规则的 mobile/shop 域名 + 现行 saas 域名），请求阶段截断
 ^https:\/\/(mobile|shop|saas)\.laichon\.com\/api\/(v1\/goods\/goodsList|exposureAdvStatistics|getWebAdvList) - reject-dict
 

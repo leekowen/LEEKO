@@ -17,6 +17,8 @@ hide_treasure = switch,true,tag=隐藏专享福利宝箱,desc=开启后删除私
 DOMAIN-SUFFIX,yidianlingyi.cn,REJECT
 
 [Rewrite]
+# 一点灵犀整域复写截断（插件规则优先级低于本地 cn,DIRECT，仅靠 [Rule] 会被压过，实测 2026-12-25）
+^https:\/\/(api|image)\.yidianlingyi\.cn\/ reject-dict
 # 莱充自有广告接口（fmz200 旧规则的 mobile/shop 域名 + 现行 saas 域名），请求阶段截断
 ^https:\/\/(mobile|shop|saas)\.laichon\.com\/api\/(v1\/goods\/goodsList|exposureAdvStatistics|getWebAdvList) reject-dict
 
