@@ -1,6 +1,6 @@
 # LEEKO · Loon / Surge 图标库、规则集与插件
 
-个人维护的 Loon / Surge 图标库、Loon 分流规则集和 Loon 插件。所有图标与规则均可通过公开直链远程引用，更新后自动生效，无需手动下载。
+个人维护的 Loon / Surge 图标库、Loon 分流规则集和 Loon / Surge 插件（插件均分两版，能做的都做双版）。所有图标与规则均可通过公开直链远程引用，更新后自动生效，无需手动下载。
 
 ## 🌐 在线页面
 
@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | App 图标库 | <https://leekowen.github.io/LEEKO/icons/app/> | 浏览、搜索图标，一键复制直链 |
 | Loon 规则集 | <https://leekowen.github.io/LEEKO/loon-rules/> | 一键导入 Loon，或复制规则链接 |
-| Loon 插件 | <https://leekowen.github.io/LEEKO/loon-plugins/> | 一键导入 Loon，或复制插件链接 |
+| Loon / Surge 插件 | <https://leekowen.github.io/LEEKO/loon-plugins/> | 一键导入 Loon，或复制 Surge 模块链接 |
 
 > 页面更新后如仍显示旧版，多为浏览器 / GitHub Pages 缓存，强制刷新（Cmd/Ctrl + Shift + R）或稍等几分钟即可。
 
@@ -50,7 +50,7 @@ https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/<文件名>.png
 
 | 插件 | 说明 | 文件 |
 | --- | --- | --- |
-| 汽水音乐去广告（Muse版） | 拦截字节穿山甲广告 SDK 域名，针对汽水音乐开屏/弹窗广告 | [`SodaMusic_Muse.plugin`](loon-plugins/SodaMusic_Muse.plugin) |
+| 汽水音乐去广告（Muse版） | 拦截字节穿山甲广告 SDK 域名，针对汽水音乐开屏/弹窗广告 | [`SodaMusic_Muse.plugin`](loon-plugins/SodaMusic_Muse.plugin) · [`SodaMusic_Muse.sgmodule`](loon-plugins/SodaMusic_Muse.sgmodule) |
 
 详情见 [`loon-plugins/README.md`](loon-plugins/README.md)，或直接到[插件页面](https://leekowen.github.io/LEEKO/loon-plugins/)一键导入。
 
@@ -83,7 +83,7 @@ https://raw.githubusercontent.com/leekowen/leeko-/main/loon-rules/muse.list, pol
 icons/app/          图标 PNG 与图标库页面（index.html）
 icons/app/preview/  README 表格用的圆角预览图（由原图生成，原图不变）
 loon-rules/         Loon 规则文件（.list）与规则集页面
-loon-plugins/       Loon 插件文件（.plugin）与插件页面
+loon-plugins/       Loon 插件（.plugin）/ Surge 模块（.sgmodule）与插件页面
 Other/              图标集订阅 JSON（leeko-icons.json）
 scripts/            仓库一致性校验脚本（verify_repo.py，只读）
 ```
