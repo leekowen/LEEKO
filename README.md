@@ -24,6 +24,7 @@
 | <img src="icons/app/tailscale.png" width="44"> | Tailscale | 网络与工具 | `tailscale.png` |
 | <img src="icons/app/chuixueyun.png" width="44"> | 吹雪云 | 网络与工具 | `chuixueyun.png` |
 | <img src="icons/app/liangxinyun.png" width="44"> | 良心云 | 网络与工具 | `liangxinyun.png` |
+| <img src="icons/app/narwal.png" width="44"> | 云鲸智能 | 网络与工具 | `narwal.png` |
 | <img src="icons/app/soda-music.png" width="44"> | 汽水音乐 | 媒体 | `soda-music.png` |
 | <img src="icons/app/netflix.png" width="44"> | Netflix | 媒体 | `netflix.png` |
 | <img src="icons/app/jd-yangche.png" width="44"> | 京东养车 | 汽车 | `jd-yangche.png` |
@@ -57,6 +58,7 @@ https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/<文件名>.png
 
 | 京东养车去广告（LEEKO版） | v5 硬移除开屏与首页悬浮（dongJianFloor）广告，弹窗一并删除，底部精选可开关 | [`JDYangche_Muse.plugin`](loon-plugins/JDYangche_Muse.plugin) · [`JDYangche_Muse.sgmodule`](loon-plugins/JDYangche_Muse.sgmodule) |
 | 新出行去广告（LEEKO版） | 硬移除开屏广告：自有接口请求阶段截断、响应兜底清空，含次日预取阻断 | [`Xinchuxing_Muse.plugin`](loon-plugins/Xinchuxing_Muse.plugin) · [`Xinchuxing_Muse.sgmodule`](loon-plugins/Xinchuxing_Muse.sgmodule) |
+| 云鲸智能去广告（LEEKO版） | 硬移除开屏广告位与设备首页弹窗推广，首页/个人中心banner可开关 | [`Narwal_Muse.plugin`](loon-plugins/Narwal_Muse.plugin) · [`Narwal_Muse.sgmodule`](loon-plugins/Narwal_Muse.sgmodule) |
 | 小黑盒签到（LEEKO版） | 每日自动签到并核对任务列表，签到时间可配置（默认 09:30）；引用原版 6otho/Loon_tool、Surge 转换参考 zhiaon/Modules，修复重写 | [`HeyboxCheckin_Muse.plugin`](loon-plugins/HeyboxCheckin_Muse.plugin) · [`HeyboxCheckin_Muse.sgmodule`](loon-plugins/HeyboxCheckin_Muse.sgmodule) |
 
 详情见 [`loon-plugins/README.md`](loon-plugins/README.md)，或直接到[插件页面](https://leekowen.github.io/LEEKO/loon-plugins/)一键导入。

@@ -540,6 +540,30 @@
           ]
         },
         {
+          id: 'narwal',
+          name: '云鲸智能去广告',
+          version: 'v1 · LEEKO版',
+          files: { loon: 'Narwal_Muse.plugin', surge: 'Narwal_Muse.sgmodule' },
+          icon: '../icons/app/narwal.png',
+          letter: 'N',
+          updated: '2026-12-26',
+          heat: 0,
+          clients: ['loon', 'surge'],
+          tags: ['去广告', '云鲸智能', 'iOS'],
+          author: 'LEEKO',
+          description: '硬移除开屏广告位与设备首页弹窗推广，首页banner与个人中心banner可开关（默认隐藏）。基于 2026-12-26 真机冷启动抓包定位。',
+          detail: [
+            '开屏位 operate/appPosition/listSplash、活动位 operate/cactivity/listByResourceIds 由 cn-app.narwaltech.com 下发；device_homepage_alert 首页弹窗硬移除，index_banner/user_center_banner 开关默认隐藏，service_center_icon 服务中心功能入口保留。',
+            '方法参考杏九仓库去广告思路，未复制他人代码。需开启 MitM 与脚本。',
+            '素材可能已被 App 缓存，装后仍显示需删 App 重装清缓存再验。'
+          ],
+          mitm: ['cn-app.narwaltech.com'],
+          rules: [
+            ['SCRIPT', 'cn-app.narwaltech.com/operate/*', '清空开屏位、过滤弹窗与banner活动位'],
+            ['AND', 'cn-app.narwaltech.com + QUIC', 'REJECT，逼回落 TCP/TLS 进 MITM']
+          ]
+        },
+        {
           id: 'heybox-checkin',
           name: '小黑盒签到',
           version: 'v1 · LEEKO版',
@@ -843,7 +867,8 @@
         ['汽水音乐', 'soda-music.png', 'media'],
         ['Netflix', 'netflix.png', 'media'],
         ['京东养车', 'jd-yangche.png', 'auto'],
-        ['新出行', 'xinchuxing.png', 'auto']
+        ['新出行', 'xinchuxing.png', 'auto'],
+        ['云鲸智能', 'narwal.png', 'tools']
       ];
       let activeCat = 'all';
       function copyText(text, button, toastText) {
