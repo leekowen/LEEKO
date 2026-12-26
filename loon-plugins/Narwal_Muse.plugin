@@ -1,0 +1,26 @@
+#!name=云鲸智能去广告（LEEKO版）
+#!desc=硬移除开屏广告位与设备首页弹窗推广，首页banner与个人中心banner可开关（默认隐藏）。基于2026-12-26真机冷启动抓包定位：开屏/活动位由 cn-app.narwaltech.com 的 operate 接口下发，服务中心等功能入口保留不动。方法参考杏九仓库去广告思路，需开启 MitM 与脚本。开屏/弹窗素材可能已被 App 缓存，装后仍显示需删 App 重装清缓存再验。
+#!author=LEEKO
+#!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
+#!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/narwal.png
+#!loon_version=3.5.4(1028)
+#!system=ios
+#!tag=去广告,云鲸智能
+
+[Argument]
+hide_index_banner = switch,true,tag=隐藏首页banner,desc=开启后移除首页banner推广位（如以旧换新），关闭即可恢复显示
+hide_user_center_banner = switch,true,tag=隐藏个人中心banner,desc=开启后移除「我的」页面banner推广位，关闭即可恢复显示
+
+[Rule]
+# 逼 cn-app.narwaltech.com 回落 TCP/TLS，确保流量进 MITM（杏九方法）
+AND,((DOMAIN,cn-app.narwaltech.com),(PROTOCOL,QUIC)),REJECT
+
+[Rewrite]
+# 防压缩编码导致脚本拿到乱码 body 静默放行
+^https:\/\/cn-app\.narwaltech\.com\/(operate|app\/user-publicize-server)\/ header-replace Accept-Encoding gzip
+
+[Script]
+http-response ^https:\/\/cn-app\.narwaltech\.com\/(operate\/(appPosition\/listSplash|cactivity\/listByResourceIds)|app\/user-publicize-server\/activities\/pull) script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/Narwal_Muse.js,requires-body=true,tag=云鲸智能去广告,argument=[{hide_index_banner},{hide_user_center_banner}]
+
+[MitM]
+hostname = cn-app.narwaltech.com
