@@ -1,0 +1,23 @@
+#!name=小米音箱去广告（LEEKO版）
+#!desc=硬移除开屏广告、首页弹窗与Tab提醒，首页横幅与会员引导弹窗可开关（默认隐藏）。基于2026-12-26真机冷启动抓包定位，方法参考杏九仓库去广告思路，需开启 MitM 与脚本。开屏素材可能已被 App 缓存，装后仍显示需删 App 重装清缓存、关抓包冷启动再验。
+#!author=LEEKO
+#!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
+#!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/xiaoai.png
+#!system=ios
+#!tag=去广告,小米音箱
+#!arguments=hide_banner:true,hide_pay_guide:true
+#!arguments-desc=hide_banner：隐藏首页横幅，默认 true，改 false 恢复。hide_pay_guide：隐藏会员引导弹窗/半屏/引导条，默认 true，改 false 恢复。
+
+[Rule]
+AND,((DOMAIN,marketing-aibox.v.mitvos.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,hd.mina.xiaoaisound.com),(PROTOCOL,QUIC)),REJECT
+
+[URL Rewrite]
+^https:\/\/marketing-aibox\.v\.mitvos\.com\/(advertise\/(v2\/splash|tab\/alert)|popup\/home\/v2) - reject-dict
+^https:\/\/sdk\.1rtb\.net\/ - reject-dict
+
+[Script]
+小米音箱去广告 = type=http-response,pattern=^https:\/\/(marketing-aibox\.v\.mitvos\.com\/(advertise\/banner|payGuide\/(musicDetailPopup|halfScreen|memberGuideBar))|hd\.mina\.xiaoaisound\.com\/frontpage\/alert),requires-body=1,max-size=0,argument={{{hide_banner}}},{{{hide_pay_guide}}},script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/Xiaoai_Muse.js
+
+[MITM]
+hostname = %APPEND% marketing-aibox.v.mitvos.com, hd.mina.xiaoaisound.com

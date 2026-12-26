@@ -564,6 +564,31 @@
           ]
         },
         {
+          id: 'xiaoai',
+          name: '小米音箱去广告',
+          version: 'v1 · LEEKO版',
+          files: { loon: 'Xiaoai_Muse.plugin', surge: 'Xiaoai_Muse.sgmodule' },
+          icon: '../icons/app/xiaoai.png',
+          letter: 'X',
+          updated: '2026-12-26',
+          heat: 0,
+          clients: ['loon', 'surge'],
+          tags: ['去广告', '小米音箱', 'iOS'],
+          author: 'LEEKO',
+          description: '硬移除开屏广告、首页弹窗与Tab提醒，首页横幅与会员引导可开关（默认隐藏）。基于 2026-12-26 真机冷启动抓包定位。',
+          detail: [
+            '开屏 advertise/v2/splash、首页弹窗 popup/home/v2、Tab提醒 advertise/tab/alert 由 marketing-aibox.v.mitvos.com 下发，请求阶段截断；抓包时已被现有合集复写拒绝、素材未下发，用户平时所见开屏应为 App 本地缓存图，本插件自带截断不再依赖合集。',
+            '首页横幅 advertise/banner 与会员引导 payGuide 弹窗/半屏/引导条开关默认隐藏，主动进入的会员页不动；广告SDK sdk.1rtb.net 一并截断。方法参考杏九仓库思路，未复制他人代码。',
+            '需开启 MitM 与脚本。装后删 App 重装清缓存、关抓包冷启动验证（抓包开着广告本来就不出，不能算验证）。'
+          ],
+          mitm: ['marketing-aibox.v.mitvos.com', 'hd.mina.xiaoaisound.com'],
+          rules: [
+            ['REWRITE', 'marketing-aibox.v.mitvos.com/advertise/v2/splash', 'reject-dict 截断开屏下发'],
+            ['SCRIPT', 'marketing-aibox.v.mitvos.com/advertise/banner', '清空横幅与会员引导推广'],
+            ['AND', 'marketing-aibox.v.mitvos.com + QUIC', 'REJECT，逼回落 TCP/TLS 进 MITM']
+          ]
+        },
+        {
           id: 'heybox-checkin',
           name: '小黑盒签到',
           version: 'v1 · LEEKO版',
