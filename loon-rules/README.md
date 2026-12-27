@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | Stitch | [一键导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-rules%2Fstitch.list) | 在[规则首页](https://leekowen.github.io/LEEKO/loon-rules/)点击“复制规则链接” |
 | Chery | [一键导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-rules%2FChery.list) | 在[规则首页](https://leekowen.github.io/LEEKO/loon-rules/)点击“复制规则链接” |
+| Epic | [一键导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-rules%2Fepic.list) | 在[规则首页](https://leekowen.github.io/LEEKO/loon-rules/)点击“复制规则链接” |
 | Muse | [一键导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Floon-rules%2Fmuse.list) | 在[规则首页](https://leekowen.github.io/LEEKO/loon-rules/)点击“复制规则链接” |
 
 ## 使用说明
@@ -13,4 +14,5 @@
 - 规则不预设策略名称，导入后可按自己的配置指定策略。
 - `stitch.list` 仅包含 `stitch.withgoogle.com`；`Chery.list` 匹配 `chery.com` 及其子域名。
 - `muse.list` 共 11 条规则：9 条 DOMAIN-SUFFIX 匹配 `meta.com`、`cdninstagram.com`、`fbcdn.net`、`facebook.com`、`muse.ai`、`meta.ai`、`metaaivm.com`、`museai.com`、`ecto1.ai`，另有 2 条 DOMAIN 精确匹配 `meta-ohttp-config-prod.fastly-edge.com` 与 `meta-ohttp-relay-prod.fastly-edge.com`；`hatch.metaaivm.com` 未在列表中显式出现。
+- `epic.list` 共 3 条 DOMAIN-SUFFIX 规则：`epicgames.com`、`epicgames.dev`、`unrealengine.com`；商店安全验证对出口 IP 一致性敏感，建议绑海外代理分组。
 - 规则文件为公开内容，请勿在其中提交令牌、订阅链接、个人账号或其他敏感信息。
