@@ -1,0 +1,10 @@
+# NAME: Epic
+# AUTHOR: LEEKO
+# REPO: https://github.com/leekowen/leeko-/tree/main/loon-rules
+# UPDATED: 2026-12-27
+# Epic Games 商店、账号与 Unreal Engine 官网分流。商店安全验证对出口 IP 一致性敏感，
+# 主站与验证需同出口，建议绑海外代理分组。
+
+DOMAIN-SUFFIX,epicgames.com
+DOMAIN-SUFFIX,epicgames.dev
+DOMAIN-SUFFIX,unrealengine.com
