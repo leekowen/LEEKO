@@ -17,6 +17,11 @@
       "category": "games"
     },
     {
+      "name": "epic.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/epic.png",
+      "category": "games"
+    },
+    {
       "name": "stitch.png",
       "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/stitch.png",
       "category": "ai"

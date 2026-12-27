@@ -19,6 +19,7 @@
 | <img src="icons/app/mobile-legends-bang-bang.png" width="44"> | 决胜巅峰 | 游戏 | `mobile-legends-bang-bang.png` |
 | <img src="icons/app/honor-of-kings.png" width="44"> | Honor of Kings | 游戏 | `honor-of-kings.png` |
 | <img src="icons/app/heybox.png" width="44"> | 小黑盒 | 游戏 | `heybox.png` |
+| <img src="icons/app/epic.png" width="44"> | Epic | 游戏 | `epic.png` |
 | <img src="icons/app/stitch.png" width="44"> | Stitch | AI与创作 | `stitch.png` |
 | <img src="icons/app/muse.png" width="44"> | Muse | AI与创作 | `muse.png` |
 | <img src="icons/app/tailscale.png" width="44"> | Tailscale | 网络与工具 | `tailscale.png` |
