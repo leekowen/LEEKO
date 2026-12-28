@@ -2,7 +2,7 @@
 #!desc=硬移除开屏广告位与设备首页弹窗推广，首页banner与个人中心banner可开关（默认隐藏）。基于2026-12-26真机冷启动抓包定位：开屏/活动位由 cn-app.narwaltech.com 的 operate 接口下发，服务中心等功能入口保留不动。方法参考杏九仓库去广告思路，需开启 MitM 与脚本。开屏/弹窗素材可能已被 App 缓存，装后仍显示需删 App 重装清缓存再验。
 #!author=LEEKO
 #!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
-#!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/narwal.png
+#!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/narwal.png
 #!loon_version=3.5.4(1028)
 #!system=ios
 #!tag=去广告,云鲸智能

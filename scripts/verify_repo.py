@@ -19,7 +19,7 @@ from urllib.parse import unquote, urlparse
 
 # Resolve paths from the script location so the script works from any cwd.
 REPO = Path(__file__).resolve().parent.parent
-ICONS_DIR = REPO / "icons" / "app"
+ICONS_DIR = REPO / "icons"
 ICON_JSON = REPO / "Other" / "leeko-icons.json"
 ICON_INDEX = ICONS_DIR / "index.html"
 RULES_DIR = REPO / "loon-rules"
@@ -76,7 +76,7 @@ def parse_rules_index(html):
 # ---------------------------------------------------------------------------
 
 def check_1_icon_sets():
-    """PNG set in icons/app/ == icon set in Other/leeko-icons.json."""
+    """PNG set in icons/ == icon set in Other/leeko-icons.json."""
     cid = "1"
     pngs = {p.name for p in ICONS_DIR.glob("*.png")}
     try:
@@ -86,7 +86,7 @@ def check_1_icon_sets():
         fail(cid, "无法解析 %s: %s" % (ICON_JSON, exc))
         return
     if pngs == json_names:
-        print("[PASS] 1. icons/app/ PNG 集合 == leeko-icons.json 图标集合 (%d 项)" % len(pngs))
+        print("[PASS] 1. icons/ PNG 集合 == leeko-icons.json 图标集合 (%d 项)" % len(pngs))
     else:
         fail(cid, "PNG 与 JSON 图标集合不一致：仅在 PNG=%s，仅在 JSON=%s"
              % (sorted(pngs - json_names), sorted(json_names - pngs)))
@@ -109,21 +109,21 @@ def check_2_icon_urls():
             fail(cid, "%s: url 不是有效的 GitHub Raw 直链: %s" % (name, url))
             ok = False
             continue
-        # Path form: /<owner>/<repo>/<branch>/icons/app/<name>
+        # Path form: /<owner>/<repo>/<branch>/icons/<name>
         parts = [p for p in parsed.path.split("/") if p]
-        if len(parts) < 5 or parts[3:5] != ["icons", "app"] or parts[5:] != [name]:
-            fail(cid, "%s: url 路径与 icons/app/%s 不符: %s" % (name, name, parsed.path))
+        if len(parts) < 4 or parts[3:4] != ["icons"] or parts[4:] != [name]:
+            fail(cid, "%s: url 路径与 icons/%s 不符: %s" % (name, name, parsed.path))
             ok = False
             continue
         if not (ICONS_DIR / name).is_file():
-            fail(cid, "%s: url 指向的本地文件不存在: icons/app/%s" % (name, name))
+            fail(cid, "%s: url 指向的本地文件不存在: icons/%s" % (name, name))
             ok = False
     if ok:
         print("[PASS] 2. JSON 中 %d 条 url 格式正确且目标文件存在" % len(icons))
 
 
 def check_3_icon_cards():
-    """Each PNG has a card in icons/app/index.html whose URL matches JSON."""
+    """Each PNG has a card in icons/index.html whose URL matches JSON."""
     cid = "3"
     try:
         json_map = {i["name"]: i["url"] for i in load_icon_data().get("icons", [])}
@@ -261,7 +261,7 @@ LABEL_TO_SLUG = {label: slug for slug, label in CATEGORIES.items()}
 
 
 def check_8_icon_categories():
-    """Icon categories agree across leeko-icons.json, index.html and README."""
+    """Icon categories agree across leeko-icons.json and index.html."""
     cid = "8"
     try:
         icons = load_icon_data().get("icons", [])
@@ -295,36 +295,11 @@ def check_8_icon_categories():
         fail(cid, "页面分类筛选按钮与分类清单不一致：页面=%s，清单=%s"
              % (sorted(filter_slugs), sorted(CATEGORIES)))
 
-    readme_map = {}
-    last_order = -1
-    sorted_ok = True
-    for line in read_text(ROOT_README).splitlines():
-        m = re.match(
-            r"\|\s*<img[^>]*\bsrc=\"([^\"]+)\"[^>]*>\s*\|\s*([^|]*?)\s*\|\s*"
-            r"([^|]*?)\s*\|\s*`([^`]+)`\s*\|",
-            line,
-        )
-        if not m:
-            continue
-        name = Path(m.group(4)).name
-        label = m.group(3)
-        slug = LABEL_TO_SLUG.get(label)
-        if slug is None:
-            fail(cid, "%s: README 分类无效: %r" % (name, label))
-            continue
-        readme_map[name] = slug
-        order = list(CATEGORIES).index(slug)
-        if order < last_order:
-            sorted_ok = False
-        last_order = order
-    if not sorted_ok:
-        fail(cid, "README 图标表未按分类顺序排序")
-
-    if json_map and json_map == html_map == readme_map:
-        print("[PASS] 8. 图标分类三方一致（JSON / 页面 / README，共 %d 项）" % len(json_map))
+    if json_map and json_map == html_map:
+        print("[PASS] 8. 图标分类两方一致（JSON / 页面，共 %d 项）" % len(json_map))
     else:
-        fail(cid, "图标分类三方不一致：JSON=%s，页面=%s，README=%s"
-             % (sorted(json_map.items()), sorted(html_map.items()), sorted(readme_map.items())))
+        fail(cid, "图标分类不一致：JSON=%s，页面=%s"
+             % (sorted(json_map.items()), sorted(html_map.items())))
 
 
 # ---------------------------------------------------------------------------

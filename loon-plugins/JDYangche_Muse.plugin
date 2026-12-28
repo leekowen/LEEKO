@@ -2,7 +2,7 @@
 #!desc=v6 纯JS版：硬移除开屏广告与首页悬浮广告（floorList 的 dongJianFloor 东箭楼层），弹窗 popupWindowInfo 一并删除；购物车与我的页面底部「精选」推荐可开关。方法参考 fmz200 京东脚本与杏九仓库去广告思路（QUIC回落、Accept-Encoding改gzip防body乱码），基于真机抓包定位，需开启 MitM 与脚本。开屏/首页数据可能已被 App 缓存，更新后若仍显示需删 App 重装清缓存再验。
 #!author=LEEKO
 #!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
-#!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/jd-yangche.png
+#!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/jd-yangche.png
 #!loon_version=3.5.4(1028)
 #!system=ios
 #!tag=去广告,京东养车

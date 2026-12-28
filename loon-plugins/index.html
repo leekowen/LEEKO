@@ -471,7 +471,7 @@
           name: '汽水音乐去广告',
           version: 'v1 · 域名拦截版',
           files: { loon: 'SodaMusic_Muse.plugin', surge: 'SodaMusic_Muse.sgmodule' },
-          icon: '../icons/app/soda-music.png',
+          icon: '../icons/soda-music.png',
           letter: 'Q',
           updated: '2026-12-25',
           heat: 1,
@@ -497,7 +497,7 @@
           name: '京东养车去广告',
           version: 'v5 · 带开关',
           files: { loon: 'JDYangche_Muse.plugin', surge: 'JDYangche_Muse.sgmodule' },
-          icon: '../icons/app/jd-yangche.png',
+          icon: '../icons/jd-yangche.png',
           letter: 'J',
           updated: '2026-12-25',
           heat: 2,
@@ -520,7 +520,7 @@
           name: '新出行去广告',
           version: 'v1 · LEEKO版',
           files: { loon: 'Xinchuxing_Muse.plugin', surge: 'Xinchuxing_Muse.sgmodule' },
-          icon: '../icons/app/xinchuxing.png',
+          icon: '../icons/xinchuxing.png',
           letter: 'X',
           updated: '2026-12-26',
           heat: 0,
@@ -544,7 +544,7 @@
           name: '云鲸智能去广告',
           version: 'v1 · LEEKO版',
           files: { loon: 'Narwal_Muse.plugin', surge: 'Narwal_Muse.sgmodule' },
-          icon: '../icons/app/narwal.png',
+          icon: '../icons/narwal.png',
           letter: 'N',
           updated: '2026-12-26',
           heat: 0,
@@ -568,7 +568,7 @@
           name: '小黑盒签到',
           version: 'v1 · LEEKO版',
           files: { loon: 'HeyboxCheckin_Muse.plugin', surge: 'HeyboxCheckin_Muse.sgmodule' },
-          icon: '../icons/app/heybox.png',
+          icon: '../icons/heybox.png',
           letter: 'X',
           updated: '2026-12-25',
           heat: 0,
@@ -895,12 +895,12 @@
           const card = document.createElement('article');
           card.className = 'icon-card';
           card.innerHTML =
-            '<img src="../icons/app/' + file + '" alt="" loading="lazy">' +
+            '<img src="../icons/' + file + '" alt="" loading="lazy">' +
             '<span class="icon-name">' + name + '</span>' +
             '<span class="icon-cat">' + iconCats[cat] + '</span>' +
             '<button class="copy-btn" type="button" aria-label="复制 ' + name + ' 图标直链" title="复制直链">' + copyIcon + '</button>';
           card.querySelector('.copy-btn').addEventListener('click', e =>
-            copyText('https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/' + file,
+            copyText('https://raw.githubusercontent.com/leekowen/leeko-/main/icons/' + file,
               e.currentTarget, '图标直链已复制'));
           grid.append(card);
         });
@@ -916,11 +916,11 @@
       });
 
       const ruleSets = [
-        { name: 'Stitch', file: 'stitch.list', icon: '../icons/app/stitch.png',
+        { name: 'Stitch', file: 'stitch.list', icon: '../icons/stitch.png',
           description: '用于访问 Google Stitch 网站的分流规则。' },
         { name: 'Chery', file: 'Chery.list', letter: 'C',
           description: '用于访问奇瑞官网及其子域名的分流规则。' },
-        { name: 'Muse', file: 'muse.list', icon: '../icons/app/muse.png',
+        { name: 'Muse', file: 'muse.list', icon: '../icons/muse.png',
           description: '用于访问 Meta Muse 及其云电脑入口的分流规则。' }
       ];
       function renderRules() {

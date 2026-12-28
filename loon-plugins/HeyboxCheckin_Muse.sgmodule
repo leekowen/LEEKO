@@ -2,7 +2,7 @@
 #!desc=打开小黑盒App自动获取Cookie，每日定时签到并核对任务列表确认成功，签到时间可在模块参数 cron_time 里修改（默认09:30）。引用来源：原版 6otho/Loon_tool（Plugin/xiaoheihe.plugin、Js/heybox.js，https://github.com/6otho/Loon_tool），Surge转换参考 zhiaon/Modules 与 son.zhiaon.top/m/xiaoheihe-checkin.sgmodule；LEEKO版基于上述开源脚本修复重写，凭据仅存本机。打开App本身会自动签到，本插件只补没打开的日子；签名参数过期时打开App刷新凭据。需开启MITM与脚本。
 #!author=LEEKO
 #!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
-#!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/heybox.png
+#!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/heybox.png
 #!system=ios
 #!tag=签到,小黑盒
 #!arguments=cron_time:"30 9 * * *",policy:DIRECT

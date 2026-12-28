@@ -3,72 +3,72 @@
   "icons": [
     {
       "name": "honor-of-kings.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/honor-of-kings.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/honor-of-kings.png",
       "category": "games"
     },
     {
       "name": "mobile-legends-bang-bang.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/mobile-legends-bang-bang.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/mobile-legends-bang-bang.png",
       "category": "games"
     },
     {
       "name": "heybox.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/heybox.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/heybox.png",
       "category": "games"
     },
     {
       "name": "epic.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/epic.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/epic.png",
       "category": "games"
     },
     {
       "name": "stitch.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/stitch.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/stitch.png",
       "category": "ai"
     },
     {
       "name": "muse.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/muse.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/muse.png",
       "category": "ai"
     },
     {
       "name": "tailscale.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/tailscale.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/tailscale.png",
       "category": "tools"
     },
     {
       "name": "chuixueyun.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/chuixueyun.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/chuixueyun.png",
       "category": "tools"
     },
     {
       "name": "liangxinyun.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/liangxinyun.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/liangxinyun.png",
       "category": "tools"
     },
     {
       "name": "soda-music.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/soda-music.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/soda-music.png",
       "category": "media"
     },
     {
       "name": "netflix.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/netflix.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/netflix.png",
       "category": "media"
     },
     {
       "name": "jd-yangche.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/jd-yangche.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/jd-yangche.png",
       "category": "auto"
     },
     {
       "name": "xinchuxing.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/xinchuxing.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/xinchuxing.png",
       "category": "auto"
     },
     {
       "name": "narwal.png",
-      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/narwal.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/narwal.png",
       "category": "tools"
     }
   ],
