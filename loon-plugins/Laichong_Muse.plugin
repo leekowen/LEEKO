@@ -1,8 +1,9 @@
 #!name=莱充充电去广告（LEEKO版）
 #!desc=微信小程序莱充充电：硬移除一点灵犀广告聚合（yidianlingyi.cn，首页悬浮推广等第三方广告）与莱充自有广告接口（getWebAdvList/exposureAdvStatistics）；个人中心保险 banner、首页绿泡泡短剧封面、左侧专享福利宝箱可开关。注意：开屏插屏与首页/个人中心视频广告卡是微信原生流量主广告组件，数据走微信 mmtls 加密通道，网络层无法去除，本插件挡不掉那三处。基于 2026-12-25 真机抓包定位，方法参考杏九仓库与 fmz200 公开思路。需开启 MitM、脚本与复写；完全退出小程序重进验证，模块外壳可能因小程序缓存仍在。
 #!author=LEEKO
-#!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
-#!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/laichong.png
+#!date=2026-12-28
+#!homepage=https://leekowen.github.io/LEEKO/plugins/
+#!icon=https://raw.githubusercontent.com/leekowen/leeko-/laichong-adblock/icons/app/laichong.png
 #!loon_version=3.5.4(1028)
 #!system=ios
 #!tag=去广告,莱充充电,微信小程序
@@ -23,8 +24,8 @@ DOMAIN-SUFFIX,yidianlingyi.cn,REJECT
 ^https:\/\/(mobile|shop|saas)\.laichon\.com\/api\/(v1\/goods\/goodsList|exposureAdvStatistics|getWebAdvList) reject-dict
 
 [Script]
-http-request ^https?:\/\/(modile\.laichon\.com\/[^?]*banner[^?]*\.(png|jpe?g|webp)|(oss|modile)\.laichon\.com\/[^?]*(treasure|welfare|fuli|baoxiang|float)[^?]*\.(png|jpe?g|webp|gif)|wxaintpcos\.wxqcloud\.qq\.com\.cn\/[^?]*WxaDramaCoverImage\/) script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/Laichong_Muse.js,tag=莱充充电去广告,argument=[{hide_banner},{hide_drama},{hide_treasure}]
-http-response ^https:\/\/saas\.laichon\.com\/api\/app\/operations\/ script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/Laichong_Muse.js,tag=莱充充电去广告-宝箱配置,requires-body=true,argument=[{hide_banner},{hide_drama},{hide_treasure}]
+http-request ^https?:\/\/(modile\.laichon\.com\/[^?]*banner[^?]*\.(png|jpe?g|webp)|(oss|modile)\.laichon\.com\/[^?]*(treasure|welfare|fuli|baoxiang|float)[^?]*\.(png|jpe?g|webp|gif)|wxaintpcos\.wxqcloud\.qq\.com\.cn\/[^?]*WxaDramaCoverImage\/) script-path=https://raw.githubusercontent.com/leekowen/leeko-/laichong-adblock/loon-plugins/Laichong_Muse.js,tag=莱充充电去广告,argument=[{hide_banner},{hide_drama},{hide_treasure}]
+http-response ^https:\/\/saas\.laichon\.com\/api\/app\/operations\/ script-path=https://raw.githubusercontent.com/leekowen/leeko-/laichong-adblock/loon-plugins/Laichong_Muse.js,tag=莱充充电去广告-宝箱配置,requires-body=true,argument=[{hide_banner},{hide_drama},{hide_treasure}]
 
 [MitM]
 hostname = mobile.laichon.com, shop.laichon.com, saas.laichon.com, modile.laichon.com, oss.laichon.com, wxaintpcos.wxqcloud.qq.com.cn
