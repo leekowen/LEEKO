@@ -2,8 +2,8 @@
 #!desc=硬移除开屏广告、首页弹窗与Tab提醒，首页横幅与会员引导弹窗可开关（默认隐藏）。基于2026-12-26真机冷启动抓包定位：广告由 marketing-aibox.v.mitvos.com 的 advertise/popup/payGuide 接口下发。2026-12-28 起 Loon 版首页提醒纯清空改原生 jq、开关部分仍走 JS。方法参考杏九仓库去广告思路，需开启 MitM 与脚本。开屏素材可能已被 App 缓存，装后仍显示需删 App 重装清缓存、关抓包冷启动再验。
 #!author=LEEKO
 #!date=2026-12-28
-#!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
-#!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/xiaoai.png
+#!homepage=https://leekowen.github.io/LEEKO/plugins/
+#!icon=https://raw.githubusercontent.com/leekowen/leeko-/xiaoai-adblock/icons/app/xiaoai.png
 #!loon_version=3.5.4(1028)
 #!system=ios
 #!tag=去广告,小米音箱
@@ -32,7 +32,7 @@
 # 回滚：删下面 jq 复写行，并把 [Script] 行换回注释中的旧宽匹配行，
 #   即恢复全 JS 版（JS 文件各分支俱在，可直接接管）。
 # 旧脚本行（回滚用，勿与 jq 行同时启用）：
-# http-response ^https:\/\/(marketing-aibox\.v\.mitvos\.com\/(advertise\/banner|payGuide\/(musicDetailPopup|halfScreen|memberGuideBar))|hd\.mina\.xiaoaisound\.com\/frontpage\/alert) script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/Xiaoai_Muse.js,requires-body=true,tag=小米音箱去广告,argument=[{hide_banner},{hide_pay_guide}]
+# http-response ^https:\/\/(marketing-aibox\.v\.mitvos\.com\/(advertise\/banner|payGuide\/(musicDetailPopup|halfScreen|memberGuideBar))|hd\.mina\.xiaoaisound\.com\/frontpage\/alert) script-path=https://raw.githubusercontent.com/leekowen/leeko-/xiaoai-adblock/loon-plugins/Xiaoai_Muse.js,requires-body=true,tag=小米音箱去广告,argument=[{hide_banner},{hide_pay_guide}]
 
 [Argument]
 hide_banner = switch,true,tag=隐藏首页横幅,desc=开启后移除首页横幅推广位，关闭即可恢复显示
@@ -54,7 +54,7 @@ AND,((DOMAIN,hd.mina.xiaoaisound.com),(PROTOCOL,QUIC)),REJECT
 
 [Script]
 # 仅横幅/会员引导开关部分走 JS（与上面 jq 的 URL 不重叠，防复写顶掉脚本）
-http-response ^https:\/\/marketing-aibox\.v\.mitvos\.com\/(advertise\/banner|payGuide\/(musicDetailPopup|halfScreen|memberGuideBar)) script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/loon-plugins/Xiaoai_Muse.js,requires-body=true,tag=小米音箱去广告,argument=[{hide_banner},{hide_pay_guide}]
+http-response ^https:\/\/marketing-aibox\.v\.mitvos\.com\/(advertise\/banner|payGuide\/(musicDetailPopup|halfScreen|memberGuideBar)) script-path=https://raw.githubusercontent.com/leekowen/leeko-/xiaoai-adblock/loon-plugins/Xiaoai_Muse.js,requires-body=true,tag=小米音箱去广告,argument=[{hide_banner},{hide_pay_guide}]
 
 [MitM]
 hostname = marketing-aibox.v.mitvos.com, hd.mina.xiaoaisound.com
