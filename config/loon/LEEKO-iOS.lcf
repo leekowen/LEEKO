@@ -49,7 +49,7 @@ Tiktok = select,新加坡 AUTO,香港 AUTO,台湾 AUTO,日本 AUTO,韩国 AUTO,�
 # 规则集来源：blackmatrix7/ios_rule_script（开源，GPL-2.0），版权归原作者
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/OpenAI/OpenAI.list policy=OpenAi, tag=OpenAI.list, enabled=true
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Claude/Claude.list policy=Claude, tag=Claude.list, enabled=true
-https://raw.githubusercontent.com/leekowen/leeko-/main/rules/muse.list policy=Muse, tag=muse.list, enabled=true
+https://raw.githubusercontent.com/leekowen/leeko-/main/rules/loon/muse.list policy=Muse, tag=muse.list, enabled=true
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Copilot/Copilot.list policy=海外APP, tag=Copilot.list, enabled=true
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Gemini/Gemini.list policy=海外APP, tag=Gemini.list, enabled=true
 https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Loon/Jetbrains/Jetbrains.list policy=海外APP, tag=Jetbrains.list, enabled=true

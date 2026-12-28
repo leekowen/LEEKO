@@ -1,10 +1,10 @@
 # iOS 公共配置
 
-`LEEKO-iOS.lcf`：脱敏公共模板，不含节点订阅、账号与个人信息。
+`loon/LEEKO-iOS.lcf`：脱敏公共模板，不含节点订阅、账号与个人信息。
 
 导入：Loon → 配置 → 从 URL 导入
 
-```https://raw.githubusercontent.com/leekowen/leeko-/main/config/LEEKO-iOS.lcf```
+```https://raw.githubusercontent.com/leekowen/leeko-/main/config/loon/LEEKO-iOS.lcf```
 
 
 导入后：

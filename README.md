@@ -28,10 +28,10 @@ https://raw.githubusercontent.com/leekowen/leeko-/main/icons/<文件名>.png
 
 | 规则 | 说明 | 文件 |
 | --- | --- | --- |
-| Stitch | Google Stitch 网站分流 | [`stitch.list`](rules/stitch.list) |
-| Chery | 奇瑞官网及其子域名分流 | [`Chery.list`](rules/Chery.list) |
-| Epic | Epic Games 商店、账号与 Unreal Engine 官网分流 | [`epic.list`](rules/epic.list) |
-| Muse | Meta Muse 及其云电脑入口分流 | [`muse.list`](rules/muse.list) |
+| Stitch | Google Stitch 网站分流 | [`stitch.list`](rules/loon/stitch.list) |
+| Chery | 奇瑞官网及其子域名分流 | [`Chery.list`](rules/loon/Chery.list) |
+| Epic | Epic Games 商店、账号与 Unreal Engine 官网分流 | [`epic.list`](rules/loon/epic.list) |
+| Muse | Meta Muse 及其云电脑入口分流 | [`muse.list`](rules/loon/muse.list) |
 
 规则不预设策略名称，导入后按自己的配置指定策略。详情见 [`rules/README.md`](rules/README.md)，或直接到[规则集页面](https://leekowen.github.io/LEEKO/rules/)一键导入。
 
@@ -72,15 +72,16 @@ Tailscale = select, DIRECT, icon-url=https://raw.githubusercontent.com/leekowen/
 
 ```ini
 [Remote Rule]
-https://raw.githubusercontent.com/leekowen/leeko-/main/rules/muse.list, policy=Muse, tag=Muse, enabled=true
+https://raw.githubusercontent.com/leekowen/leeko-/main/rules/loon/muse.list, policy=Muse, tag=Muse, enabled=true
 ```
 
 ## 📁 目录结构
 
 ```text
-icons/          圆角图标 PNG 与图标库页面（index.html）
-rules/         Loon 规则文件（.list）与规则集页面
-plugins/       Loon 插件（.plugin）/ Surge 模块（.sgmodule）与插件页面
+icons/          圆角图标 PNG
+plugins/        loon/ 插件 · surge/ 模块 · js/ 共用脚本 · index.html 插件站
+rules/          loon/ 规则集 · index.html 规则页
+config/         loon/ iOS 公共配置
 Other/              图标集订阅 JSON（leeko-icons.json）
 scripts/            仓库一致性校验脚本（verify_repo.py，只读）
 ```
@@ -90,7 +91,7 @@ scripts/            仓库一致性校验脚本（verify_repo.py，只读）
 1. 准备圆角正方形 PNG（四角透明），建议统一 **256 × 256**。图标只用圆角版，不再区分原图与预览两份。
 2. 文件放入 `icons/`，文件名用小写英文加连字符，如 `tailscale.png`。
 3. 确定分类：`games`（游戏）、`ai`（AI与创作）、`tools`（网络与工具）、`media`（媒体），预留 `auto`（汽车）。一个图标只归一个分类。
-4. 在 `Other/leeko-icons.json` 条目中加 `category` 字段（填 slug），在 `icons/index.html` 对应分类分组内加一张带 `data-category` 的卡片，在 README 图标表按分类排序加上中文分类。
+4. 在 `Other/leeko-icons.json` 条目中加 `category` 字段（填 slug），在 `plugins/index.html` 图标 Tab 数据里加一条（名称、文件名、分类）。
 5. 运行校验，全部通过再提交：
 
 ```bash

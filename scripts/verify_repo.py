@@ -48,7 +48,7 @@ def load_icon_data():
 
 
 def list_files():
-    return sorted(RULES_DIR.glob("*.list"), key=lambda p: p.name)
+    return sorted((RULES_DIR / "loon").glob("*.list"), key=lambda p: p.name)
 
 
 def rule_lines(list_file):
