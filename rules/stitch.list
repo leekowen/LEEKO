@@ -1,8 +1,0 @@
-# NAME: Stitch
-# AUTHOR: leekowen
-# REPO: https://github.com/leekowen/leeko-/tree/main/rules
-# UPDATED: 2026-08-01
-# DOMAIN-KEYWORD: 1
-# Google Stitch 官方 Web 服务。
-
-DOMAIN-SUFFIX,stitch.withgoogle.com
