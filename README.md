@@ -50,7 +50,7 @@ https://raw.githubusercontent.com/leekowen/leeko-/main/icons/<文件名>.png
 
 ## ⚙️ 公共配置
 
-[`config/LEEKO-iOS.lcf`](config/LEEKO-iOS.lcf)：不含节点订阅与个人信息的公共 Loon 配置模板，规则引用 blackmatrix7 开源规则集，插件只引用本仓库自有插件。导入方法、分组说明与引用来源见 [`config/README.md`](config/README.md)。
+[`config/loon/LEEKO-iOS.lcf`](config/loon/LEEKO-iOS.lcf)：不含节点订阅与个人信息的公共 Loon 配置模板，规则引用 blackmatrix7 开源规则集，插件只保留通用件。导入方法、分组说明与引用来源见 [`config/README.md`](config/README.md)。
 
 ## 🛠 使用方法
 
