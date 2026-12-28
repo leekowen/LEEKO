@@ -6,15 +6,15 @@
 
 | 页面 | 地址 | 用途 |
 | --- | --- | --- |
-| App 图标库 | <https://leekowen.github.io/LEEKO/icons/> | 浏览、搜索图标，一键复制直链 |
-| Loon 规则集 | <https://leekowen.github.io/LEEKO/loon-rules/> | 一键导入 Loon，或复制规则链接 |
-| Loon / Surge 插件 | <https://leekowen.github.io/LEEKO/loon-plugins/> | 一键导入 Loon，或复制 Surge 模块链接 |
+| App 图标库 | <https://github.com/leekowen/LEEKO/tree/main/icons> | 圆角原图预览，直链见下 |
+| Loon 规则集 | <https://leekowen.github.io/LEEKO/rules/> | 一键导入 Loon，或复制规则链接 |
+| Loon / Surge 插件 | <https://leekowen.github.io/LEEKO/plugins/> | 一键导入 Loon，或复制 Surge 模块链接 |
 
 > 页面更新后如仍显示旧版，多为浏览器 / GitHub Pages 缓存，强制刷新（Cmd/Ctrl + Shift + R）或稍等几分钟即可。
 
 ## 🎨 图标库
 
-图标预览见 [`icons/`](icons/) 目录或[图标库页面](https://leekowen.github.io/LEEKO/icons/)。
+图标为圆角原图，预览见 [`icons/`](icons/) 目录。
 
 图标直链格式（把文件名换成需要的即可）：
 
@@ -28,29 +28,29 @@ https://raw.githubusercontent.com/leekowen/leeko-/main/icons/<文件名>.png
 
 | 规则 | 说明 | 文件 |
 | --- | --- | --- |
-| Stitch | Google Stitch 网站分流 | [`stitch.list`](loon-rules/stitch.list) |
-| Chery | 奇瑞官网及其子域名分流 | [`Chery.list`](loon-rules/Chery.list) |
-| Epic | Epic Games 商店、账号与 Unreal Engine 官网分流 | [`epic.list`](loon-rules/epic.list) |
-| Muse | Meta Muse 及其云电脑入口分流 | [`muse.list`](loon-rules/muse.list) |
+| Stitch | Google Stitch 网站分流 | [`stitch.list`](rules/stitch.list) |
+| Chery | 奇瑞官网及其子域名分流 | [`Chery.list`](rules/Chery.list) |
+| Epic | Epic Games 商店、账号与 Unreal Engine 官网分流 | [`epic.list`](rules/epic.list) |
+| Muse | Meta Muse 及其云电脑入口分流 | [`muse.list`](rules/muse.list) |
 
-规则不预设策略名称，导入后按自己的配置指定策略。详情见 [`loon-rules/README.md`](loon-rules/README.md)，或直接到[规则集页面](https://leekowen.github.io/LEEKO/loon-rules/)一键导入。
+规则不预设策略名称，导入后按自己的配置指定策略。详情见 [`rules/README.md`](rules/README.md)，或直接到[规则集页面](https://leekowen.github.io/LEEKO/rules/)一键导入。
 
 ## 🔌 插件
 
 | 插件 | 说明 | 文件 |
 | --- | --- | --- |
-| 汽水音乐去广告（Muse版） | 拦截字节穿山甲广告 SDK 域名，针对汽水音乐开屏/弹窗广告 | [`SodaMusic_Muse.plugin`](loon-plugins/SodaMusic_Muse.plugin) · [`SodaMusic_Muse.sgmodule`](loon-plugins/SodaMusic_Muse.sgmodule) |
+| 汽水音乐去广告（Muse版） | 拦截字节穿山甲广告 SDK 域名，针对汽水音乐开屏/弹窗广告 | [`SodaMusic_Muse.plugin`](plugins/loon/SodaMusic_Muse.plugin) · [`SodaMusic_Muse.sgmodule`](plugins/surge/SodaMusic_Muse.sgmodule) |
 
-| 京东养车去广告（LEEKO版） | v5 硬移除开屏与首页悬浮（dongJianFloor）广告，弹窗一并删除，底部精选可开关 | [`JDYangche_Muse.plugin`](loon-plugins/JDYangche_Muse.plugin) · [`JDYangche_Muse.sgmodule`](loon-plugins/JDYangche_Muse.sgmodule) |
-| 新出行去广告（LEEKO版） | 硬移除开屏广告：自有接口请求阶段截断、响应兜底清空，含次日预取阻断 | [`Xinchuxing_Muse.plugin`](loon-plugins/Xinchuxing_Muse.plugin) · [`Xinchuxing_Muse.sgmodule`](loon-plugins/Xinchuxing_Muse.sgmodule) |
-| 云鲸智能去广告（LEEKO版） | 硬移除开屏广告位与设备首页弹窗推广，首页/个人中心banner可开关 | [`Narwal_Muse.plugin`](loon-plugins/Narwal_Muse.plugin) · [`Narwal_Muse.sgmodule`](loon-plugins/Narwal_Muse.sgmodule) |
-| 小黑盒签到（LEEKO版） | 每日自动签到并核对任务列表，签到时间可配置（默认 09:30）；引用原版 6otho/Loon_tool、Surge 转换参考 zhiaon/Modules，修复重写 | [`HeyboxCheckin_Muse.plugin`](loon-plugins/HeyboxCheckin_Muse.plugin) · [`HeyboxCheckin_Muse.sgmodule`](loon-plugins/HeyboxCheckin_Muse.sgmodule) |
+| 京东养车去广告（LEEKO版） | v5 硬移除开屏与首页悬浮（dongJianFloor）广告，弹窗一并删除，底部精选可开关 | [`JDYangche_Muse.plugin`](plugins/loon/JDYangche_Muse.plugin) · [`JDYangche_Muse.sgmodule`](plugins/surge/JDYangche_Muse.sgmodule) |
+| 新出行去广告（LEEKO版） | 硬移除开屏广告：自有接口请求阶段截断、响应兜底清空，含次日预取阻断 | [`Xinchuxing_Muse.plugin`](plugins/loon/Xinchuxing_Muse.plugin) · [`Xinchuxing_Muse.sgmodule`](plugins/surge/Xinchuxing_Muse.sgmodule) |
+| 云鲸智能去广告（LEEKO版） | 硬移除开屏广告位与设备首页弹窗推广，首页/个人中心banner可开关 | [`Narwal_Muse.plugin`](plugins/loon/Narwal_Muse.plugin) · [`Narwal_Muse.sgmodule`](plugins/surge/Narwal_Muse.sgmodule) |
+| 小黑盒签到（LEEKO版） | 每日自动签到并核对任务列表，签到时间可配置（默认 09:30）；引用原版 6otho/Loon_tool、Surge 转换参考 zhiaon/Modules，修复重写 | [`HeyboxCheckin_Muse.plugin`](plugins/loon/HeyboxCheckin_Muse.plugin) · [`HeyboxCheckin_Muse.sgmodule`](plugins/surge/HeyboxCheckin_Muse.sgmodule) |
 
-详情见 [`loon-plugins/README.md`](loon-plugins/README.md)，或直接到[插件页面](https://leekowen.github.io/LEEKO/loon-plugins/)一键导入。
+详情见 [`plugins/README.md`](plugins/README.md)，或直接到[插件页面](https://leekowen.github.io/LEEKO/plugins/)一键导入。
 
 ## ⚙️ 公共配置
 
-[`loon-config/LEEKO.lcf`](loon-config/LEEKO.lcf)：不含节点订阅与个人信息的公共 Loon 配置模板，规则引用 blackmatrix7 开源规则集，插件只引用本仓库自有插件。导入方法、分组说明与引用来源见 [`loon-config/README.md`](loon-config/README.md)。
+[`config/LEEKO-iOS.lcf`](config/LEEKO-iOS.lcf)：不含节点订阅与个人信息的公共 Loon 配置模板，规则引用 blackmatrix7 开源规则集，插件只引用本仓库自有插件。导入方法、分组说明与引用来源见 [`config/README.md`](config/README.md)。
 
 ## 🛠 使用方法
 
@@ -72,15 +72,15 @@ Tailscale = select, DIRECT, icon-url=https://raw.githubusercontent.com/leekowen/
 
 ```ini
 [Remote Rule]
-https://raw.githubusercontent.com/leekowen/leeko-/main/loon-rules/muse.list, policy=Muse, tag=Muse, enabled=true
+https://raw.githubusercontent.com/leekowen/leeko-/main/rules/muse.list, policy=Muse, tag=Muse, enabled=true
 ```
 
 ## 📁 目录结构
 
 ```text
 icons/          圆角图标 PNG 与图标库页面（index.html）
-loon-rules/         Loon 规则文件（.list）与规则集页面
-loon-plugins/       Loon 插件（.plugin）/ Surge 模块（.sgmodule）与插件页面
+rules/         Loon 规则文件（.list）与规则集页面
+plugins/       Loon 插件（.plugin）/ Surge 模块（.sgmodule）与插件页面
 Other/              图标集订阅 JSON（leeko-icons.json）
 scripts/            仓库一致性校验脚本（verify_repo.py，只读）
 ```

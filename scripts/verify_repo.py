@@ -21,8 +21,8 @@ from urllib.parse import unquote, urlparse
 REPO = Path(__file__).resolve().parent.parent
 ICONS_DIR = REPO / "icons"
 ICON_JSON = REPO / "Other" / "leeko-icons.json"
-ICON_INDEX = ICONS_DIR / "index.html"
-RULES_DIR = REPO / "loon-rules"
+ICON_INDEX = REPO / "plugins" / "index.html"
+RULES_DIR = REPO / "rules"
 RULES_INDEX = RULES_DIR / "index.html"
 RULES_README = RULES_DIR / "README.md"
 ROOT_README = REPO / "README.md"
@@ -123,35 +123,20 @@ def check_2_icon_urls():
 
 
 def check_3_icon_cards():
-    """Each PNG has a card in icons/index.html whose URL matches JSON."""
+    """Each PNG is registered in the plugins site icons tab."""
     cid = "3"
     try:
-        json_map = {i["name"]: i["url"] for i in load_icon_data().get("icons", [])}
+        names = {i["name"] for i in load_icon_data().get("icons", [])}
     except Exception as exc:  # noqa: BLE001
         fail(cid, "无法解析 %s: %s" % (ICON_JSON, exc))
         return
     html = read_text(ICON_INDEX)
-    cards = re.findall(r"<article class=\"card\"[^>]*>(.*?)</article>", html, re.S)
-    card_map = {}
-    for card in cards:
-        m_src = re.search(r"<img[^>]*\bsrc=\"([^\"]+)\"", card)
-        m_data = re.search(r"\bdata-url=\"([^\"]+)\"", card)
-        if m_src:
-            card_map[Path(m_src.group(1)).name] = (
-                m_data.group(1).strip() if m_data else None
-            )
-    ok = True
-    for name, expected_url in json_map.items():
-        if name not in card_map:
-            fail(cid, "%s: index.html 中缺少对应卡片" % name)
-            ok = False
-            continue
-        if card_map[name] != expected_url:
-            fail(cid, "%s: 卡片 data-url 与 JSON 不一致 (%r != %r)"
-                 % (name, card_map[name], expected_url))
-            ok = False
-    if ok:
-        print("[PASS] 3. %d 个 PNG 均有卡片且卡片 URL 与 JSON 一致" % len(json_map))
+    tab = set(re.findall(r"\['[^']*',\s*'([a-z0-9-]+\.png)',\s*'[a-z]+'\]", html))
+    if names == tab:
+        print("[PASS] 3. %d 个 PNG 均已注册到插件站图标 Tab" % len(names))
+    else:
+        fail(cid, "图标 Tab 与 JSON 不一致：缺=%s，多=%s"
+             % (sorted(names - tab), sorted(tab - names)))
 
 
 def check_4_rule_files():
@@ -277,23 +262,8 @@ def check_8_icon_categories():
         json_map[item["name"]] = slug
 
     html = read_text(ICON_INDEX)
-    html_map = {}
-    for attrs, body in re.findall(r"<article class=\"card\"([^>]*)>(.*?)</article>", html, re.S):
-        m_src = re.search(r"<img[^>]*\bsrc=\"([^\"]+)\"", body)
-        m_cat = re.search(r"\bdata-category=\"([^\"]+)\"", attrs)
-        if not m_src:
-            continue
-        name = Path(m_src.group(1)).name
-        slug = m_cat.group(1) if m_cat else None
-        if slug not in CATEGORIES:
-            fail(cid, "%s: 页面卡片 data-category 无效或缺失: %r" % (name, slug))
-            continue
-        html_map[name] = slug
-
-    filter_slugs = set(re.findall(r"\bdata-filter=\"([^\"]+)\"", html)) - {"all"}
-    if filter_slugs != set(CATEGORIES):
-        fail(cid, "页面分类筛选按钮与分类清单不一致：页面=%s，清单=%s"
-             % (sorted(filter_slugs), sorted(CATEGORIES)))
+    html_map = {name: cat for name, cat in
+                re.findall(r"\['[^']*',\s*'([a-z0-9-]+\.png)',\s*'([a-z]+)'\]", html)}
 
     if json_map and json_map == html_map:
         print("[PASS] 8. 图标分类两方一致（JSON / 页面，共 %d 项）" % len(json_map))
@@ -320,7 +290,7 @@ def warn_f2():
         return
     per_file = {f.name: len(rule_lines(f)) for f in list_files() if f.name in files}
     detail = ", ".join("%s=%d" % (k, v) for k, v in sorted(per_file.items()))
-    warn("F-2", "loon-rules/index.html:%d 文案“共 N 条规则”由 :%d 的 rules.length=%d 填充"
+    warn("F-2", "rules/index.html:%d 文案“共 N 条规则”由 :%d 的 rules.length=%d 填充"
          "（实为 %d 个规则集），但 .list 规则行共 %d 条 (%s)。"
          % (intro_idx,
             next((i for i, ln in enumerate(lines, 1) if "rules.length" in ln), 0),
