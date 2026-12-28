@@ -1,12 +1,29 @@
 #!name=小米音箱去广告（LEEKO版）
 #!desc=硬移除开屏广告、首页弹窗与Tab提醒，首页横幅与会员引导弹窗可开关（默认隐藏）。基于2026-12-26真机冷启动抓包定位，方法参考杏九仓库去广告思路，需开启 MitM 与脚本。开屏素材可能已被 App 缓存，装后仍显示需删 App 重装清缓存、关抓包冷启动再验。
 #!author=LEEKO
+#!date=2026-12-28
 #!homepage=https://leekowen.github.io/LEEKO/loon-plugins/
 #!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/xiaoai.png
 #!system=ios
 #!tag=去广告,小米音箱
 #!arguments=hide_banner:true,hide_pay_guide:true
 #!arguments-desc=hide_banner：隐藏首页横幅，默认 true，改 false 恢复。hide_pay_guide：隐藏会员引导弹窗/半屏/引导条，默认 true，改 false 恢复。
+
+# ===== 2026-12-28 优化说明（双版同步；PR #41 分支旧结构）=====
+# 借鉴来源（只借方法，未复制代码）：杏九仓库、Thelongdarkorg/墨鱼
+#   （jq/del 优先、素材层精确 URL+reject-img、#!date 指纹、注释复盘）。
+# Loon 版已把无开关的纯清空（frontpage/alert 的 data 清空）拆给原生
+#   response-body-json-jq；Surge 版无与之等价的声明式删字段写法可
+#   直接套用（本仓库双版同步口径），故 Surge 保留全 JS、脚本模式
+#   维持含 frontpage/alert 的宽匹配，行为与 Loon 版等价。开屏/弹窗/
+#   Tab/SDK 两版均已用 reject-dict 请求阶段截断；开关部分
+#   （hide_banner / hide_pay_guide）两版均走 JS。
+# 素材层（待抓包，勿硬编）：抓包本轮开屏等接口已被现有合集复写拒绝、
+#   素材未下发，平时看到的开屏是本地缓存图，无确切素材 URL 不加
+#   reject-img。复盘：开抓包时开屏消失曾误判为抓包抑制，实为合集已
+#   拒绝+缓存；验证须删 App 重装、关抓包冷启动，本插件该轮真机
+#   验证未完成、PR #41 未合并。
+# 回滚：本版逻辑未改（仅注释/desc/date），异常停用本模块即可。
 
 [Rule]
 AND,((DOMAIN,marketing-aibox.v.mitvos.com),(PROTOCOL,QUIC)),REJECT

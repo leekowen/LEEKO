@@ -1,4 +1,16 @@
-// 小米音箱去广告（LEEKO版）v1
+// 小米音箱去广告（LEEKO版）v1（2026-12-28 注释复盘，逻辑未改）
+// jq 拆分说明：Loon 版已把无开关的纯清空接口（frontpage/alert 的 data
+//   按类型清空）拆给原生 response-body-json-jq，脚本匹配收窄到
+//   advertise/banner 与 payGuide/*（开关控制，jq 无法表达 hide_banner /
+//   hide_pay_guide，且响应复写命中会顶掉同 URL 的脚本，故两边模式
+//   必须不重叠）。开屏/弹窗/Tab/SDK 已由 reject-dict 请求阶段截断，
+//   不进本 JS。本 JS 保留全部三分支：Surge 版无 jq 等价写法、仍全走
+//   JS；Loon 若按插件注释回滚行恢复宽匹配，本 JS 亦可直接接管。
+// 素材层待抓包：抓包本轮开屏等接口已被现有合集复写拒绝、素材未下发，
+//   平时看到的开屏是本地缓存图，无确切素材 URL 不硬编 reject-img；
+//   验证须删 App 重装清缓存、关抓包冷启动（开抓包开屏消失曾误判为
+//   抓包抑制，实为合集已拒绝+缓存）。PR #41 未合并、真机验证未完成。
+// 借鉴：杏九、Thelongdarkorg/墨鱼方法（未复制代码）。
 // 基于 2026-12-26 真机冷启动抓包定位（capture 982）：
 //   开屏广告  GET marketing-aibox.v.mitvos.com/advertise/v2/splash
 //             （本轮已被手机现有去广告合集的复写拒绝、素材未下发，
@@ -43,13 +55,11 @@
   var obj;
   try { obj = JSON.parse(body); } catch (e) { $done({}); return; }
   if (!obj || typeof obj !== 'object') { $done({}); return; }
-
   function clearData() {
     if (Array.isArray(obj.data)) obj.data = [];
     else if (obj.data && typeof obj.data === 'object') obj.data = {};
     else if ('data' in obj) obj.data = null;
   }
-
   if (/\/advertise\/banner/.test(url)) {
     if (!hideBanner) { $done({}); return; }
     if (obj.data && Array.isArray(obj.data.banners)) obj.data.banners = [];
