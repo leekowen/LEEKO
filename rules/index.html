@@ -101,7 +101,7 @@
   <body>
     <main>
       <header>
-        <p class="prompt">loon-rules --list</p>
+        <p class="prompt">rules --list</p>
         <h1>Loon 规则集</h1>
         <p class="intro">点击图标或「导入 Loon」可直接导入，也可复制规则链接手动添加。规则不预设策略，导入后按自己的配置指定。</p>
         <div class="meta">
@@ -113,11 +113,11 @@
       <section class="window" aria-label="Loon 规则集">
         <div class="window-bar">
           <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-          <span class="window-title">leekowen/LEEKO — loon-rules/</span>
+          <span class="window-title">leekowen/LEEKO — rules/</span>
         </div>
         <div id="rules"></div>
       </section>
-      <footer>// <a href="../icons/app/">App 图标库</a> · <a href="https://github.com/leekowen/leeko-/tree/main/loon-rules">GitHub 仓库</a></footer>
+      <footer>// <a href="../icons/">App 图标库</a> · <a href="https://github.com/leekowen/leeko-/tree/main/rules">GitHub 仓库</a></footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script>
@@ -126,7 +126,7 @@
           name: 'Stitch',
           description: '用于访问 Google Stitch 网站的分流规则。',
           file: 'stitch.list',
-          icon: '../icons/app/stitch.png'
+          icon: '../icons/stitch.png'
         },
         {
           name: 'Chery',
@@ -138,7 +138,7 @@
           name: 'Muse',
           description: '用于访问 Meta Muse 及其云电脑入口的分流规则。',
           file: 'muse.list',
-          icon: '../icons/app/muse.png'
+          icon: '../icons/muse.png'
         },
         {
           name: 'Epic',
@@ -147,7 +147,7 @@
           iconText: 'E'
         }
       ];
-      const baseUrl = 'https://raw.githubusercontent.com/leekowen/leeko-/main/loon-rules/';
+      const baseUrl = 'https://raw.githubusercontent.com/leekowen/leeko-/main/rules/';
       const container = document.querySelector('#rules');
       const toast = document.querySelector('#toast');
       let toastTimer;
