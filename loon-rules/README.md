@@ -14,5 +14,5 @@
 - 规则不预设策略名称，导入后可按自己的配置指定策略。
 - `stitch.list` 仅包含 `stitch.withgoogle.com`；`Chery.list` 匹配 `chery.com` 及其子域名。
 - `muse.list` 共 11 条规则：9 条 DOMAIN-SUFFIX 匹配 `meta.com`、`cdninstagram.com`、`fbcdn.net`、`facebook.com`、`muse.ai`、`meta.ai`、`metaaivm.com`、`museai.com`、`ecto1.ai`，另有 2 条 DOMAIN 精确匹配 `meta-ohttp-config-prod.fastly-edge.com` 与 `meta-ohttp-relay-prod.fastly-edge.com`；`hatch.metaaivm.com` 未在列表中显式出现。
-- `epic.list` 共 3 条 DOMAIN-SUFFIX 规则：`epicgames.com`、`epicgames.dev`、`unrealengine.com`；商店安全验证对出口 IP 一致性敏感，建议绑海外代理分组。
+- `epic.list` 共 3 条 DOMAIN-SUFFIX 规则：`epicgames.com`、`epicgames.dev`、`unrealengine.com`。商店安全验证域名 `challenges.cloudflare.com` 是 Cloudflare 公用验证域名，不在本集内，现由 fmz OpenAI 规则集分流到 OpenAi 分组；因此 Epic 分组必须与 OpenAI 分组保持同一地区/出口（如同选新加坡 AUTO），否则主站与验证出口不一致会被 Epic 风控拦截。不要把该验证域名加入本集，ChatGPT 等网站共用它，加入后其验证会跟着 Epic 分组走。
 - 规则文件为公开内容，请勿在其中提交令牌、订阅链接、个人账号或其他敏感信息。

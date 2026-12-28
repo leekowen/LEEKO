@@ -47,7 +47,7 @@ https://raw.githubusercontent.com/leekowen/leeko-/main/icons/app/<文件名>.png
 | --- | --- | --- |
 | Stitch | Google Stitch 网站分流 | [`stitch.list`](loon-rules/stitch.list) |
 | Chery | 奇瑞官网及其子域名分流 | [`Chery.list`](loon-rules/Chery.list) |
-| Epic | Epic Games 商店、账号与 Unreal Engine 官网分流 | [`epic.list`](loon-rules/epic.list) |
+| Epic | Epic Games 商店、账号与 Unreal Engine 官网分流；验证域名公用、走 OpenAI 分流，Epic 分组须与 OpenAI 分组同地区/出口 | [`epic.list`](loon-rules/epic.list) |
 | Muse | Meta Muse 及其云电脑入口分流 | [`muse.list`](loon-rules/muse.list) |
 
 规则不预设策略名称，导入后按自己的配置指定策略。详情见 [`loon-rules/README.md`](loon-rules/README.md)，或直接到[规则集页面](https://leekowen.github.io/LEEKO/loon-rules/)一键导入。
