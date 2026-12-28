@@ -1,4 +1,13 @@
 // 京东养车去广告（LEEKO版）v6 —— 纯 JS 处理，不靠复写兜底
+// 2026-12-28 注释复盘（逻辑未改）：jq 优先评估后仍保留 JS——宽匹配
+//   api.m.jd.com/ 上加 Loon 响应复写（response-body-json-jq/del）会顶掉
+//   http-response 脚本，且递归删键/楼层启发式/开屏结构/JSONP/精选开关
+//   jq 无法等价表达；素材在 360buyimg.com 与商品图混域名，无确切素材
+//   URL 抓包证据不加 reject-img（待抓包）。失效史 v1→v6 见插件文件注释：
+//   v1 jq 非 Loon 语法、v2 删错对象（popupWindowInfo 非悬浮本体）、
+//   v3 开关默认参数未传入、v4 漏删、v5 后显示的是 App 缓存，
+//   v6 真机验证去掉。借鉴：杏九、Thelongdarkorg/墨鱼方法（未复制代码）。
+//   回滚：停用插件即回滚，本文件与 v6 逻辑一致。
 // 基于 2026-12-25 真机抓包定位（capture 969）：
 //   首页悬浮 = data.floorList 的 dongJianFloor；弹窗 = popupWindowInfo。
 //   开屏 MAX会员在抓包的 api.m.jd.com 响应里未出现 imgPath，疑为 App 本地缓存下发，

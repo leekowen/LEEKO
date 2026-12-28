@@ -1,12 +1,31 @@
 #!name=京东养车去广告（LEEKO版）
-#!desc=v6 纯JS版：硬移除开屏广告与首页悬浮广告（floorList 的 dongJianFloor 东箭楼层），弹窗 popupWindowInfo 一并删除；底部「精选」推荐可开关。方法参考 fmz200 京东脚本与杏九仓库去广告思路，基于真机抓包定位，需开启 MitM 与脚本。开屏/首页数据可能已被 App 缓存，更新后若仍显示需删 App 重装清缓存再验。
+#!desc=v6 纯JS版（2026-12-28 注释复盘，逻辑未改）：硬移除开屏广告与首页悬浮广告（floorList 的 dongJianFloor 东箭楼层），弹窗 popupWindowInfo 一并删除；底部「精选」推荐可开关。方法参考 fmz200 京东脚本与杏九仓库去广告思路，基于真机抓包定位，需开启 MitM 与脚本。开屏/首页数据可能已被 App 缓存，更新后若仍显示需删 App 重装清缓存再验。
 #!author=LEEKO
+#!date=2026-12-28
 #!homepage=https://leekowen.github.io/LEEKO/plugins/
 #!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/jd-yangche.png
 #!system=ios
 #!tag=去广告,京东养车
 #!arguments=hide_jingxuan:true
 #!arguments-desc=hide_jingxuan：隐藏购物车/我的底部「精选」推荐，默认 true，改 false 恢复显示。
+
+# ===== 2026-12-28 优化评估（与 Loon 版同步结论：保留纯 JS）=====
+# 借鉴来源（只借方法，未复制代码）：杏九仓库、Thelongdarkorg/墨鱼
+#   （jq/del 优先、素材层精确 URL+reject-img、#!date 指纹、注释复盘）。
+# Surge 版无与 Loon response-body-json-jq/del 等价的声明式删字段写法
+#   可直接套用（本仓库双版同步口径），且本插件逻辑含递归删键、
+#   floorId/mId/type/isAd 启发式、开屏结构判断、JSONP 兼容与
+#   hide_jingxuan 开关，jq 亦无法等价表达；Loon 版同理保留 JS
+#   （响应复写命中会顶掉 http-response 脚本，宽匹配上叠 jq 必冲突）。
+# 素材层（待抓包，勿硬编）：图片在 360buyimg.com 与商品图混域名，
+#   无确切素材 URL 前不加 reject-img，整域名拦截必误杀商品图。
+# 失效史（2026-12-25 v1→v6）：v1 jq 写法非 Loon 语法；v2 改对语法但
+#   popupWindowInfo 只是横幅弹窗、非悬浮本体，四处仍在；v3 精选开关
+#   默认参数未传入、要拨一次才消失；v4 复写兜底仍漏删；v5 按真定位
+#   （imgPath+showSecond / dongJianFloor）扩宽匹配后显示的仍是缓存；
+#   v6 纯 JS 真机验证去掉。教训：截图定位置、冷启动抓包认字段、
+#   区分没执行/删错对象/缓存，清缓存冷启动验过才算去掉。
+# 回滚：与 v6 逻辑一致（仅注释/desc/date），异常停用本模块即可。
 
 [Script]
 京东养车去广告 = type=http-response,pattern=^https:\/\/api\.m\.jd\.com\/,requires-body=1,max-size=0,argument={{{hide_jingxuan}}},script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/plugins/js/JDYangche_Muse.js

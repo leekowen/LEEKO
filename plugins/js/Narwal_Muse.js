@@ -1,4 +1,14 @@
-// 云鲸智能去广告（LEEKO版）v1
+// 云鲸智能去广告（LEEKO版）v1（2026-12-28 注释复盘，逻辑未改）
+// jq 拆分说明：Loon 版已把无开关的纯清空接口（listSplash、activities/pull
+//   的 result=[]）拆给原生 response-body-json-jq，脚本匹配收窄到
+//   listByResourceIds（开关过滤，jq 无法表达 hide_index_banner /
+//   hide_user_center_banner，且响应复写命中会顶掉同 URL 的脚本，故两边
+//   模式必须不重叠）。本 JS 保留全部三分支：Surge 版无 jq 等价写法、
+//   仍全走 JS；Loon 若按插件注释回滚行恢复宽匹配，本 JS 亦可直接接管。
+// 素材层待抓包：开屏本轮 fileList 为空、未下发素材，无确切素材 URL，
+//   不硬编 reject-img；开屏拦截至今未遇真下发素材验证（弹窗/banner
+//   已真机验证无广告），装后仍见开屏先删 App 重装清缓存冷启动再判。
+// 借鉴：杏九、Thelongdarkorg/墨鱼方法（未复制代码）。
 // 基于 2026-12-26 真机冷启动抓包定位（capture 980）：
 //   开屏位    GET cn-app.narwaltech.com/operate/appPosition/listSplash
 //             result[].resourceId=narwal_splash_screen，playTime=5（本轮 fileList 为空）
