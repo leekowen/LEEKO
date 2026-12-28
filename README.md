@@ -6,9 +6,9 @@
 
 | 页面 | 地址 | 用途 |
 | --- | --- | --- |
-| App 图标库 | <https://github.com/leekowen/LEEKO/tree/main/icons> | 圆角原图预览，直链见下 |
-| Loon 规则集 | <https://leekowen.github.io/LEEKO/rules/> | 一键导入 Loon，或复制规则链接 |
-| Loon / Surge 插件 | <https://leekowen.github.io/LEEKO/plugins/> | 一键导入 Loon，或复制 Surge 模块链接 |
+| App 图标库 | <https://github.com/leekowen/LEEKO/tree/main/icons/> | 圆角原图预览，直链见下 |
+| Loon 规则集 | <https://leekowen.github.io/LEEKO/plugins/#/rules/> | 一键导入 Loon，或复制规则链接 |
+| Loon / Surge 插件 | <https://leekowen.github.io/LEEKO/plugins/#/> | 一键导入 Loon，或复制 Surge 模块链接 |
 
 > 页面更新后如仍显示旧版，多为浏览器 / GitHub Pages 缓存，强制刷新（Cmd/Ctrl + Shift + R）或稍等几分钟即可。
 
