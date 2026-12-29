@@ -8,6 +8,7 @@
 | Chery | [一键导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Frules%2Floon%2FChery.list) | 在[规则首页](https://leekowen.github.io/LEEKO/rules/)点击“复制规则链接” |
 | Epic | [一键导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Frules%2Floon%2Fepic.list) | 在[规则首页](https://leekowen.github.io/LEEKO/rules/)点击“复制规则链接” |
 | Muse | [一键导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Frules%2Floon%2Fmuse.list) | 在[规则首页](https://leekowen.github.io/LEEKO/rules/)点击“复制规则链接” |
+| Honor of Kings | [一键导入](https://www.nsloon.com/openloon/import?rules=https%3A%2F%2Fraw.githubusercontent.com%2Fleekowen%2Fleeko-%2Fmain%2Frules%2Floon%2Fhonorofkings.list) | 在[规则首页](https://leekowen.github.io/LEEKO/rules/)点击“复制规则链接” |
 
 ## 使用说明
 
@@ -15,4 +16,5 @@
 - `stitch.list` 仅包含 `stitch.withgoogle.com`；`Chery.list` 匹配 `chery.com` 及其子域名。
 - `muse.list` 共 11 条规则：9 条 DOMAIN-SUFFIX 匹配 `meta.com`、`cdninstagram.com`、`fbcdn.net`、`facebook.com`、`muse.ai`、`meta.ai`、`metaaivm.com`、`museai.com`、`ecto1.ai`，另有 2 条 DOMAIN 精确匹配 `meta-ohttp-config-prod.fastly-edge.com` 与 `meta-ohttp-relay-prod.fastly-edge.com`；`hatch.metaaivm.com` 未在列表中显式出现。
 - `epic.list` 共 3 条 DOMAIN-SUFFIX 规则：`epicgames.com`、`epicgames.dev`、`unrealengine.com`。商店安全验证域名 `challenges.cloudflare.com` 是 Cloudflare 公用验证域名，不在本集内，现由 fmz OpenAI 规则集分流到 OpenAi 分组；因此 Epic 分组必须与 OpenAI 分组保持同一地区/出口（如同选新加坡 AUTO），否则主站与验证出口不一致会被 Epic 风控拦截。不要把该验证域名加入本集，ChatGPT 等网站共用它，加入后其验证会跟着 Epic 分组走。
+- `honorofkings.list` 共 8 条规则：王者荣耀国际服登录域名 `honorofkings.com`、`levelinfinite.com`，游戏域名 `intlgame.com`、`sgameglobal.com`，归因域名 `appsflyersdk.com`，及服务器 IP 段 `183.192.65.101/16`、`43.132.55.55/16`。建议绑独立分组、节点先选香港。注意服务器 IP 段排在 GEOIP CN 直连或 WeChat IP-ASN 直连之后会被抢先直连，订阅后请把本集移到靠前位置并验证 IP 命中。
 - 规则文件为公开内容，请勿在其中提交令牌、订阅链接、个人账号或其他敏感信息。

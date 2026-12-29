@@ -149,6 +149,12 @@
           description: 'Epic Games 商店、账号与 Unreal Engine 官网分流。验证域名为公用域名、走 OpenAI 分流，Epic 分组须与 OpenAI 分组同地区/出口。',
           file: 'epic.list',
           iconText: 'E'
+        },
+        {
+          name: 'Honor of Kings',
+          description: '王者荣耀国际服登录/游戏域名与服务器 IP 分流。建议绑独立分组、节点先选香港；IP 段须排在 GEOIP/微信直连集之前，否则被抢先直连。',
+          file: 'honorofkings.list',
+          icon: '../icons/honor-of-kings.png'
         }
       ];
       const baseUrl = 'https://raw.githubusercontent.com/leekowen/leeko-/main/rules/loon/';
