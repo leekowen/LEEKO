@@ -1,0 +1,21 @@
+# NAME: Honor of Kings
+# AUTHOR: LEEKO
+# REPO: https://github.com/leekowen/leeko-/tree/main/rules
+# UPDATED: 2026-12-29
+# 王者荣耀国际服（Honor of Kings）分流：登录域名、游戏域名与服务器 IP 段。
+# 建议绑定独立分组（如「王者国际」），节点先选香港 AUTO，进不去再换台湾/新加坡
+# （看 UDP 支持与锁区）；登录与对局必须同出口，地区不一致容易被风控拦截。
+# 注意坑：服务器 IP 段若排在 GEOIP CN 直连、WeChat 等 IP-ASN 直连规则之后，
+# 会被抢先命中直连，对局流量走国内出口导致打不开。订阅本集时请把本集移到
+# 订阅列表靠前位置（在 Lan/Advertising/WeChat 等直连集之前）；若配置里有本地
+# GEOIP,CN,DIRECT 兜底且本地规则优先于订阅，IP 段仍可能被抢，需保留本地
+# IP-CIDR 规则或调整兜底顺序，导入后用规则匹配验证服务器 IP 命中本集。
+# appsflyersdk.com 为归因域名，保留自原 HonorOfKings 规则集。
+DOMAIN-SUFFIX,honorofkings.com
+DOMAIN-SUFFIX,levelinfinite.com
+DOMAIN-SUFFIX,intlgame.com
+DOMAIN-SUFFIX,sgameglobal.com
+DOMAIN-KEYWORD,sgameglobal.com
+DOMAIN-SUFFIX,appsflyersdk.com
+IP-CIDR,183.192.65.101/16,no-resolve
+IP-CIDR,43.132.55.55/16,no-resolve

@@ -932,7 +932,9 @@
         { name: 'Epic', file: 'epic.list', icon: '../icons/epic.png',
           description: 'Epic Games 商店、账号与 Unreal Engine 官网分流。Epic 分组需与 OpenAi 保持同一地区/出口。' },
         { name: 'Muse', file: 'muse.list', icon: '../icons/muse.png',
-          description: '用于访问 Meta Muse 及其云电脑入口的分流规则。' }
+          description: '用于访问 Meta Muse 及其云电脑入口的分流规则。' },
+        { name: 'Honor of Kings', file: 'honorofkings.list', icon: '../icons/honor-of-kings.png',
+          description: '王者荣耀国际服登录/游戏域名与服务器 IP 分流。建议绑独立分组、节点先选香港；IP 段须排在 GEOIP/微信直连集之前。' }
       ];
       function renderRules() {
         document.querySelector('#ruleCount').textContent = ruleSets.length;
