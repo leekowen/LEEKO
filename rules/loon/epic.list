@@ -1,9 +1,13 @@
 # NAME: Epic
 # AUTHOR: LEEKO
 # REPO: https://github.com/leekowen/leeko-/tree/main/rules
-# UPDATED: 2026-12-27
-# Epic Games 商店、账号与 Unreal Engine 官网分流。商店安全验证对出口 IP 一致性敏感，
-# 主站与验证需同出口，建议绑海外代理分组。
+# UPDATED: 2026-12-29
+# Epic Games 商店、账号与 Unreal Engine 官网分流。
+# 注意：商店安全验证域名 challenges.cloudflare.com 是 Cloudflare 公用验证域名，
+# 不在本集内，现由 fmz OpenAI 规则集分流到 OpenAi 分组。因此 Epic 分组必须与
+# OpenAI 分组保持同一地区/出口（如同选新加坡 AUTO），否则主站与验证出口不一致
+# 会被 Epic 风控拦截（提示浏览器扩展/网络配置不兼容）。
+# 不要把该验证域名加入本集：ChatGPT 等网站共用它，加入后其验证会跟着 Epic 分组走。
 
 DOMAIN-SUFFIX,epicgames.com
 DOMAIN-SUFFIX,epicgames.dev
