@@ -32,6 +32,11 @@
       "category": "ai"
     },
     {
+      "name": "antigravity.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/antigravity.png",
+      "category": "ai"
+    },
+    {
       "name": "tailscale.png",
       "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/tailscale.png",
       "category": "tools"
