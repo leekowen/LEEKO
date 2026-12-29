@@ -75,6 +75,11 @@
       "name": "narwal.png",
       "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/narwal.png",
       "category": "tools"
+    },
+    {
+      "name": "club-sim.png",
+      "url": "https://raw.githubusercontent.com/leekowen/leeko-/main/icons/club-sim.png",
+      "category": "tools"
     }
   ],
   "description": "leeko Icons 是用于 Loon 与 Surge 的个人图标集。JSON 中的 url 均为 GitHub Raw 直链，可直接用于 img-url 或 icon-url。"
