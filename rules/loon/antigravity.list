@@ -1,0 +1,25 @@
+# NAME: Antigravity
+# AUTHOR: LEEKO
+# REPO: https://github.com/leekowen/leeko-/tree/main/rules
+# UPDATED: 2026-12-29
+# Google Antigravity（AI 编程工具）分流：官网、云端代码接口与自动更新域名。
+# 建议绑定独立分组（如「Antigravity」或「Antigravity/Gemini」），节点选新加坡或
+# 美国 AUTO（Gemini API 不支持香港出口）；与 Google 服务、Gemini 分组保持同地区，
+# 出口不一致容易触发风控。
+# 关系说明：本集只收 Antigravity 专属域名。generativelanguage 接口同时在
+# Gemini 规则集里；Google 通用服务（搜索/Gmail/Drive 等）不在本集内，仍走
+# Google 规则集。共用登录域名 accounts.google.com、oauth2.googleapis.com
+# 故意不绑本集，避免登录流量被单独切走与主服务出口不一致。
+# 注意排序：Google 规则集含 google 关键词与 googleapis.com 后缀，会抢先命中
+# 本集域名。订阅本集时请把本集移到 Google.list 之前，否则分组切换不生效。
+DOMAIN-SUFFIX,antigravity.google
+DOMAIN-SUFFIX,antigravity.google.com
+DOMAIN-SUFFIX,antigravity-unleash.goog
+DOMAIN,cloudcode-pa.googleapis.com
+DOMAIN,daily-cloudcode-pa.googleapis.com
+DOMAIN,aicode.googleapis.com
+DOMAIN,businessaicode.googleapis.com
+DOMAIN,cloudaicompanion.googleapis.com
+DOMAIN,generativelanguage.googleapis.com
+DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app
+DOMAIN,antigravity-hub-auto-updater-974169037036.us-central1.run.app
