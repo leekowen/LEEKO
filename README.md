@@ -33,6 +33,7 @@ https://raw.githubusercontent.com/leekowen/leeko-/main/icons/<文件名>.png
 | Epic | Epic Games 商店、账号与 Unreal Engine 官网分流；验证域名公用、走 OpenAI 分流，Epic 分组须与 OpenAI 分组同地区/出口 | [`epic.list`](rules/loon/epic.list) |
 | Muse | Meta Muse 及其云电脑入口分流 | [`muse.list`](rules/loon/muse.list) |
 | Honor of Kings | 王者荣耀国际服登录/游戏域名与服务器 IP 分流；IP 段须排在 GEOIP/微信直连集之前 | [`honorofkings.list`](rules/loon/honorofkings.list) |
+| Antigravity | Google Antigravity 官网、云端代码接口与更新域名分流；须排在 Google.list 之前，节点选新加坡/美国 | [`antigravity.list`](rules/loon/antigravity.list) |
 
 规则不预设策略名称，导入后按自己的配置指定策略。详情见 [`rules/README.md`](rules/README.md)，或直接到[规则集页面](https://leekowen.github.io/LEEKO/rules/)一键导入。
 
