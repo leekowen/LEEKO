@@ -1,0 +1,22 @@
+# NAME: Club SIM
+# AUTHOR: LEEKO
+# REPO: https://github.com/leekowen/leeko-/tree/main/rules
+# UPDATED: 2026-12-29
+# Club SIM（香港电讯 HKT 旗下 csl 预付费品牌）分流：官网/购买/实名登记、
+# csl 官方域名、My HKT 账户与 The Club 会员域名。
+# 建议绑定独立分组（如「Club SIM」），节点选香港 AUTO。香港运营商官网与
+# 账户/支付页面对出口地区敏感，绑海外APP（默认新加坡）或落 FINAL 容易
+# 触发风控或页面异常；独立分组可单独切香港，不影响其他海外服务。
+# 域名依据：clubsim.com.hk 为 Club SIM 官网（含 /zh/rnr 实名登记）；
+# hkcsl.com 为 csl 官方注册域名（rnr.hkcsl.com 实名登记、客服邮箱域）；
+# hkt.com 为香港电讯域名，My HKT 账户站 cs.hkt.com 可管理 Club Sim 服务
+# （注意 hkt.com 为 HKT 共用域名，Now TV 等 HKT 服务也会跟随本集分组，
+# 同选香港一般无碍）；theclub.com.hk 为 The Club 会员计划域名，Club Sim
+# 印仔/积分条款引用该站。
+# 未收录：pccw.com 为 PCCW 集团共用域名、范围过宽，故意不绑；Club Sim
+# App 接口主机名未见公开文档，后缀规则已覆盖上述域名全部子域名，若 App
+# 仍异常请抓包确认实际域名再补。
+DOMAIN-SUFFIX,clubsim.com.hk
+DOMAIN-SUFFIX,hkcsl.com
+DOMAIN-SUFFIX,hkt.com
+DOMAIN-SUFFIX,theclub.com.hk

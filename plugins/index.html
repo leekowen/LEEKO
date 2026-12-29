@@ -936,7 +936,9 @@
         { name: 'Honor of Kings', file: 'honorofkings.list', icon: '../icons/honor-of-kings.png',
           description: '王者荣耀国际服登录/游戏域名与服务器 IP 分流。建议绑独立分组、节点先选香港；IP 段须排在 GEOIP/微信直连集之前。' },
         { name: 'Antigravity', file: 'antigravity.list', icon: '../icons/antigravity.png',
-          description: 'Google Antigravity 官网、云端代码接口与更新域名分流。建议绑独立分组、节点选新加坡/美国；须排在 Google.list 之前。' }
+          description: 'Google Antigravity 官网、云端代码接口与更新域名分流。建议绑独立分组、节点选新加坡/美国；须排在 Google.list 之前。' ,
+        { name: 'Club SIM', file: 'clubsim.list', letter: 'C',
+          description: '香港 Club SIM（HKT/csl）官网、实名登记、My HKT 账户与 The Club 会员域名分流。建议绑独立分组、节点选香港。' }
       ];
       function renderRules() {
         document.querySelector('#ruleCount').textContent = ruleSets.length;
