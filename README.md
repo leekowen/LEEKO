@@ -35,6 +35,7 @@ https://raw.githubusercontent.com/leekowen/leeko-/main/icons/<文件名>.png
 | Honor of Kings | 王者荣耀国际服登录/游戏域名与服务器 IP 分流；IP 段须排在 GEOIP/微信直连集之前 | [`honorofkings.list`](rules/loon/honorofkings.list) |
 | Antigravity | Google Antigravity 官网、云端代码接口与更新域名分流；须排在 Google.list 之前，节点选新加坡/美国 | [`antigravity.list`](rules/loon/antigravity.list) |
 | Club SIM | 香港 Club SIM（HKT/csl）官网、实名登记、My HKT 账户与 The Club 会员域名分流；建议绑独立分组选香港 | [`clubsim.list`](rules/loon/clubsim.list) |
+| MLBB | Mobile Legends: Bang Bang 官网/账号域名、资源 CDN 与游戏服务器 IP 分流；建议绑独立分组，节点按区服选台湾/新加坡/香港，IP 段须排在直连集之前 | [`mlbb.list`](rules/loon/mlbb.list) |
 
 规则不预设策略名称，导入后按自己的配置指定策略。详情见 [`rules/README.md`](rules/README.md)，或直接到[规则集页面](https://leekowen.github.io/LEEKO/rules/)一键导入。
 
