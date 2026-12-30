@@ -1,0 +1,20 @@
+# NAME: MLBB
+# AUTHOR: LEEKO
+# REPO: https://github.com/leekowen/LEEKO/tree/main/rules/loon
+# UPDATED: 2026-12-30
+# DOMAIN-SUFFIX: 3
+# IP-CIDR: 1
+# Mobile Legends: Bang Bang（MLBB，Moonton）分流：官网/账号域名、资源 CDN 与
+# 游戏服务器 IP 段。建议绑独立分组（如「MLBB」），节点按账号区服选
+# 台湾/新加坡/香港 AUTO，延迟优先；对局流量走 IP 直连服务器，IP 段规则是关键。
+# 注意：服务器 IP 段排在 GEOIP CN 直连或 WeChat IP-ASN 直连之后会被抢先直连，
+# 订阅后请把本集移到靠前位置并验证 IP 命中。登录用的 Facebook/Google 共用
+# 域名故意不绑本集，避免带走其他服务，出口与本集分组保持一致即可。
+
+# 官网 / 账号 / 资源下载
+DOMAIN-SUFFIX,mobilelegends.com
+DOMAIN-SUFFIX,moonton.com
+# 资源 CDN
+DOMAIN-SUFFIX,mlbb.mob.com
+# 游戏服务器 IP 段（Moonton）
+IP-CIDR,47.252.0.0/16,no-resolve
