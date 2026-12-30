@@ -1,8 +1,19 @@
 # NAME: Stitch
-# AUTHOR: leekowen
-# REPO: https://github.com/leekowen/leeko-/tree/main/rules
-# UPDATED: 2026-08-01
-# DOMAIN-KEYWORD: 1
-# Google Stitch 官方 Web 服务。
+# AUTHOR: LEEKO
+# REPO: https://github.com/leekowen/LEEKO/tree/main/rules/loon
+# UPDATED: 2026-12-30
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 1
+# Google Stitch（AI UI 设计工具）分流：网站本体、MCP/API 接口与 Labs Tailwind 接口。
+# 建议绑定独立分组或与 Gemini/Antigravity 同组，节点选新加坡或美国 AUTO
+# （Gemini API 不支持香港出口）；与 Google 服务保持同地区，出口不一致容易触发风控。
+# 关系说明：本集只收 Stitch 专属域名。共用登录域名 accounts.google.com 与
+# 文件下载域名 storage.googleapis.com 故意不绑本集，避免把其他 Google 服务
+# 一起带走；它们靠 Google 规则集覆盖，出口需与本集分组保持一致。
 
+# 网站本体
 DOMAIN-SUFFIX,stitch.withgoogle.com
+# MCP / API 接口（AI 客户端连接生成设计）
+DOMAIN,stitch.googleapis.com
+# Google Labs Tailwind 接口
+DOMAIN,labstailwind.pa.googleapis.com
