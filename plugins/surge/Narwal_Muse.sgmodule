@@ -1,12 +1,26 @@
 #!name=云鲸智能去广告（LEEKO版）
 #!desc=硬移除开屏广告位与设备首页弹窗推广，首页banner与个人中心banner可开关（默认隐藏）。基于2026-12-26真机冷启动抓包定位，服务中心等功能入口保留不动。方法参考杏九仓库去广告思路，需开启 MitM 与脚本。素材可能已被 App 缓存，装后仍显示需删 App 重装清缓存再验。
 #!author=LEEKO
+#!date=2026-12-28
 #!homepage=https://leekowen.github.io/LEEKO/plugins/
 #!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/narwal.png
 #!system=ios
 #!tag=去广告,云鲸智能
 #!arguments=hide_index_banner:true,hide_user_center_banner:true
 #!arguments-desc=hide_index_banner：隐藏首页banner，默认 true，改 false 恢复。hide_user_center_banner：隐藏个人中心banner，默认 true，改 false 恢复。
+
+# ===== 2026-12-28 优化说明（双版同步）=====
+# 借鉴来源（只借方法，未复制代码）：杏九仓库、Thelongdarkorg/墨鱼
+#   （jq/del 优先、素材层精确 URL+reject-img、#!date 指纹、注释复盘）。
+# Loon 版已把无开关的纯清空（listSplash、activities/pull 的 result=[]）
+#   拆给原生 response-body-json-jq；Surge 版无与之等价的声明式删字段
+#   写法可直接套用（本仓库双版同步口径），故 Surge 保留全 JS、脚本
+#   模式维持三接口宽匹配，行为与 Loon 版等价。开关过滤
+#   （hide_index_banner / hide_user_center_banner）两版均走 JS。
+# 素材层（待抓包，勿硬编）：开屏本轮 fileList 为空、素材未下发，无
+#   确切素材 URL，不加 reject-img。复盘：弹窗/banner 已真机验证；
+#   开屏拦截未遇真下发素材未验，仍见开屏先重装清缓存冷启动再判。
+# 回滚：本版逻辑未改（仅注释/desc/date），异常停用本模块即可。
 
 [Script]
 云鲸智能去广告 = type=http-response,pattern=^https:\/\/cn-app\.narwaltech\.com\/(operate\/(appPosition\/listSplash|cactivity\/listByResourceIds)|app\/user-publicize-server\/activities\/pull),requires-body=1,max-size=0,argument={{{hide_index_banner}}},{{{hide_user_center_banner}}},script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/plugins/js/Narwal_Muse.js

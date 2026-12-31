@@ -1,11 +1,36 @@
 #!name=云鲸智能去广告（LEEKO版）
-#!desc=硬移除开屏广告位与设备首页弹窗推广，首页banner与个人中心banner可开关（默认隐藏）。基于2026-12-26真机冷启动抓包定位：开屏/活动位由 cn-app.narwaltech.com 的 operate 接口下发，服务中心等功能入口保留不动。方法参考杏九仓库去广告思路，需开启 MitM 与脚本。开屏/弹窗素材可能已被 App 缓存，装后仍显示需删 App 重装清缓存再验。
+#!desc=硬移除开屏广告位与设备首页弹窗推广，首页banner与个人中心banner可开关（默认隐藏）。基于2026-12-26真机冷启动抓包定位：开屏/活动位由 cn-app.narwaltech.com 的 operate 接口下发，服务中心等功能入口保留不动。2026-12-28 起 Loon 版开屏/宣传活动纯清空改原生 jq、开关过滤仍走 JS。方法参考杏九仓库去广告思路，需开启 MitM 与脚本。开屏/弹窗素材可能已被 App 缓存，装后仍显示需删 App 重装清缓存再验。
 #!author=LEEKO
+#!date=2026-12-28
 #!homepage=https://leekowen.github.io/LEEKO/plugins/
 #!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/narwal.png
 #!loon_version=3.5.4(1028)
 #!system=ios
 #!tag=去广告,云鲸智能
+
+# ===== 2026-12-28 优化说明（jq 优先、JS 兜底）=====
+# 借鉴来源（只借方法，未复制代码）：杏九仓库（流量进 MITM、明确广告硬
+#   移除、可能有用模块给开关）、Thelongdarkorg/墨鱼（jq/del 优先、素材层
+#   精确 URL+reject-img、#!date 指纹、注释复盘）。
+# 本次换 jq 的部分：listSplash（开屏位）与 activities/pull（宣传活动）
+#   原 JS 逻辑仅为「result 是数组则整表清空」，无开关、无启发式，属纯
+#   删字段，改 Loon 原生 response-body-json-jq；表达式全程无空格，
+#   避开旧语法按空格拆参的坑（勿改回带空格写法，如 else . end 会被
+#   拆参；else(.)end 是无空格等价式，已用本机 jq 对样例验证）。
+# 保留 JS 的部分：listByResourceIds 按 resourceId 过滤且受
+#   hide_index_banner / hide_user_center_banner 开关控制，jq 无法表达
+#   插件开关，保留 JS。关键约束：Loon 响应复写命中后 http-response
+#   脚本不再触发，故 jq 与脚本的 URL 模式已拆成互不重叠（脚本收窄到
+#   listByResourceIds），切勿把脚本模式改回宽匹配与 jq 叠在同一 URL。
+# 素材层（待抓包，勿硬编）：抓包本轮开屏 fileList 为空、素材未下发，
+#   无确切素材 URL，不加 reject-img；待抓到开屏素材确切 URL 后再加
+#   精确行。复盘：弹窗/banner 已真机验证无广告；开屏拦截未遇真下发
+#   素材、至今未验，仍见开屏先删 App 重装清缓存、关抓包冷启动再判，
+#   勿把缓存图误判为插件失效（京东养车 v5 的教训）。
+# 回滚：删下面两行 jq 复写，并把 [Script] 行换回注释中的旧宽匹配行，
+#   即恢复全 JS 版（JS 文件三分支俱在，可直接接管）。
+# 旧脚本行（回滚用，勿与 jq 行同时启用）：
+# http-response ^https:\/\/cn-app\.narwaltech\.com\/(operate\/(appPosition\/listSplash|cactivity\/listByResourceIds)|app\/user-publicize-server\/activities\/pull) script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/plugins/js/Narwal_Muse.js,requires-body=true,tag=云鲸智能去广告,argument=[{hide_index_banner},{hide_user_center_banner}]
 
 [Argument]
 hide_index_banner = switch,true,tag=隐藏首页banner,desc=开启后移除首页banner推广位（如以旧换新），关闭即可恢复显示
@@ -16,11 +41,14 @@ hide_user_center_banner = switch,true,tag=隐藏个人中心banner,desc=开启�
 AND,((DOMAIN,cn-app.narwaltech.com),(PROTOCOL,QUIC)),REJECT
 
 [Rewrite]
-# 防压缩编码导致脚本拿到乱码 body 静默放行
+# 防压缩编码导致脚本拿到乱码 body 静默放行（请求头复写，不顶掉响应脚本）
 ^https:\/\/cn-app\.narwaltech\.com\/(operate|app\/user-publicize-server)\/ header-replace Accept-Encoding gzip
+# 开屏位/宣传活动纯清空 result（无开关）：原生 jq，无空格表达式防旧语法拆参
+^https:\/\/cn-app\.narwaltech\.com\/(operate\/appPosition\/listSplash|app\/user-publicize-server\/activities\/pull) response-body-json-jq 'if(.result|type)=="array"then(.result=[])else(.)end'
 
 [Script]
-http-response ^https:\/\/cn-app\.narwaltech\.com\/(operate\/(appPosition\/listSplash|cactivity\/listByResourceIds)|app\/user-publicize-server\/activities\/pull) script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/plugins/js/Narwal_Muse.js,requires-body=true,tag=云鲸智能去广告,argument=[{hide_index_banner},{hide_user_center_banner}]
+# 仅活动位开关过滤走 JS（与上面 jq 的 URL 不重叠，防复写顶掉脚本）
+http-response ^https:\/\/cn-app\.narwaltech\.com\/operate\/cactivity\/listByResourceIds script-path=https://raw.githubusercontent.com/leekowen/leeko-/main/plugins/js/Narwal_Muse.js,requires-body=true,tag=云鲸智能去广告,argument=[{hide_index_banner},{hide_user_center_banner}]
 
 [MitM]
 hostname = cn-app.narwaltech.com

@@ -1,11 +1,49 @@
 #!name=京东养车去广告（LEEKO版）
-#!desc=v6 纯JS版：硬移除开屏广告与首页悬浮广告（floorList 的 dongJianFloor 东箭楼层），弹窗 popupWindowInfo 一并删除；购物车与我的页面底部「精选」推荐可开关。方法参考 fmz200 京东脚本与杏九仓库去广告思路（QUIC回落、Accept-Encoding改gzip防body乱码），基于真机抓包定位，需开启 MitM 与脚本。开屏/首页数据可能已被 App 缓存，更新后若仍显示需删 App 重装清缓存再验。
+#!desc=v6 纯JS版（2026-12-28 注释复盘，逻辑未改）：硬移除开屏广告与首页悬浮广告（floorList 的 dongJianFloor 东箭楼层），弹窗 popupWindowInfo 一并删除；购物车与我的页面底部「精选」推荐可开关。方法参考 fmz200 京东脚本与杏九仓库去广告思路（QUIC回落、Accept-Encoding改gzip防body乱码），基于真机抓包定位，需开启 MitM 与脚本。开屏/首页数据可能已被 App 缓存，更新后若仍显示需删 App 重装清缓存再验。
 #!author=LEEKO
+#!date=2026-12-28
 #!homepage=https://leekowen.github.io/LEEKO/plugins/
 #!icon=https://raw.githubusercontent.com/leekowen/leeko-/main/icons/jd-yangche.png
 #!loon_version=3.5.4(1028)
 #!system=ios
 #!tag=去广告,京东养车
+
+# ===== 2026-12-28 优化评估（jq 优先原则下仍保留纯 JS，理由如下）=====
+# 借鉴来源（只借方法，未复制代码）：杏九仓库（流量进 MITM、纯广告接口截断、
+#   混合接口递归删楼层、可能有用模块才给开关）、Thelongdarkorg/墨鱼（jq/del
+#   优先、素材层精确 URL+reject-img、#!date 指纹、注释复盘）。
+# 为何不换 jq：
+#   1) 本插件只有一个宽匹配 api.m.jd.com/（开屏是非 client.action 的 GET，
+#      v4 窄匹配漏掉的教训，见下），JS 做递归删键 + floorId/mId/type/isAd
+#      启发式过滤 + 开屏结构判断 + JSONP 包裹兼容 + hide_jingxuan 开关，
+#      jq 无法等价表达开关与启发式，硬写递归 jq 表达式可读性/误杀风险更高。
+#   2) Loon 响应阶段复写命中后，http-response 脚本不再触发：若在同一宽
+#      匹配上加 response-body-json-jq/del 删 popupWindowInfo 等纯字段，
+#      会把整个 JS 顶掉，悬浮楼层/开屏/精选全失效——这是冲突而非叠加。
+#      v1 的 jq 写法本身也不是 Loon 语法（正确形如 response-body-json-del
+#      data.popupWindowInfo），且只删顶层路径，删不到任意层级的同名字段。
+#   3) 纯删字段候选（popupWindowInfo/commonPopup/floatLayer 等）已在 JS
+#      递归删除中覆盖，单独拆 jq 无收益、只有上述冲突风险。故不为换而换。
+# 素材层（待抓包，勿硬编）：开屏/悬浮图片在 360buyimg.com，与商品图混在
+#   同域名，无确切素材 URL 路径证据前不加 reject-img（整域名拦截必误杀
+#   商品图）。待抓包拿到开屏素材确切 URL 后再加形如
+#   ^https://<素材域名>/<确切路径> reject-img 的精确行（此为占位说明，勿启用）。
+# ===== 失效史复盘（2026-12-25，v1→v6）=====
+#   v1 用非 Loon 的 jq 写法删 data.popupWindowInfo，无效；v2 改对
+#   response-body-json-del 语法、响应层确已删除，但四处广告仍在——
+#   popupWindowInfo 只是横幅弹窗，不是首页悬浮本体，且开屏/精选疑为缓存。
+#   v3（重装后抓包定位 wareInfoList/advertId）硬移除+精选开关，仍全在，
+#   精选要拨一次开关才消失（默认参数未传入）；v4 加复写兜底+修开关解析，
+#   抓包中 3 条 popupWindowInfo 脚本删 2 漏 1，开屏数据未出现。
+#   v5 按 capture 969 真定位（开屏 data.imgPath+showSecond、悬浮
+#   dongJianFloor 楼层）扩到全 api.m.jd.com/，用户仍报有广告——后查
+#   显示的是 App 本地缓存（两轮均无开屏配置请求）。
+#   v6 纯 JS（QUIC 回落、gzip、递归删 popup/floatLayer、楼层按
+#   id/type/isAd 过滤、开屏 images/showTimesDaily 清空、精选开关），
+#   真机验证「成功去掉了」。教训：先截图定位置、冷启动抓包按时间认字段，
+#   区分没执行/删错对象/App 缓存；清缓存冷启动验过才算去掉。
+# 回滚：本版与 v6 逻辑一致（仅注释/desc/date），异常时停用本插件或
+#   回装 main 版即可，无需改开关；切勿在宽匹配上叠加响应复写（见上 2）。
 
 [Argument]
 hide_jingxuan = switch,true,tag=隐藏底部「精选」推荐,desc=开启后移除购物车与我的页面底部的「精选 / 为你推荐」商品列表，关闭即可恢复显示
@@ -15,7 +53,7 @@ hide_jingxuan = switch,true,tag=隐藏底部「精选」推荐,desc=开启后移
 AND,((DOMAIN,api.m.jd.com),(PROTOCOL,QUIC)),REJECT
 
 [Rewrite]
-# 防 zstd 等编码导致脚本拿到乱码 body 静默放行
+# 防 zstd 等编码导致脚本拿到乱码 body 静默放行（请求头复写，不顶掉响应脚本）
 ^https:\/\/api\.m\.jd\.com\/ header-replace Accept-Encoding gzip
 
 [Script]
