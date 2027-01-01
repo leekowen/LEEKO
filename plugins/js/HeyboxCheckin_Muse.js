@@ -247,24 +247,23 @@ function calcRnd(nonce, time) {
   return "15:" + hmacSha256Hex(salt, salt + nonce + time + ":" + nonce);
 }
 
-// 保留抓包 URL 的设备/App 参数，签名参数全部按当前时间重生成
+// 保留抓包 URL 的设备/App 参数与原 nonce/hkey/_rnd，只刷新
+// _time/time_ 到当前时间。实测（2027-01-01）：全量重生成 Web
+// 签名被 sign_v3 以「非法请求」拒绝（App 原生签名通道），而原
+// 参数只报「系统时间不正确」，说明其余校验可过，只需刷新时间。
 function signedUrl(savedUrl, path) {
   const now = Math.floor(Date.now() / 1000);
-  const nonce = md5(now + "" + Date.now() + Math.random()).toUpperCase();
   const params = [];
   if (savedUrl && HOME_RE.test(savedUrl)) {
     const query = savedUrl.split("?")[1] || "";
     for (const pair of query.split("&")) {
       if (!pair) continue;
       const key = pair.split("=")[0];
-      if (["hkey", "_time", "nonce", "_rnd", "time_"].indexOf(key) >= 0) continue;
+      if (key === "_time" || key === "time_") continue;
       params.push(pair);
     }
   }
-  params.push("hkey=" + calcHkey(path, now, nonce));
   params.push("_time=" + now);
-  params.push("nonce=" + nonce);
-  params.push("_rnd=" + encodeURIComponent(calcRnd(nonce, now)));
   return "https://api.xiaoheihe.cn" + path + "?" + params.join("&");
 }
 
