@@ -323,7 +323,7 @@ function checkIn() {
     return $done({});
   }
 
-  getJson(signedUrl(savedUrl, "/task/sign_v3/sign"), cookie, ua, (signErr, signRes) => {
+  getJson(signedUrl(savedUrl, "/task/sign/"), cookie, ua, (signErr, signRes) => {
     const signMsg = signRes ? sanitize(signRes.msg || "") : "";
     const alreadySigned = /已签到|已经签到/.test(signMsg) ||
       parseSignState(signRes || {}).signed;
